@@ -101,6 +101,18 @@ State the exact rules for the confirmed platform and format. These are not sugge
 | Display ad | Medium rectangle   | 300×250px   | Most common unit — design for this first         |
 | Display ad | Wide skyscraper    | 160×600px   | Vertical stack only — headline + logo + CTA      |
 
+### Cover Gate (video covers and thumbnails)
+
+Pattern adapted from [maitian](https://github.com/CzzzzzzJ/mdldm-maitian) (MIT). Before rendering any cover, propose 2-3 headline options (different angles, not rewordings) and wait for a pick. Render nothing until one is chosen. Covers are cheap to reroll in text and expensive to reroll as finished art.
+
+Make the 4:3 or 3:4 master first. Derive 16:9 (YouTube) from it with a blurred pad instead of cropping the headline:
+
+```bash
+ffmpeg -v error -y -i cover-4x3.png -filter_complex "[0]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=40:2,eq=brightness=-0.06[bg];[0]scale=-2:1080[fg];[bg][fg]overlay=(W-w)/2:0" -q:v 3 cover-16x9.jpg
+```
+
+Check the result at 150px wide. If the headline is unreadable, the pad did not fix it; enlarge the headline in the master.
+
 ### Paid Ad Rules (applies whenever `paid advertising: yes`)
 
 - **Text ≤20% of image area.** This is both platform policy and performance fact. More text = lower reach, lower CTR.

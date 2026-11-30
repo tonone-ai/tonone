@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **`/lumen-review`** — day 1/3/7 review card for one published piece: per-platform views, share, engagement and follower change, compared with the previous piece at the same age. Missing data shows as `missing` and untagged links as `unattributed`, never 0.
+- **`/buzz-social`** Step 2.5 — release packet limits per platform, link policy, per-piece `utm_campaign=<topic>-<n>` convention, and a send gate (draft only; never resend a platform marked sent).
+- **`/form-social`** cover gate — 2-3 headline options and a pick before rendering, plus an ffmpeg 4:3 to 16:9 blurred-pad recipe.
+- **`/attrib-recon`** checks organic social links for the per-piece campaign tag.
+- Ideas adapted from [maitian](https://github.com/CzzzzzzJ/mdldm-maitian) (MIT).
+
 ### Changed
 
 - **README** lists all 15 teams and all 573 skills (the six 1.19 teams were missing) and points to `docs/skill-index.json`.

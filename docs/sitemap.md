@@ -335,6 +335,7 @@ Metrics frameworks, funnel analysis, OKRs, A/B test design, retention.
 | `/lumen-instrument` | Instrumentation plan — event taxonomy, property schema, tracking plan |
 | `/lumen-metrics`    | Metrics architecture — complete metrics plan for a product            |
 | `/lumen-recon`      | Scan existing event tracking, metric definitions, and dashboards      |
+| `/lumen-review`     | Post-publish review card — day 1/3/7 vs previous piece at same age    |
 
 **Install hook:** `post_install` → `bash scripts/setup.sh`
 
