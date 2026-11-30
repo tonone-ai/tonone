@@ -4,7 +4,7 @@
 
 **Founder + Tonone = whole company.**
 
-140 specialist agents in 15 teams for Claude Code, plus 573 skills. Tell the lead what you're building. It scopes the work into depth tiers, shows which specialists each tier uses and what it costs, then runs the one you pick. MIT licensed.
+140 specialist agents in 15 teams for Claude Code, plus 574 skills. Tell the lead what you're building. It scopes the work into depth tiers, shows which specialists each tier uses and what it costs, then runs the one you pick. MIT licensed.
 
 ```bash
 claude plugin marketplace add tonone-ai/tonone
@@ -81,7 +81,7 @@ npx skills add tonone-ai/tonone --skill warden-audit
 
 ### MCP server
 
-[`tonone-mcp`](mcp/README.md) lets any MCP client ask which of the 140 agents and 573 skills fits a task. Read-only, no credentials:
+[`tonone-mcp`](mcp/README.md) lets any MCP client ask which of the 140 agents and 574 skills fits a task. Read-only, no credentials:
 
 ```bash
 claude mcp add tonone -- npx -y tonone-mcp
@@ -393,7 +393,7 @@ Phase 3 — Takeover report:
 
 ## How it works
 
-Each agent is a system prompt (a markdown file in `agents/`) paired with a set of skills (markdown workflow documents in `team/<agent>/skills/<name>/SKILL.md`, mirrored to `skills/<name>/SKILL.md` at the repo root). The Claude Code plugin system installs all 140 agents and 573 skills in a single command. When you invoke a skill, Claude loads the workflow document and follows it — no code runs, no build step, no configuration.
+Each agent is a system prompt (a markdown file in `agents/`) paired with a set of skills (markdown workflow documents in `team/<agent>/skills/<name>/SKILL.md`, mirrored to `skills/<name>/SKILL.md` at the repo root). The Claude Code plugin system installs all 140 agents and 574 skills in a single command. When you invoke a skill, Claude loads the workflow document and follows it — no code runs, no build step, no configuration.
 
 Every engineering agent detects your stack automatically:
 
@@ -405,7 +405,7 @@ Every engineering agent detects your stack automatically:
 - **Mobile:** Swift/SwiftUI, Kotlin/Compose, React Native, Flutter
 - **ML:** PyTorch, scikit-learn, Vertex AI, SageMaker, OpenAI, Anthropic
 
-## All 573 Skills
+## All 574 Skills
 
 Machine-readable list: [`docs/skill-index.json`](docs/skill-index.json) (name, agent, team, description for every skill).
 
@@ -564,7 +564,7 @@ Machine-readable list: [`docs/skill-index.json`](docs/skill-index.json) (name, a
 - `/pave-lsp` — Wire LSP and semantic-code plugins for the project's languages
 - `/pave-recon` — Platform reconnaissance
 
-#### Product Team (8 agents, 68 skills)
+#### Product Team (8 agents, 69 skills)
 
 **Helm** (Head of Product)
 
@@ -593,6 +593,7 @@ Machine-readable list: [`docs/skill-index.json`](docs/skill-index.json) (name, a
 - `/lumen-instrument` — Instrumentation plan
 - `/lumen-metrics` — Metrics architecture
 - `/lumen-recon` — Analytics reconnaissance
+- `/lumen-review` — Day 1/3/7 review card for a published piece, same-age comparison
 
 **Draft** (UX Design)
 

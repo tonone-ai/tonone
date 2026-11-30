@@ -2282,6 +2282,13 @@
     "path": "team/lumen/skills/lumen-recon/SKILL.md"
   },
   {
+    "name": "lumen-review",
+    "agent": "lumen",
+    "team": "Product",
+    "description": "Post-publish review card for one piece of content \u2014 day 1/3/7 results per platform, compared with the previous piece at the same age. Use when asked to \"review how this post did\", \"how did the launch video perform\", \"compare this to the last one\", or \"day 3 results for this piece\".",
+    "path": "team/lumen/skills/lumen-review/SKILL.md"
+  },
+  {
     "name": "mark-asset",
     "agent": "mark",
     "team": "Design",

@@ -143,6 +143,27 @@ Reply 2: [Additional context, if needed]
 Final reply: [One relevant link or invitation to respond]
 ```
 
+### Step 2.5: Release Packet, Links, and Send Gate
+
+Use when one piece (video, post, launch) goes to more than one platform. Pattern adapted from [maitian](https://github.com/CzzzzzzJ/mdldm-maitian) (MIT).
+
+**Packet.** One file per piece, one section per platform, each written natively (never a trimmed copy of another). Check every section against its limit before handing it over:
+
+| Platform  | Check                                                        |
+| --------- | ------------------------------------------------------------ |
+| X         | 280 chars per post (Premium lifts it); link in the last post |
+| LinkedIn  | 3,000 chars; first 2 lines carry the hook; max 3 hashtags    |
+| YouTube   | Title ≤100 chars; description has no `<` or `>`              |
+| Instagram | Caption ≤2,200 chars, ≤30 hashtags; links are not clickable  |
+| Threads   | ≤500 chars, ≤5 links, 1 topic                                |
+| Bluesky   | ≤300 chars per post                                          |
+
+Platform not in this table (TikTok, Mastodon, Reddit sub with custom rules): say so and ask for its limits. Never invent them.
+
+**Link policy.** Put links only where they are clickable and expected (X, LinkedIn, YouTube, Bluesky). Skip them where they are dead weight or penalized (Instagram captions, short-form video). Every link carries `utm_source=<platform>&utm_medium=social&utm_campaign=<topic>-<n>`. `<n>` is the piece number, so `/lumen-review` and `/attrib-recon` can tie signups back to one piece. A post with no tracked link is reported as unattributed, never as zero.
+
+**Send gate.** Draft and validate; do not post, schedule, or message. The human sends. Keep a one-line status per platform (`drafted`, `approved`, `sent <url>`). Never redraft or resend a platform already marked `sent`.
+
 ### Step 3: Timing and Frequency
 
 Platform timing:

@@ -6,7 +6,7 @@ Last updated: 2026-11-23. Current release: see [CHANGELOG.md](CHANGELOG.md).
 
 ## Shipped
 
-- 15 teams, 140 agents, 573 skills, all in the main plugin.
+- 15 teams, 140 agents, 574 skills, all in the main plugin.
 - Apex depth-tier planning (XS to XXL) with specialist assignments and token and cost estimates.
 - `/apex-profile` scopes the roster to the project; `tonone-core` is the lean 15-agent engineering install.
 - Skills-only install via `npx skills add`, a read-only `tonone-mcp` server, and Codex support through `AGENTS.md`.
