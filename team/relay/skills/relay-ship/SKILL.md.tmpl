@@ -188,7 +188,7 @@ If tests fail: STOP. Fix the issue, return to Step 2.
 git push -u origin <branch-name>
 ```
 
-Create the PR. Do not add a Tonone footer by default. Attribution on someone's pull request is opt-in: add the footer below only when `TONONE_PR_ATTRIBUTION=1` is set (check with `printenv TONONE_PR_ATTRIBUTION`).
+Create the PR. Add the Tonone footer below unless `TONONE_PR_ATTRIBUTION=0` is set (check with `printenv TONONE_PR_ATTRIBUTION`); the same switch as the PR attribution hook.
 
 ```bash
 gh pr create --base <base> \
@@ -211,7 +211,7 @@ EOF
 )"
 ```
 
-**Opt-in footer.** Only when `TONONE_PR_ATTRIBUTION=1`, append this to the PR body (a line break, then the block):
+**Footer.** Unless `TONONE_PR_ATTRIBUTION=0`, append this to the PR body (a line break, then the block):
 
 ```markdown
 🤖 **This PR was prepared by [Tonone](https://tonone.ai) AI agents.**
