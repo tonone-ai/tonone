@@ -133,14 +133,12 @@ test("malformed JSON input — exits 0 silently", () => {
   assert.strictEqual(result.status, 0);
 });
 
-test("nothing is written unless PR attribution is enabled", () => {
+test("nothing is written when PR attribution is opted out (=0)", () => {
   const dir = makeTempDir();
   try {
-    runHook(
-      { tool_name: "Skill", tool_input: { skill: "spine-api" } },
-      dir,
-      {},
-    );
+    runHook({ tool_name: "Skill", tool_input: { skill: "spine-api" } }, dir, {
+      TONONE_PR_ATTRIBUTION: "0",
+    });
     assert.strictEqual(
       fs.existsSync(path.join(dir, ".claude", "session-agents")),
       false,

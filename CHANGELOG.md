@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- **Hooks are on by default.** The status bar, the skill gate and PR attribution now enable themselves unless you opt out: `TONONE_STATUSLINE=0` / `--never`, `TONONE_GATE=off` / `--never`, `TONONE_PR_ATTRIBUTION=0`. An existing `statusLine` is still never replaced. Hooks that send data off your machine (`TONONE_GATE_JEV`, `TONONE_JEV_ULTRAFAST`) stay opt-in. Supersedes the offer-first and opt-in entries below.
 - **`/lumen-review`** — day 1/3/7 review card for one published piece: per-platform views, share, engagement and follower change, compared with the previous piece at the same age. Missing data shows as `missing` and untagged links as `unattributed`, never 0.
 - **`/buzz-social`** Step 2.5 — release packet limits per platform, link policy, per-piece `utm_campaign=<topic>-<n>` convention, and a send gate (draft only; never resend a platform marked sent).
 - **`/form-social`** cover gate — 2-3 headline options and a pick before rendering, plus an ffmpeg 4:3 to 16:9 blurred-pad recipe.

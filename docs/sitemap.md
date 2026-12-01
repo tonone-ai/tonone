@@ -10,7 +10,7 @@ Fires on Claude Code lifecycle events for all installs.
 
 | Event                | Hook                         | What it does                                             |
 | -------------------- | ---------------------------- | -------------------------------------------------------- |
-| `SessionStart`       | `tonone-statusline-setup.js` | Offers the status bar once, installs only on yes         |
+| `SessionStart`       | `tonone-statusline-setup.js` | Installs the status bar unless opted out (`--never`)     |
 | `SessionStart`       | `tonone-update-check.js`     | Checks for plugin updates (8s timeout)                   |
 | `PostToolUse[Agent]` | `tonone-agent-tracker.js`    | Tracks agent invocations across the session (5s timeout) |
 | `Stop`               | `tonone-notify.js`           | Sends completion notification (5s timeout)               |

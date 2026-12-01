@@ -206,7 +206,7 @@ test("getPrUrl — tool_output object with no .output field — falls back to gh
   }
 });
 
-test("opt-in off by default — gh pr create leaves the PR and session-agents alone", () => {
+test("TONONE_PR_ATTRIBUTION=0 opts out — gh pr create leaves the PR and session-agents alone", () => {
   const dir = makeTempDir(["spine"]);
   try {
     const r = runHook(
@@ -216,7 +216,7 @@ test("opt-in off by default — gh pr create leaves the PR and session-agents al
         tool_output: { output: "https://github.com/owner/repo/pull/1" },
       },
       dir,
-      { TONONE_PR_ATTRIBUTION: "" },
+      { TONONE_PR_ATTRIBUTION: "0" },
     );
     assert.strictEqual(r.status, 0);
     const content = fs.readFileSync(
