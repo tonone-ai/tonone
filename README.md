@@ -50,25 +50,33 @@ Or inside an active Claude Code session:
 Installing the full roster pulls in all 140 agents, and every skill and agent description is listed at session start: ~37,500 tokens (estimated chars/4 via `scripts/measure-context.py`).
 **Recommended next step: run `/apex-profile`** to scope the roster to what the project needs. The `web-app` preset (7 agents) costs ~3,300 tokens, about 11x less.
 
-### Codex CLI
+### Codex, Cursor, Antigravity
 
-**Prerequisites:** [Codex CLI](https://github.com/openai/codex) installed
+All three read the same `SKILL.md` files and `AGENTS.md`, but each has its own agent format and plugin manifest. `scripts/gen-platforms.py` derives those into `portable/` (agents without Claude-only `model:`/`tools:` keys, Codex TOML agents, and a `tonone-core` plugin: 15 agents, 83 skills, no hooks). Skills that need Claude's plugin root (`apex-review`, `tonone-doctor`) are left out of it.
 
 ```bash
-git clone https://github.com/tonone-ai/tonone
-cd tonone
-codex
+git clone https://github.com/tonone-ai/tonone && cd tonone
 ```
 
-Codex reads `AGENTS.md` automatically. Invoke agents and skills by describing what you want:
+**Codex CLI** (untested against a live Codex)
 
-```text
-> Read agents/forge.md and act as Forge — audit this infrastructure
-> Read agents/apex.md — plan this project with XS-XXL depth options
-> Follow the workflow in skills/warden-audit/SKILL.md
+```bash
+codex plugin marketplace add tonone-ai/tonone        # then /plugins -> tonone-core
+mkdir -p ~/.codex/agents && cp -n portable/codex/agents/*.toml ~/.codex/agents/   # all 140 agents, user-wide
 ```
 
-Skills are markdown workflow documents in `skills/<name>/SKILL.md`. Read them and follow the steps — no slash commands needed.
+**Cursor** (untested against a live Cursor): Customize -> From GitHub Repository -> `tonone-ai/tonone` (reads `.cursor-plugin/marketplace.json`). All 140 agents: `mkdir -p .cursor/agents && cp -n portable/agents/*.md .cursor/agents/`.
+
+**Antigravity** (validated and installed with `agy`)
+
+```bash
+agy plugin install ./portable/tonone-core
+mkdir -p .agents/agents && cp -n portable/agents/*.md .agents/agents/            # all 140 agents
+```
+
+`cp -n` never overwrites an agent you already have with the same name. Only the 15 engineering agents' skills ship in `tonone-core`; the rest are persona prompts that name skills you add with `npx skills add` (below).
+
+Verified: `agy plugin validate --strict` passes and `agy plugin install` loads 15 agents and 83 skills. For Codex and Cursor the TOML parses and the manifests follow the published docs; neither tool was run. Skills still say `AskUserQuestion` and slash commands; the host maps these to its own equivalents. The plugin carries `docs/output-kit.md` and the `team/*/reference` files its skills cite.
 
 ### Skills only, any agent (`npx`)
 

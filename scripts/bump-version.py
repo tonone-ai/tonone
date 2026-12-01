@@ -114,6 +114,8 @@ def update_marketplace_json(new_version: str, dry_run: bool) -> int:
 
 def find_files():
     plugin_files = sorted(REPO_ROOT.glob("**/.claude-plugin/plugin.json"))
+    # Generated per-tool manifests (scripts/gen-platforms.py); regenerate after a bump.
+    plugin_files += sorted(REPO_ROOT.glob("portable/*/.*-plugin/plugin.json"))
     pyproject_files = sorted(REPO_ROOT.glob("**/pyproject.toml"))
 
     WORKTREES_DIR = str(REPO_ROOT / ".claude" / "worktrees")
