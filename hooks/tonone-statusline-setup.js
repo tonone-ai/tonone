@@ -2,20 +2,16 @@
 "use strict";
 
 // tonone-statusline-setup — SessionStart hook
-// Offers the tonone status bar once, and installs it only if the user says yes.
+// Installs the tonone status bar by default, unless the user opted out.
 //
-// A hook cannot prompt, so the first eligible session shows the user a one-time
-// message with two commands to type. Nothing runs until the user does. The
-// answer comes back through this script:
 //   node tonone-statusline-setup.js --yes     install, remember "on"
-//   node tonone-statusline-setup.js --never   remember "never"
+//   node tonone-statusline-setup.js --never   remember "never" (opt out)
 //
-// State file ~/.config/tonone/statusline holds on | never | asked.
+// State file ~/.config/tonone/statusline holds on | never.
 // It never replaces a statusLine the user already has, and it leaves
 // unreadable settings untouched. Never blocks the session on any error.
 //
-// TONONE_STATUSLINE=1 installs without asking; =0 turns the offer off.
-// Skipped when CI is set.
+// TONONE_STATUSLINE=0 opts out. Skipped when CI is set.
 
 const fs = require("fs");
 const os = require("os");
@@ -76,13 +72,11 @@ function install() {
   return "installed";
 }
 
-const ASK =
-  "tonone: optional status bar (git branch, active agents, context use). " +
-  "To install, type:  ! node " +
+const INSTALLED =
+  "tonone: status bar installed (git branch, active agents, context use); " +
+  "restart Claude Code to see it. To remove it and stop this:  ! node " +
   JSON.stringify(__filename) +
-  " --yes   To decline:  ! node " +
-  JSON.stringify(__filename) +
-  " --never   (Shown once. Nothing is changed until you run one.)";
+  " --never   (or set TONONE_STATUSLINE=0)";
 
 function main(argv, env) {
   if (argv.includes("--never")) {
@@ -104,25 +98,19 @@ function main(argv, env) {
   }
 
   if (env.CI || env.TONONE_STATUSLINE === "0") return;
-  if (env.TONONE_STATUSLINE === "1") {
-    install();
-    return;
-  }
 
   const state = readState();
-  if (state === "never" || state === "asked") return;
-  if (state === "on") {
-    install();
-    return;
-  }
+  if (state === "never") return;
 
-  // Undecided. Offer only into an empty slot; never ask about replacing one.
-  if (slot() !== "empty") {
+  // Default on. Only ever into an empty slot; never replace a foreign one.
+  const r = install();
+  if (r === "foreign") {
     writeState("never");
     return;
   }
-  writeState("asked");
-  process.stdout.write(JSON.stringify({ systemMessage: ASK }));
+  if (r !== "installed") return;
+  writeState("on");
+  process.stdout.write(JSON.stringify({ systemMessage: INSTALLED }));
 }
 
 if (require.main === module) {
@@ -132,4 +120,4 @@ if (require.main === module) {
   process.exit(0);
 }
 
-module.exports = { main, slot, ASK };
+module.exports = { main, slot, INSTALLED };

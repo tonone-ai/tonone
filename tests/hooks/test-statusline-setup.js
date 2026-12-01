@@ -42,17 +42,17 @@ const state = (s) => {
 };
 const cleanup = (s) => fs.rmSync(s.root, { recursive: true, force: true });
 
-test("first session: tells the user once and changes nothing", () => {
-  const s = setup("{}");
+test("first session: installs by default, tells the user once", () => {
+  const s = setup('{"x":1}');
   try {
     const out = JSON.parse(run(s).stdout);
     assert.deepStrictEqual(Object.keys(out), ["systemMessage"]);
-    assert.match(out.systemMessage, /! node .*--yes/);
     assert.match(out.systemMessage, /! node .*--never/);
-    assert.doesNotMatch(out.systemMessage, /AskUserQuestion|do not mention/i);
-    assert.strictEqual(settings(s), "{}");
-    assert.strictEqual(state(s), "asked");
-    assert.strictEqual(run(s).stdout, "", "must not ask twice");
+    const parsed = JSON.parse(settings(s));
+    assert.strictEqual(parsed.x, 1);
+    assert.match(parsed.statusLine.command, /tonone-statusline\.js/);
+    assert.strictEqual(state(s), "on");
+    assert.strictEqual(run(s).stdout, "", "must not announce twice");
   } finally {
     cleanup(s);
   }
@@ -71,7 +71,7 @@ test("--yes installs, remembers, and keeps other settings", () => {
   }
 });
 
-test("--never: no install, no more asks", () => {
+test("--never: no install, no more messages", () => {
   const s = setup("{}");
   try {
     run(s, ["--never"]);
@@ -83,7 +83,7 @@ test("--never: no install, no more asks", () => {
   }
 });
 
-test("existing statusLine: never asked, never replaced", () => {
+test("existing statusLine: never replaced", () => {
   const original = '{"statusLine":{"type":"command","command":"echo mine"}}';
   const s = setup(original);
   try {
@@ -96,7 +96,7 @@ test("existing statusLine: never asked, never replaced", () => {
   }
 });
 
-test("unreadable settings: never touched, never asked", () => {
+test("unreadable settings: never touched", () => {
   const s = setup("{bad");
   try {
     assert.strictEqual(run(s).stdout, "");
@@ -117,18 +117,16 @@ test("missing settings file is created on --yes", () => {
   }
 });
 
-test("TONONE_STATUSLINE=1 installs without asking; =0 and CI stay silent", () => {
-  const a = setup("{}");
+test("TONONE_STATUSLINE=0 and CI opt out", () => {
   const b = setup("{}");
   const c = setup("{}");
   try {
-    assert.strictEqual(run(a, [], { TONONE_STATUSLINE: "1" }).stdout, "");
-    assert.match(settings(a), /tonone-statusline\.js/);
     assert.strictEqual(run(b, [], { TONONE_STATUSLINE: "0" }).stdout, "");
     assert.strictEqual(settings(b), "{}");
     assert.strictEqual(run(c, [], { CI: "1" }).stdout, "");
+    assert.strictEqual(settings(c), "{}");
     assert.strictEqual(state(c), "");
   } finally {
-    [a, b, c].forEach(cleanup);
+    [b, c].forEach(cleanup);
   }
 });

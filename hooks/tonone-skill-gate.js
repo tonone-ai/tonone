@@ -1454,19 +1454,16 @@ const HELP = [
   "  --yes       allow the gate to write overrides (remembered)",
   "  --never     never write overrides (remembered)",
   "",
-  "  The gate asks once before it writes. TONONE_GATE=on applies without",
-  "  asking. TONONE_GATE=off disables the hook.",
+  "  The gate is on by default. --never or TONONE_GATE=off disables it.",
   "  TONONE_GATE_JEV=1 opts this hook in to the hosted decision model. Without",
   "  it the gate scores locally and performs no network I/O, whatever API keys",
   "  happen to be exported in the environment.",
 ].join("\n");
 
 // ── Consent ───────────────────────────────────────────────────────────────────
-// The gate edits `.claude/settings.local.json`, so it asks first. A hook cannot
-// prompt, so the first eligible session shows the user a one-time message with
-// commands to type; the answer comes back through --yes / --never. State lives in
-// ~/.config/tonone/skill-gate as on | never | asked. TONONE_GATE=on applies
-// without asking. Nothing is written to settings until the answer is "on".
+// The gate edits `.claude/settings.local.json` and is on by default. --never
+// (or TONONE_GATE=off) opts out; state lives in ~/.config/tonone/skill-gate as
+// on | never. The receipt printed on first apply names the undo command.
 
 function consentFile() {
   const dir =
@@ -1488,27 +1485,6 @@ function writeConsent(value) {
     fs.mkdirSync(path.dirname(consentFile()), { recursive: true });
     fs.writeFileSync(consentFile(), value + "\n");
   } catch {}
-}
-
-function askText(accounting) {
-  const a = accounting;
-  return (
-    "tonone: the skill gate can move skills this project does not need out of " +
-    "context (" +
-    a.before.skills +
-    " skills, " +
-    a.after.skills +
-    " kept, about " +
-    fmt(a.saved.tokens) +
-    " tokens saved per session) by writing skillOverrides into this project's " +
-    ".claude/settings.local.json. To turn it on, type:  ! node " +
-    JSON.stringify(__filename) +
-    " --yes   To decline:  ! node " +
-    JSON.stringify(__filename) +
-    " --never   Undo any time:  ! node " +
-    JSON.stringify(__filename) +
-    " --reset   (Shown once. Nothing is written until you run --yes.)"
-  );
 }
 
 async function run(argv, hookInput) {
@@ -1621,19 +1597,10 @@ async function run(argv, hookInput) {
     return 0;
   }
 
-  const consent =
-    String(process.env.TONONE_GATE || "").toLowerCase() === "on"
-      ? "on"
-      : readConsent();
-  if (consent !== "on") {
-    // Undecided: offer once. Declined or already offered: stay out of settings.
-    if (consent === "") {
-      writeConsent("asked");
-      process.stdout.write(
-        JSON.stringify({ systemMessage: askText(result.accounting) }),
-      );
-    } else if (args.json) {
-      result.applied = { ok: false, reason: "consent not given" };
+  // On by default; only an explicit --never opts out.
+  if (readConsent() === "never") {
+    if (args.json) {
+      result.applied = { ok: false, reason: "opted out (--never)" };
       process.stdout.write(JSON.stringify(result) + "\n");
     }
     return 0;
