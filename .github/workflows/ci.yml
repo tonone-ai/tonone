@@ -34,10 +34,12 @@ jobs:
         run: python -m pytest tests/test_agent_compliance.py -v
       - name: Run skill compliance tests
         run: python -m pytest tests/test_skill_compliance.py -v
+      - name: Check portable (Codex/Cursor/Antigravity) drift
+        run: python scripts/gen-platforms.py --check
       - name: Check templated SKILL.md drift
         run: python scripts/gen-skill-docs.py --check
       - name: Run linter and gate tests
-        run: python -m pytest tests/test_gen_skill_docs.py tests/test_copy_gate.py tests/test_copy_slop.py team/apex/tests/test_merge_findings.py -v
+        run: python -m pytest tests/test_gen_skill_docs.py tests/test_platforms.py tests/test_copy_gate.py tests/test_copy_slop.py team/apex/tests/test_merge_findings.py -v
 
   # ---------------------------------------------------------------------------
   # Job 2: Hook tests

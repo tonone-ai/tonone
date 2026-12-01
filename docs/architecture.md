@@ -8,10 +8,10 @@ Tonone is a Claude Code plugin that installs 23 agents and 125 skills across two
 
 ## Platform Support
 
-| Platform    | Support   | Config file | Skills                                 |
-| ----------- | --------- | ----------- | -------------------------------------- |
-| Claude Code | Primary   | `CLAUDE.md` | Slash commands via plugin system       |
-| Codex CLI   | Secondary | `AGENTS.md` | Read `skills/<name>/SKILL.md` directly |
+| Platform                       | Support   | Config file              | Skills                                                                              |
+| ------------------------------ | --------- | ------------------------ | ----------------------------------------------------------------------------------- |
+| Claude Code                    | Primary   | `CLAUDE.md`              | Slash commands via plugin system                                                    |
+| Codex CLI, Cursor, Antigravity | Secondary | `AGENTS.md`, `portable/` | `scripts/gen-platforms.py` derives per-tool agents and plugin manifests; see README |
 
 Claude Code is the intended platform. Codex users read `AGENTS.md` for team context, then manually read agent definitions (`agents/<name>.md`) and skill workflows (`skills/<name>/SKILL.md`) — the content is identical, only the invocation mechanism differs.
 

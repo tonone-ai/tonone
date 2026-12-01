@@ -1,0 +1,20 @@
+{
+  "name": "tonone-ai",
+  "interface": {
+    "displayName": "tonone"
+  },
+  "plugins": [
+    {
+      "name": "tonone-core",
+      "source": {
+        "source": "local",
+        "path": "./portable/tonone-core"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
