@@ -23,6 +23,7 @@ function run(s, args = [], env = {}) {
     timeout: 5000,
     env: {
       ...process.env,
+      CLAUDECODE: "1", // hooks exit silently outside Claude Code (hooks/host.js)
       CI: "",
       CLAUDE_CONFIG_DIR: s.claude,
       TONONE_CONFIG_DIR: s.cfg,
