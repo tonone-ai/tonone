@@ -120,6 +120,7 @@ function emit(cache) {
 // ── Main ──────────────────────────────────────────────────────────────────────
 
 if (require.main === module) {
+  require("./host").claudeOnly();
   const cache = readCache();
   const now = Date.now();
 

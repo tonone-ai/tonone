@@ -17,7 +17,7 @@ It serves the catalog of [tonone](https://github.com/tonone-ai/tonone) — 140 a
 claude mcp add tonone -- npx -y tonone-mcp
 ```
 
-Any MCP client works the same way: command `npx`, args `["-y", "tonone-mcp"]`.
+Any MCP client works the same way: command `npx`, args `["-y", "tonone-mcp"]`. That includes Copilot CLI and Grok Build.
 
 This server only describes the catalog. To run the agents, install the plugin: `/plugin marketplace add tonone-ai/tonone`.
 

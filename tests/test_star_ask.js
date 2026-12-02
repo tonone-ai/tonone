@@ -25,7 +25,12 @@ const start = (id) => ({ session_id: id, source: "startup" });
 function run(dir, payload, env) {
   return spawnSync("node", [HOOK], {
     input: JSON.stringify(payload),
-    env: { PATH: process.env.PATH, TONONE_CONFIG_DIR: dir, ...env },
+    env: {
+      PATH: process.env.PATH,
+      TONONE_CONFIG_DIR: dir,
+      CLAUDECODE: "1",
+      ...env,
+    },
     encoding: "utf8",
   });
 }

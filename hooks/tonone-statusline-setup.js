@@ -114,6 +114,7 @@ function main(argv, env) {
 }
 
 if (require.main === module) {
+  require("./host").claudeOnly();
   try {
     main(process.argv.slice(2), process.env);
   } catch {}

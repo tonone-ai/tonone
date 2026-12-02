@@ -172,7 +172,7 @@ def agents_md(index, n_skills_total: int) -> str:
     out = [
         "# tonone",
         "",
-        f"> Codex, Cursor and Antigravity read this file. Claude Code users: see `CLAUDE.md`.",
+        f"> Codex, Cursor, Antigravity, GitHub Copilot CLI and Grok Build read this file. Claude Code users: see `CLAUDE.md`.",
         "",
         f"{len(index)} specialist agents across {len(teams)} teams and {n_skills_total} skill workflows. "
         "Each agent owns one domain; each skill is a step-by-step workflow.",

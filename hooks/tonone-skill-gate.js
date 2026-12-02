@@ -1695,6 +1695,7 @@ function main() {
 }
 
 if (require.main === module) {
+  require("./host").claudeOnly();
   main();
 } else {
   module.exports = {

@@ -1,10 +1,10 @@
 # Tonone
 
-<a href="https://github.com/tonone-ai/tonone/releases/latest"><img src="https://img.shields.io/github/v/release/tonone-ai/tonone?label=version&color=green"></a> <img src="https://img.shields.io/badge/license-MIT-green"> <img src="https://img.shields.io/badge/platform-Claude%20Code-blue"> <a href="https://github.com/tonone-ai/tonone/stargazers"><img src="https://img.shields.io/github/stars/tonone-ai/tonone?style=social"></a>
+<a href="https://github.com/tonone-ai/tonone/releases/latest"><img src="https://img.shields.io/github/v/release/tonone-ai/tonone?label=version&color=green"></a> <img src="https://img.shields.io/badge/license-MIT-green"> <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Copilot%20CLI%20%7C%20Grok%20Build%20%7C%20Codex%20%7C%20Cursor-blue"> <a href="https://github.com/tonone-ai/tonone/stargazers"><img src="https://img.shields.io/github/stars/tonone-ai/tonone?style=social"></a>
 
 **Founder + Tonone = whole company.**
 
-140 specialist agents in 15 teams for Claude Code, plus 574 skills. Tell the lead what you're building. It scopes the work into depth tiers, shows which specialists each tier uses and what it costs, then runs the one you pick. MIT licensed.
+140 specialist agents in 15 teams, plus 574 skills, for Claude Code, GitHub Copilot CLI, Grok Build, Codex, Cursor and Antigravity. Tell the lead what you're building. It scopes the work into depth tiers, shows which specialists each tier uses and what it costs, then runs the one you pick. MIT licensed.
 
 ```bash
 claude plugin marketplace add tonone-ai/tonone
@@ -49,6 +49,36 @@ Or inside an active Claude Code session:
 
 Installing the full roster pulls in all 140 agents, and every skill and agent description is listed at session start: ~37,500 tokens (estimated chars/4 via `scripts/measure-context.py`).
 **Recommended next step: run `/apex-profile`** to scope the roster to what the project needs. The `web-app` preset (7 agents) costs ~3,300 tokens, about 11x less.
+
+### GitHub Copilot CLI
+
+Copilot CLI reads the same `.claude-plugin/marketplace.json`, so the install has the same shape (checked on Copilot CLI 1.0.118):
+
+```bash
+copilot plugin marketplace add tonone-ai/tonone
+copilot plugin install tonone-core@tonone-ai      # or tonone@tonone-ai for the full roster
+```
+
+Skills load as `/skills` entries (85 for `tonone-core`, every skill for `tonone`). Agents are not loaded from the plugin: Copilot documents `.agent.md` and our plugin agents are plain `.md`. Copy the portable ones, which carry no Claude-only `model:` key (**agent loading untested** against a live Copilot session):
+
+```bash
+git clone https://github.com/tonone-ai/tonone && cd tonone
+mkdir -p .github/agents && cp -n portable/agents/*.md .github/agents/
+```
+
+The Claude Code hooks (status bar, skill gate, update check) are not part of the Copilot install.
+
+### Grok Build
+
+Grok Build installs Claude Code plugins as they are (checked on Grok 1.0.98 with `grok inspect`: all 140 agents as `tonone:<agent>` and every skill load from the full plugin; `tonone-core` gives 15 agents and 85 skills):
+
+```bash
+grok plugin install tonone-ai/tonone --trust
+```
+
+Grok runs Claude-format plugin hooks too. The ones that edit Claude Code's own settings (status bar, skill gate, update check, star ask, onboarding banner) exit without doing anything outside Claude Code (`hooks/host.js`). The guard hooks (`warden-guard`, `apex-guard`) still run.
+
+**Grok Bot** is xAI's cloud assistant, not a coding CLI, and has no SKILL.md or plugin import. Its only documented extension route is MCP: add a custom connector of type Remote HTTPS with `https://tonone.ai/mcp` for read-only lookup of agents and skills (it does not run them). Untested.
 
 ### Codex, Cursor, Antigravity
 

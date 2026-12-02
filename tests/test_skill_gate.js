@@ -79,6 +79,7 @@ function makeProject(kind) {
 function runGate(args, options) {
   const opts = options || {};
   const env = Object.assign({}, process.env, {
+    CLAUDECODE: "1", // hooks exit silently outside Claude Code (hooks/host.js)
     TONONE_JEV_CACHE_DIR: opts.cacheDir || tmpdir("cache"),
     TONONE_GATE_STATE_DIR: opts.stateDir || tmpdir("state"),
     TONONE_JEV_OFFLINE: "1",
@@ -468,7 +469,12 @@ test("a change to the scoring invalidates cached decisions", () => {
     source.replace("const MIN_TEAMS = 3;", "const MIN_TEAMS = 4;"),
   );
 
+  fs.copyFileSync(
+    path.join(ROOT, "hooks", "host.js"),
+    path.join(path.dirname(variant), "host.js"),
+  );
   const env = Object.assign({}, process.env, {
+    CLAUDECODE: "1", // hooks exit silently outside Claude Code (hooks/host.js)
     TONONE_JEV_CACHE_DIR: cacheDir,
     TONONE_GATE_STATE_DIR: stateDir,
     TONONE_JEV_OFFLINE: "1",
@@ -894,6 +900,7 @@ test("a hook payload is honoured even when the pipe stays open", () => {
     session_id: "t",
   });
   const env = Object.assign({}, process.env, {
+    CLAUDECODE: "1", // hooks exit silently outside Claude Code (hooks/host.js)
     TONONE_JEV_CACHE_DIR: tmpdir("cache"),
     TONONE_GATE_STATE_DIR: tmpdir("state"),
     TONONE_JEV_OFFLINE: "1",

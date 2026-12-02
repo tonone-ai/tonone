@@ -165,6 +165,8 @@ function banner(version, shapeLines) {
 
 // ── Main ──────────────────────────────────────────────────────────────────────
 
+require("./host").claudeOnly();
+
 if (isOnboarded()) process.exit(0);
 
 const version = currentVersion();

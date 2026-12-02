@@ -92,6 +92,7 @@ function readPayload(cb) {
 // ── Main ──────────────────────────────────────────────────────────────────────
 
 if (require.main === module) {
+  require("./host").claudeOnly();
   readPayload((payload) => {
     try {
       const before = readState();
