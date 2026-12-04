@@ -52,7 +52,9 @@ function clearAgents() {
 function getPrUrl(toolOutput) {
   const raw =
     (toolOutput &&
-      (typeof toolOutput === "string" ? toolOutput : toolOutput.output)) ||
+      (typeof toolOutput === "string"
+        ? toolOutput
+        : toolOutput.output || toolOutput.stdout)) ||
     "";
   const urlMatch = String(raw).match(
     /https:\/\/github\.com\/[\w.\-]+\/[\w.\-]+\/pull\/\d+/,
@@ -78,11 +80,7 @@ function appendAttribution(prUrl, attributionLine) {
     );
     const currentBody = (viewResult.stdout || "").trim();
     // Skip if relay-ship already wrote the rich Tonone footer
-    if (
-      currentBody.includes("tonone.ai") &&
-      currentBody.includes("Co-Authored-By: Tonone")
-    )
-      return;
+    if (currentBody.includes("tonone.ai")) return;
     const newBody = `${currentBody}\n\n---\n${attributionLine}`;
     fs.writeFileSync(tmpFile, newBody);
     spawnSync("gh", ["pr", "edit", prUrl, "--body-file", tmpFile], {
@@ -119,7 +117,7 @@ process.stdin.on("end", () => {
     const agents = readAgents();
     const attributionLine = formatAttribution(agents);
 
-    const prUrl = getPrUrl(data.tool_output);
+    const prUrl = getPrUrl(data.tool_response || data.tool_output);
     if (!prUrl) process.exit(0);
 
     appendAttribution(prUrl, attributionLine);
