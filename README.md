@@ -80,7 +80,7 @@ Grok runs Claude-format plugin hooks too. The ones that edit Claude Code's own s
 
 **Grok Bot** is xAI's cloud assistant, not a coding CLI, and has no SKILL.md or plugin import. Its only documented extension route is MCP: add a custom connector of type Remote HTTPS with `https://tonone.ai/mcp` for read-only lookup of agents and skills (it does not run them). Untested.
 
-### Codex, Cursor, Antigravity
+### Codex, Cursor, Antigravity, Capy
 
 All three read the same `SKILL.md` files and `AGENTS.md`, but each has its own agent format and plugin manifest. `scripts/gen-platforms.py` derives those into `portable/` (agents without Claude-only `model:`/`tools:` keys, Codex TOML agents, and a `tonone-core` plugin: 15 agents, 83 skills, no hooks). Skills that need Claude's plugin root (`apex-review`, `tonone-doctor`) are left out of it.
 
@@ -96,6 +96,8 @@ mkdir -p ~/.codex/agents && cp -n portable/codex/agents/*.toml ~/.codex/agents/ 
 ```
 
 **Cursor** (untested against a live Cursor): Customize -> From GitHub Repository -> `tonone-ai/tonone` (reads `.cursor-plugin/marketplace.json`). All 140 agents: `mkdir -p .cursor/agents && cp -n portable/agents/*.md .cursor/agents/`.
+
+**Capy** (untested against a live Capy): Settings -> MCP & plugins -> From GitHub repository -> `https://github.com/tonone-ai/tonone/tree/main/portable/capy`. Installs the 83 core skills, an `apex` router skill (routes to the `apex-*` skills and carries the 15 core agent definitions for dispatch as Capy subagents), plus the `tonone` MCP server (`npx -y tonone-mcp`, which routes to all 140 agents and 574 skills). Capy ignores plugin hooks and subagents, so those are Claude Code only. Updates need Sync in Capy.
 
 **Antigravity** (validated and installed with `agy`)
 

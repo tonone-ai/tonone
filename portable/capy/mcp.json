@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "tonone": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "tonone-mcp"
+      ]
+    }
+  }
+}

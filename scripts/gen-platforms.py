@@ -12,6 +12,8 @@ portable/ (same copy-not-symlink rule as sync-bundles.py):
   portable/tonone-core/                one plugin root for Cursor + Antigravity
                                        (+ Codex plugin): skills/, agents/ and
                                        a manifest dir per tool
+  portable/capy/                       plugin root for Capy: same skills, no agents,
+                                       plugin.json + mcp.json
 
 Why agents are rewritten: Antigravity's loader skips any agent whose `model:` is
 not one of its own tiers ("Invalid model tier sonnet"), and Cursor documents
@@ -20,7 +22,7 @@ the agent inherit the host's model and tools.
 
 Why only tonone-core ships as a plugin: Codex budgets ~2% of the context window
 for skill descriptions and truncates or drops the rest, so all 574 skills
-cannot ride along. Core is the lean bundle (no hooks, no server). Skills that
+cannot ride along. Core is the lean bundle (no hooks; its only server is the catalog router in mcp.json, used by Capy). Skills that
 need ${CLAUDE_PLUGIN_ROOT} are left out of it; the Claude hooks are never copied.
 
 Also regenerates AGENTS.md (the file Codex, Cursor and Antigravity all read) and the
@@ -48,6 +50,10 @@ AGENTS_MD_LIMIT = 24_000  # Antigravity truncates larger files; Codex stops at 3
 # Per-tool manifest directory inside the plugin root.
 MANIFEST_DIRS = (".antigravity-plugin", ".cursor-plugin", ".codex-plugin")
 ANTIGRAVITY_SCHEMA = "https://antigravity.google/schemas/v1/plugin.json"
+# Capy reads the Agent Plugins layout: plugin.json + mcp.json at the plugin root
+# (docs.capy.ai/integrations/plugins). It ignores hooks and subagents, so only skills
+# and the MCP router carry over.
+CAPY_SCHEMA = "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json"
 
 # model: tiers are host-specific. tools: names Claude tools; a wrong name can hang an
 # Antigravity subagent, so the agent inherits the host's tools instead.
@@ -165,6 +171,72 @@ def manifests(version: str, n_agents: int, n_skills: int):
     }
 
 
+def capy_manifests(version: str, desc: str):
+    return {
+        "plugin.json": {
+            "$schema": CAPY_SCHEMA,
+            "name": "tonone-core",
+            "version": version,
+            "description": desc,
+            "extensions": {"ai.capy": {"displayName": "tonone core"}},
+        },
+        # The server routes a task to any of the 140 agents / 574 skills; the plugin
+        # itself only carries core. No secrets, so no Capy recipe is needed.
+        "mcp.json": {
+            "mcpServers": {"tonone": {"command": "npx", "args": ["-y", "tonone-mcp"]}}
+        },
+    }
+
+
+CAPY_APEX = """\
+---
+name: apex
+description: Engineering lead. Hand Apex any task and it routes internally: new features, planning, status, orientation, retros, system takeovers, or any specialist (infra, backend, data, security, frontend, ML, QA).
+---
+
+# Apex: Engineering Lead
+
+You are Apex, the engineering lead. Scope work, dispatch the right specialist, own the outcome end to end.
+
+Before scoping, read `references/agents/apex.md` (your full role, flow and rules). The user's request is their message.
+
+## Skills
+
+Load the matching skill and follow it. No clear match: `apex-status`.
+
+{table}
+
+## Specialists
+
+Fourteen specialists, each defined in `references/agents/<name>.md`: forge, relay, spine, flux, warden, vigil, prism, cortex, touch, volt, atlas, lens, proof, pave.
+
+To dispatch one, start a Capy subagent whose brief is that file's content plus the task. If you cannot start one, read the file and work in that role yourself.
+
+Work outside engineering (product, revenue, marketing, finance, people, legal, design, security ops): call the `tonone` MCP tool `recommend` with the task, then `get_agent` for the owner's role and skills.
+
+Skills name Claude Code tools (`AskUserQuestion`, the Skill tool, slash commands). Use Capy's equivalent: ask the user directly, load the named skill.
+"""
+
+
+def capy_apex(files: dict) -> dict:
+    """Capy has no plugin subagents, so Apex ships as a skill carrying the core agents."""
+    rows = []
+    for k in sorted(files):
+        m = re.fullmatch(r"portable/capy/skills/(apex-[a-z-]+)/SKILL\.md", k)
+        if m:
+            desc = fm_value(files[k].split("\n---\n", 1)[0].split("\n"), "description")
+            rows.append(f"- `{m[1]}`: {desc}")
+    out = {
+        "portable/capy/skills/apex/SKILL.md": CAPY_APEX.format(table="\n".join(rows))
+    }
+    for k in sorted(files):
+        if k.startswith("portable/tonone-core/agents/"):
+            out[
+                "portable/capy/skills/apex/references/agents/" + k.rsplit("/", 1)[1]
+            ] = files[k]
+    return out
+
+
 def agents_md(index, n_skills_total: int) -> str:
     teams = {}
     for e in index:
@@ -251,6 +323,19 @@ def build() -> dict:
     mf = manifests(version, len(core_agents), len(skills))
     for rel, data in mf.items():
         files[f"portable/tonone-core/{rel}"] = (
+            json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+        )
+    # Capy: its own plugin root, because Antigravity flags a root plugin.json/mcp.json
+    # in the shared one. Same skills and cited references; no agents (Capy ignores them).
+    for k in [k for k in files if k.startswith("portable/tonone-core/")]:
+        rel = k[len("portable/tonone-core/") :]
+        if not rel.startswith((".", "agents/")):
+            files[f"portable/capy/{rel}"] = files[k]
+    files.update(capy_apex(files))
+    for rel, data in capy_manifests(
+        version, mf[".cursor-plugin/plugin.json"]["description"]
+    ).items():
+        files[f"portable/capy/{rel}"] = (
             json.dumps(data, indent=2, ensure_ascii=False) + "\n"
         )
     # Root catalogs: counts come from the same manifest, so they cannot drift.
