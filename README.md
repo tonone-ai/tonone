@@ -1,10 +1,10 @@
 # Tonone
 
-<a href="https://github.com/tonone-ai/tonone/releases/latest"><img src="https://img.shields.io/github/v/release/tonone-ai/tonone?label=version&color=green"></a> <img src="https://img.shields.io/badge/license-MIT-green"> <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Copilot%20CLI%20%7C%20Grok%20Build%20%7C%20Codex%20%7C%20Cursor-blue"> <a href="https://github.com/tonone-ai/tonone/stargazers"><img src="https://img.shields.io/github/stars/tonone-ai/tonone?style=social"></a>
+<a href="https://github.com/tonone-ai/tonone/releases/latest"><img src="https://img.shields.io/github/v/release/tonone-ai/tonone?label=version&color=green"></a> <img src="https://img.shields.io/badge/license-MIT-green"> <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Copilot%20CLI%20%7C%20Grok%20Build%20%7C%20Codex%20%7C%20Cursor%20%7C%20Capy-blue"> <a href="https://github.com/tonone-ai/tonone/stargazers"><img src="https://img.shields.io/github/stars/tonone-ai/tonone?style=social"></a>
 
 **Founder + Tonone = whole company.**
 
-140 specialist agents in 15 teams, plus 574 skills, for Claude Code, GitHub Copilot CLI, Grok Build, Codex, Cursor and Antigravity. Tell the lead what you're building. It scopes the work into depth tiers, shows which specialists each tier uses and what it costs, then runs the one you pick. MIT licensed.
+140 specialist agents in 15 teams, plus 574 skills, for Claude Code, GitHub Copilot CLI, Grok Build, Codex, Cursor, Antigravity and Capy. Tell the lead what you're building. It scopes the work into depth tiers, shows which specialists each tier uses and what it costs, then runs the one you pick. MIT licensed.
 
 ```bash
 claude plugin marketplace add tonone-ai/tonone
