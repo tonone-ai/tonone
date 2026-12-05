@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- **Capy support.** `scripts/gen-platforms.py` also generates `portable/capy/`: an Agent Plugins `plugin.json`, an `mcp.json` running `tonone-mcp`, the 83 core skills and an `apex` router skill carrying the 15 core agents. Capy ignores plugin hooks and subagents, so those stay Claude Code only. Install from GitHub: `.../tree/main/portable/capy`.
 - **GitHub Copilot CLI and Grok Build support.** Both read `.claude-plugin/marketplace.json`: `copilot plugin marketplace add tonone-ai/tonone` and `grok plugin install tonone-ai/tonone --trust`. Checked locally (Copilot CLI 1.0.118 and Grok 1.0.98 load the skills; Grok loads all 140 agents). Copilot agent loading is untested: the README copies `portable/agents/*.md` into `.github/agents/`. Grok Bot is documented as MCP-only.
 - **`hooks/host.js`** — `claudeOnly()` makes the status-bar setup, skill gate, update check, star ask and onboarding hooks exit silently outside Claude Code, so Grok Build (which runs Claude-format plugin hooks) never edits `~/.claude/settings.json`. Tests in `tests/test_host.js`; hook tests set `CLAUDECODE=1`.
 - **Codex, Cursor and Antigravity support.** `scripts/gen-platforms.py` generates `portable/` (140 agents without Claude-only `model:`/`tools:` keys, 140 Codex TOML agents, a `tonone-core` plugin with Antigravity, Cursor and Codex manifests), root marketplaces for Cursor and Codex, and a regenerated `AGENTS.md`. Antigravity previously skipped every agent (`Invalid model tier sonnet`). CI checks drift.
