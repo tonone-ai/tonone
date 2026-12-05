@@ -97,6 +97,37 @@ def test_core_ships_no_claude_hooks_or_plugin_root_refs():
         assert "CLAUDE_PLUGIN_ROOT" not in f.read_text(), f
 
 
+def test_capy_plugin_layout():
+    CAPY = REPO / "portable" / "capy"
+    assert not (CORE / "plugin.json").exists() and not (CORE / "mcp.json").exists()
+    assert not (CAPY / "agents").exists() and not (CAPY / "hooks").exists()
+    m = json.loads((CAPY / "plugin.json").read_text())
+    root = json.loads((REPO / ".claude-plugin" / "plugin.json").read_text())["version"]
+    assert m["name"] == "tonone-core" and m["version"] == root
+    assert m["extensions"]["ai.capy"]["displayName"]
+    mcp = json.loads((CAPY / "mcp.json").read_text())["mcpServers"]
+    # Capy skips servers carrying credentials; this one must stay secret-free.
+    assert mcp == {"tonone": {"command": "npx", "args": ["-y", "tonone-mcp"]}}
+    skills = list((CAPY / "skills").glob("*/SKILL.md"))
+    assert (
+        len(skills) == len(list((CORE / "skills").glob("*/SKILL.md"))) + 1
+        and len(skills) < 2000
+    )
+    apex = CAPY / "skills" / "apex"  # the router; Capy has no plugin subagents
+    assert len(list((apex / "references" / "agents").glob("*.md"))) == len(
+        list((CORE / "agents").glob("*.md"))
+    )
+    for f in skills:
+        desc = [
+            l
+            for l in f.read_text().split("\n---\n", 1)[0].split("\n")
+            if l.startswith("description:")
+        ]
+        assert (
+            desc and len(desc[0][12:].strip()) <= 1024
+        ), f  # Capy rejects the plugin above 1,024
+
+
 def test_agents_md_fits_antigravity_limit():
     assert len((REPO / "AGENTS.md").read_bytes()) <= 24_000
 
