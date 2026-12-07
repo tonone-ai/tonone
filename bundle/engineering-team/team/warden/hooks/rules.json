@@ -9,7 +9,12 @@
     "SECRET_HUMP": "(?:Pass(?:wd|word)?|PASS(?:WD|WORD)?|Secret|SECRET|Token|TOKEN|Api[_-]?Key|ApiKey|API[_-]?KEY|APIKEY|Access[_-]?Key|AccessKey|ACCESS[_-]?KEY|Auth[_-]?Token|AuthToken|AUTH[_-]?TOKEN|Client[_-]?Secret|ClientSecret|CLIENT[_-]?SECRET|Private[_-]?Key|PrivateKey|PRIVATE[_-]?KEY|Credentials?|CREDENTIALS?)",
     "SECRET_NAME": "(?:(?<![A-Za-z])(?:{{SECRET_LOWER}}|{{SECRET_MIXED}}|{{SECRET_HUMP}})|(?<=[A-Za-z]){{SECRET_HUMP}})",
     "SECRET_MIXED": "(?:api[_-]?Key|apiKey|access[_-]?Key|accessKey|auth[_-]?Token|authToken|client[_-]?Secret|clientSecret|private[_-]?Key|privateKey)",
-    "WORD_SHAPED": "^[A-Za-z]+(?:[-_. ][A-Za-z]+)+$"
+    "WORD_SHAPED": "^[A-Za-z]+(?:[-_. ][A-Za-z]+)+$",
+    "WARD_Q": "(?:[^\"'\\n;&|]|\"(?:\\\\.|[^\"\\\\])*\"|'[^']*')*",
+    "WARD_LEAD": "^(?:[^\"'\\\\]|\\\\.|\"(?:\\\\.|[^\"\\\\])*\"|'[^']*')*?(?:^|[;&|(\\n])\\s*",
+    "WARD_CMD": "{{WARD_LEAD}}(?:(?:[A-Za-z_]\\w*=\\S*|env|sudo|command|nohup|time)\\s+)*",
+    "WARD_GITOPTS": "(?:-[cC]\\s+(?:\"[^\"]*\"|'[^']*'|\\S+)\\s+|--[\\w-]+(?:=\\S+)?\\s+|-[pP]\\s+)*",
+    "WARD_SKIPENV": "(?:HUSKY=0(?![\\w.])|HUSKY_SKIP_HOOKS=\\S+|SKIP=\\S+)"
   },
   "rules": [
     {
@@ -377,6 +382,51 @@
       "needle": ["eval"],
       "all": ["\\beval\\s+[\"']?\\$"],
       "advice": "eval on an expansion executes whatever is in the variable. Use an array and \"${cmd[@]}\"."
+    },
+    {
+      "id": "shell-git-no-verify",
+      "title": "git hooks skipped with --no-verify",
+      "severity": "WARNING",
+      "targets": ["shell"],
+      "needle": ["--no-verify"],
+      "all": [
+        "{{WARD_CMD}}git\\s+{{WARD_GITOPTS}}(?:commit|push|merge|am|rebase|pull)(?=\\s){{WARD_Q}}\\s--no-verify(?![\\w=-])"
+      ],
+      "advice": "--no-verify skips the repo's hooks. Fix what the hook reports; bypass only if the user asked for it."
+    },
+    {
+      "id": "shell-git-commit-n",
+      "title": "git commit -n skips hooks",
+      "severity": "WARNING",
+      "targets": ["shell"],
+      "needle": ["git"],
+      "all": [
+        "{{WARD_CMD}}git\\s+{{WARD_GITOPTS}}commit(?=\\s){{WARD_Q}}\\s-[apqvseioz]*n(?=[a-zA-Z]*(?:\\s|$|[;&|)]))"
+      ],
+      "advice": "-n is --no-verify for commit. Fix what the hook reports; bypass only if the user asked for it."
+    },
+    {
+      "id": "shell-git-hookspath",
+      "title": "core.hooksPath override",
+      "severity": "WARNING",
+      "targets": ["shell"],
+      "needle": ["hookspath"],
+      "all": ["(?i){{WARD_CMD}}git\\s+{{WARD_Q}}core\\.hookspath"],
+      "none": [
+        "\\s--(?:get|get-all|get-regexp|unset|unset-all|list)(?![\\w-])"
+      ],
+      "advice": "Redirecting core.hooksPath can disable git hooks. Confirm it is meant to enable them, not skip them."
+    },
+    {
+      "id": "shell-git-hook-skip-env",
+      "title": "git hooks skipped by environment",
+      "severity": "WARNING",
+      "targets": ["shell"],
+      "needle": ["husky", "skip="],
+      "all": [
+        "{{WARD_LEAD}}(?:export\\s+{{WARD_SKIPENV}}|(?:[A-Za-z_]\\w*=\\S*\\s+)*{{WARD_SKIPENV}}\\s+(?:[A-Za-z_]\\w*=\\S*\\s+)*git\\s)"
+      ],
+      "advice": "HUSKY=0, HUSKY_SKIP_HOOKS and SKIP= disable git hooks. Fix what the hook reports; bypass only if the user asked for it."
     }
   ]
 }

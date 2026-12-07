@@ -78,7 +78,7 @@ XL — Production-hardened (+ Proof + Forge, ~450K tokens, ~$0.80)
 XXL — Full team, high assurance (all relevant specialists in parallel + adversarial review pass, ~800K-1M tokens, ~$1.50+)
       Major system build or migration. Multiple independent review rounds before delivery. Consider dispatching via the Workflow tool at this scale.
 
-+ Apex overhead (opus): ~[X]K tokens
++ Apex overhead: ~[X]K tokens
 
 My recommendation: [tier] because [reason].
 ```
@@ -95,6 +95,8 @@ Lead with your recommendation and why. Fill in real specialists and numbers for 
 - **Inline** — you implement the tasks in this session under the same scope and stopping rules, then dispatch one review of the whole branch at the end. Cheapest and fastest; no independent check until the end, and it needs the plan to carry the design.
 
 Recommend one, in a sentence drawn from the plan itself: how much the tasks depend on each other's interfaces, how many there are, what a shipped mistake would cost. The XS and S tiers are inline by definition; XL and XXL are dispatched by definition; M and L are a real choice.
+
+5d. **Write the plan as decisions, then run a builder check (when a written plan is called for).** A plan records what an implementer cannot guess: the file, the exact signature, the spec's own values, the test name with its assertions, the command that verifies and the output that means pass. It is not the code. Write a body only for an algorithm those do not determine, and send any cross-task reference through the owning task's interface. Planning that drifts into building burns the budget before the user has picked anything; if a scratch implementation appears while you plan, stop and delete it. Before saving, compare the plan's length to the brief's: a plan several times longer than the brief is a transcript, so cut bodies back to signatures and assertions. Then dispatch one fresh reader with only the plan, told to read it as the specialist who must build it and list what they would still have to ask. Answer what the brief already settles, make the minor calls yourself and label them yours, and bring the user only the questions that change what gets built, in one round.
 
 6. **Dispatch specialists at the chosen depth.** Run independent specialists in parallel. Run dependent specialists sequentially. Give each specialist clear scope, constraints, context about what others are doing, and budget guidance.
 

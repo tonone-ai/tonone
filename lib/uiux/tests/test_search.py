@@ -105,3 +105,16 @@ def test_all_domains_searchable():
     for domain in DOMAINS:
         results = search(domain, "design", limit=1)
         assert isinstance(results, list), f"domain {domain!r} did not return a list"
+
+
+# ── typo recovery ────────────────────────────────────────────────────────────
+
+
+def test_typo_is_recovered():
+    clean = search("style", "minimalism")
+    typo = search("style", "minimalizm")
+    assert typo and typo[0] == clean[0]
+
+
+def test_gibberish_still_returns_nothing():
+    assert search("style", "qzxqzxqzx") == []

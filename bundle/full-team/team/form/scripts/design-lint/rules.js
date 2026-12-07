@@ -720,6 +720,54 @@ const rules = [
     },
   },
   {
+    id: "clay-accent",
+    tier: "advisory",
+    severity: "info",
+    fileTypes: ALL,
+    message:
+      "Terracotta/clay accent (near #D97757), the warm-orange default of AI-built pages.",
+    fix: "Derive the accent from the brief's subject; if the brief names this hue, keep it and note the deviation.",
+    detect(ctx) {
+      const out = [];
+      const re = /#[0-9a-fA-F]{6}\b/g;
+      let m;
+      while ((m = re.exec(ctx.clean))) {
+        const c = parseColor(m[0]);
+        if (!c) continue;
+        const d = Math.hypot(c.r - 0xd9, c.g - 0x77, c.b - 0x57);
+        if (d <= 24) out.push({ line: ctx.lineAt(m.index) });
+      }
+      return out;
+    },
+  },
+  {
+    id: "template-chrome",
+    tier: "advisory",
+    severity: "info",
+    fileTypes: MK,
+    message:
+      "Template chrome in copy: middle-dot meta string, CAPS label with a spaced em dash, or an arrow appended to a link or button.",
+    fix: "Write the meta as a sentence or a real list, drop the dash label, and let the link text carry the action without a glyph.",
+    detect(ctx) {
+      const out = [];
+      const dot = /\s(?:·|&middot;|&#183;)\s/g;
+      const re = />([^<>{}]+)</g;
+      let m;
+      while ((m = re.exec(ctx.markup || ""))) {
+        const t = m[1];
+        const at = ctx.lineAt(m.index + 1);
+        const dots = (t.match(dot) || []).length;
+        if (dots >= 2 && !/©|&copy;/.test(t)) out.push({ line: at });
+        else if (/^\s*[A-Z][A-Z0-9 ]{2,}\s[—–]\s\S/.test(t))
+          out.push({ line: at });
+      }
+      const arrow = /<(a|button|Link)\b[^>]*>\s*[^<>{}]*?\s*(?:→|&rarr;)\s*</g;
+      while ((m = arrow.exec(ctx.markup || "")))
+        out.push({ line: ctx.lineAt(m.index) });
+      return out;
+    },
+  },
+  {
     id: "pure-black-white",
     tier: "immediate",
     severity: "warning",

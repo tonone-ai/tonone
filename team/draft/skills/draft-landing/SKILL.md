@@ -57,6 +57,7 @@ CTA copy guidance:   {cta_guidance}
 - Never skip the "so what?" test per section — if a section can't answer it, cut it
 - Never add sections without a clear conversion purpose
 - Never place the primary CTA below the fold on the first screen
+- Never open with a button that points at the visitor's task when the task can sit on the first screen in working form (a search field, open slots, a live calculator); if the job is a doing, section 1 is the doing
 - Never structure the page without knowing the primary audience and their job-to-be-done
 
 ## Delivery

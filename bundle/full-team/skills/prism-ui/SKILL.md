@@ -233,6 +233,10 @@ Write all files the feature needs. Don't stop at the page file.
 
 Before declaring done, check against `team/form/reference/craft-floor.md` (if not installed, check these): empty/error/loading state on every data view; `dvh`/`svh` not `vh`; tabular numerals on figures; `text-wrap: balance`/`pretty`; focus-visible and 44px touch targets; no emoji icons, placeholder-as-label, lorem ipsum, or layout shift. Report the dial values used and any floor item skipped with its reason.
 
+### Step 4b: Check Fidelity to the Approved Comp
+
+If the spec came with an approved mock, screenshot, or comp, the build is checked against it, not against your memory of it. Compare the first viewport at the comp's width, then each distinct component (a repeated card counts once) against the matching region of the comp. List every delta in spacing, type size and weight, color, radius, and imagery as `matches` or `drifts: <what>`. Fix the drifts, or list each one you kept with a reason. No approved comp: skip this step and say so. Do not edit the comp to match the build.
+
 ### Step 5: Summarize
 
 ```

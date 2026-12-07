@@ -2,7 +2,7 @@
 
 > Codex, Cursor, Antigravity, GitHub Copilot CLI and Grok Build read this file. Claude Code users: see `CLAUDE.md`.
 
-140 specialist agents across 15 teams and 574 skill workflows. Each agent owns one domain; each skill is a step-by-step workflow.
+140 specialist agents across 15 teams and 576 skill workflows. Each agent owns one domain; each skill is a step-by-step workflow.
 
 ## Use
 
