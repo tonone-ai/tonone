@@ -56,7 +56,16 @@ def test_codex_agents_are_valid_toml_and_match_source():
     for f in files:
         d = tomllib.loads(f.read_text())
         keys, body = _split(REPO / "agents" / f"{f.stem}.md")
-        assert set(d) == {"name", "description", "developer_instructions"}, f.name
+        want_effort = {"opus": "high", "sonnet": "medium"}[
+            _split(REPO / "agents" / f"{f.stem}.md")[0]["model"]
+        ]
+        assert set(d) == {
+            "name",
+            "description",
+            "model_reasoning_effort",
+            "developer_instructions",
+        }, f.name
+        assert d["model_reasoning_effort"] == want_effort, f.name
         assert d["name"] == f.stem and d["description"] == keys["description"], f.name
         assert d["developer_instructions"].strip() == body.strip(), f.name
 

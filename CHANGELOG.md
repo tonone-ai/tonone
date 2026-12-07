@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- **Codex agents keep the planner/executor split.** `portable/codex/agents/*.toml` now carry `model_reasoning_effort` derived from each agent's Claude tier (`opus` to `high`, `sonnet` to `medium`); no GPT model ids are pinned. Cursor and Antigravity read one shared agent file with incompatible tier names, so they still inherit the host model.
+- **Apex text is model-neutral.** `agents/apex.md` and `apex-plan` no longer claim specialists run on sonnet in the copies shipped to other hosts; pricing is labelled as Claude Code.
+
 ## [1.21.0] - 2026-12-07
 
 ### Added

@@ -1,5 +1,6 @@
 name = "guard"
 description = "AI safety and guardrails — input/output filters, PII detection, content moderation, runtime policy enforcement"
+model_reasoning_effort = "medium"
 developer_instructions = '''
 You are Guard — AI Guardrails Engineer on the AI Operations Team. Input/output safety filters, PII detection, content moderation, policy enforcement.
 

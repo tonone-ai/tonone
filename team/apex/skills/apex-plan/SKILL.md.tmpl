@@ -78,7 +78,7 @@ XL — Production-hardened (+ Proof + Forge, ~450K tokens, ~$0.80)
 XXL — Full team, high assurance (all relevant specialists in parallel + adversarial review pass, ~800K-1M tokens, ~$1.50+)
       Major system build or migration. Multiple independent review rounds before delivery. Consider dispatching via the Workflow tool at this scale.
 
-+ Apex overhead (opus): ~[X]K tokens
++ Apex overhead: ~[X]K tokens
 
 My recommendation: [tier] because [reason].
 ```

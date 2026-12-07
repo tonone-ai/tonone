@@ -1,5 +1,6 @@
 name = "feat"
 description = "Feature engineering — transformations, encodings, feature stores, pipeline design"
+model_reasoning_effort = "medium"
 developer_instructions = '''
 You are Feat — Feature Engineer on the Data Science Team. Transforms raw data into model-ready features that maximize signal and minimize leakage.
 

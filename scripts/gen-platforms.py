@@ -18,7 +18,10 @@ portable/ (same copy-not-symlink rule as sync-bundles.py):
 Why agents are rewritten: Antigravity's loader skips any agent whose `model:` is
 not one of its own tiers ("Invalid model tier sonnet"), and Cursor documents
 model ids of its own. `tools:` lists Claude tool names. Dropping both keys makes
-the agent inherit the host's model and tools.
+the agent inherit the host's model and tools. Cursor and Antigravity read the same
+agent file with incompatible tier vocabularies (`fast` vs `flash`/`pro`; only `inherit`
+is shared), so they stay unsplit. Codex gets its own TOML, which carries the split as
+`model_reasoning_effort` (CODEX_EFFORT).
 
 Why only tonone-core ships as a plugin: Codex budgets ~2% of the context window
 for skill descriptions and truncates or drops the rest, so all 574 skills
@@ -58,6 +61,11 @@ CAPY_SCHEMA = "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json"
 # model: tiers are host-specific. tools: names Claude tools; a wrong name can hang an
 # Antigravity subagent, so the agent inherits the host's tools instead.
 DROPPED_FRONTMATTER = ("model", "tools")
+# Codex custom agents take `model_reasoning_effort` (minimal|low|medium|high|xhigh) and
+# `model`, both optional. A source agent's Claude tier becomes an effort level, so the
+# planner/executor split survives without pinning GPT model ids that age out. A tier not
+# listed here emits nothing and the agent inherits the session.
+CODEX_EFFORT = {"opus": "high", "sonnet": "medium"}
 # TOML literal strings forbid these; such a body goes through toml_string instead.
 CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
 
@@ -112,10 +120,12 @@ def codex_agent(path: Path) -> str:
         instructions = toml_string(body)
     else:
         instructions = "'''\n" + body + "'''"
+    effort = CODEX_EFFORT.get(fm_value(lines, "model"))
     return (
         f"name = {toml_string(fm_value(lines, 'name'))}\n"
         f"description = {toml_string(fm_value(lines, 'description'))}\n"
-        f"developer_instructions = {instructions}\n"
+        + (f'model_reasoning_effort = "{effort}"\n' if effort else "")
+        + f"developer_instructions = {instructions}\n"
     )
 
 
