@@ -162,6 +162,17 @@ UPGRADE COPY:
 FRICTION: zero — no sales call, no wait, instant access on payment
 ```
 
+**Paywall moment rules.** The trigger decides who sees the screen; these rules decide whether the screen earns the upgrade or burns trust:
+
+- Show it after the user has reached the aha moment, never during onboarding and never mid-task in a way that destroys their work.
+- Always include a visible way back ("Not now", "Continue on Free"). A paid-only product still needs a clear path to go back or leave.
+- Show the paid feature working or previewed, not just a lock icon.
+- A limit screen says which limit was hit, what the user keeps, and what upgrading changes.
+- A trial-ending notice states what ends, what data stays, and the date. Warnings are real dates, never timers that reset.
+- After a dismissal, back off: set a cooldown and a cap on repeat prompts, and track both.
+- Guardrail for every paywall change: free-user activation and retention, plus early cancel or refund rate, not only upgrade rate.
+- Any lift number is a `hypothesis` until the experiment reads out.
+
 Rank triggers by conversion likelihood. The trigger hit by the most activated users is the primary trigger — optimize it first.
 
 ---

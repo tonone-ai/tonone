@@ -122,9 +122,23 @@ If requested, also write:
 **In-product empty state:** "[Friendly observation]. [What to do]. [CTA button]"
 **Tooltip:** 1 sentence, imperative voice, tells user what this does or what to do
 
-### Step 8: Run the Copy Gate
+### Step 8: Run the Persuasion Check
 
-Prompts tell the writer what not to do; the gate checks that it didn't. Before presenting, write the copy to `.tonone/pitch/copy-drafts.md`, one `=== <section>` block per section (hero, problem, solution, proof, CTA). An email subject line goes in its own block with a `Subject:` line. Check it:
+For every lever the copy pulls (social proof, scarcity, anchoring, loss framing, commitment, reciprocity), write one line: the lever, the behavioural principle behind it, and the sentence that uses it. A lever you cannot name is a guess; cut it or rewrite it. Then apply the honesty test: would the visitor still feel fairly treated if they saw exactly how the sentence was built?
+
+Refuse and rewrite:
+
+- **Urgency or scarcity that is not real** — countdown timers that reset, "only 3 left" with no inventory behind it, "offer ends tonight" that does not end.
+- **Proof that is not proof** — invented counts, unattributed quotes, logos without permission, "most popular" with no basis.
+- **Confirmshaming** — a decline button that insults the reader ("No, I like paying more").
+- **Hidden terms** — a price, renewal, or cancellation condition that appears only after the click. "Cancel anytime" must be true in the product.
+- **Anchoring on a price nobody pays** — a struck-through "was" price that was never charged.
+
+Mark each persuasion line `hypothesis` until a test or research result backs it. Never quote a conversion lift from another company as the expected result for this one.
+
+### Step 9: Run the Copy Gate
+
+Step 8 is a judgment call; the gate is the mechanical floor. Prompts tell the writer what not to do; the gate checks that it didn't. Before presenting, write the copy to `.tonone/pitch/copy-drafts.md`, one `=== <section>` block per section (hero, problem, solution, proof, CTA). An email subject line goes in its own block with a `Subject:` line. Check it:
 
 ```bash
 gate=""
@@ -142,7 +156,7 @@ Any `FAIL` (exit 1), such as an unfilled `[Customer X]` slot, a TODO, or a spam 
 
 `--slop` adds the copy-slop floor (AI-tell words, residue, capped em dashes and "not X, but Y" frames; see `/copy-slop`). A word the client supplied, such as a product name, is waived with `--waive <term>` or `.tonone/copy-waivers.json`, with a reason. It's a floor, not taste: you still decide what stays.
 
-### Step 9: Present Copy
+### Step 10: Present Copy
 
 {{> output-kit}}
 

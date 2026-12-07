@@ -61,6 +61,7 @@ Use the Playing to Win cascade when setting direction: winning aspiration → wh
 - Strategic bets need an explicit kill condition and a validation timeline
 - OKRs describe desired outcomes, not feature deliveries
 - RICE scores are inputs to judgment, not replacements for it
+- A bet resting on low-confidence or opinion-only evidence starts with a discovery or small reversible test, not a full build; state what evidence would raise confidence and who owns getting it
 - Never produce a roadmap without first stating the strategic anchor — the company-level problem the roadmap is solving
 
 ## Gstack Skills

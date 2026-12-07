@@ -162,12 +162,14 @@ Before handing off, check:
 [ ] Primary action is the most visually prominent interactive element
 [ ] Empty state is wireframed with real copy (not "[empty state message]")
 [ ] Every interactive element has an annotation
-[ ] Error state or validation behavior noted for any form inputs
+[ ] Error state or validation behavior noted for any form inputs (inline by the field, focus on the first error, submit guarded against double-fire, paste allowed, unsaved input protected)
+[ ] A failed load is wireframed apart from the empty state, with a retry
+[ ] State that should survive reload or sharing (filter, tab, page) is marked as living in the URL
 [ ] Responsive behavior stated
 [ ] Pattern decision documented (fit or break, with rationale)
 ```
 
-If all seven are checked: ship it. Prism and Form don't need more fidelity than this — they need specificity about hierarchy and behavior.
+If every line is checked: ship it. Prism and Form don't need more fidelity than this — they need specificity about hierarchy and behavior.
 
 ---
 

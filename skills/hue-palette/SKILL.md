@@ -29,7 +29,7 @@ Gather brand inputs (logo colors, existing assets, tone), target platforms (web,
 
 ### Step 2: Produce Output
 
-Design and document the full palette: brand → semantic → surface layers. Include all light/dark mode token mappings. Verify WCAG contrast ratios for all text/background combos.
+Design and document the full palette: brand → semantic → surface layers. Include all light/dark mode token mappings. Verify WCAG contrast ratios for all text/background combos. Convert each color to the format it ships in first (hex for sRGB tokens), reducing chroma if it falls outside the gamut, and check contrast on the converted value.
 
 ### Step 3: Summary
 
@@ -42,6 +42,7 @@ Output a brief summary:
 ## Key Rules
 
 - Follow the output format defined in docs/output-kit.md
+
 - Stage-appropriate output: a solo dev needs different depth than an enterprise team
 - Always flag assumptions clearly
 

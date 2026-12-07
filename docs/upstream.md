@@ -143,7 +143,7 @@ The skill catalogue went from ~19 skills when `form-brief` was built (May 2026) 
 
 ## Sweep of 2026-12-07
 
-Ten plugins reviewed in one pass: five tonone already tracked (superpowers, impeccable, caveman, ui-ux-pro-max, frontend-design) and five new upstreams (ECC, ponytail, humanizer, find-skills, OmniRoute). Every pin now matches its latest release. open-design, open-seo and harvey have moved since their pins; they were outside this pass.
+Ten plugins reviewed in one pass: five tonone already tracked (superpowers, impeccable, caveman, ui-ux-pro-max, frontend-design) and five new upstreams (ECC, ponytail, humanizer, find-skills, OmniRoute). Every pin in this pass matches its latest release. open-design was swept the same day (next section). open-seo and harvey have moved since their pins and were outside both passes.
 
 Standing decisions held: impeccable's runtime and hooks, caveman's proxy, CLI and memory compressor, and any new roster agent stay out (the roster is still 140). Two new skills landed, so the skill count is 576.
 
@@ -283,6 +283,45 @@ The repo is the `npx skills` CLI; find-skills is one 5.5KB skill inside it. It i
 **Not taken:** the gateway, its cache, prompt compression, PII masker, traffic inspector and every provider integration.
 
 **Not audited:** the postinstall script, the dependency tree and full telemetry of the 1.2GB repo (a grep found no explicit phone-home analytics). The quota claims come from the review's reading of its docs; the implementation agent did not re-read them.
+
+## open-design open-design-v0.27.3 (read 2026-12-07)
+
+[nexu-io/open-design](https://github.com/nexu-io/open-design) is Apache-2.0, so everything below is fresh wording. Nine releases since the v0.23.0 pin (v0.24.0 to v0.27.3, 2026-09-22 to 2026-12-02). Standing decisions held: no new roster agents (still 140), no runtime, media or sharing surfaces, nothing that sends data off the machine. No skills were added; the skill count stays 576.
+
+### open-design (design side)
+
+The release notes are product and runtime notes (desktop updates, sharing, comments, motion video, BYOK models, billing). One portable behaviour: a failed project-list read shows an error with a retry, not "no projects". The four catalogue entries from the v0.23.0 "worth a look" list are shims, so each real source was read instead.
+
+**Real sources:** `theme-factory` is anthropics/skills (Apache-2.0). `color-expert` is meodai/skill.color-expert (CC-BY-4.0). `apple-hig` is raintree-technology/apple-hig-skills, now hig-doctor (MIT for its own files; the HIG text is Apple's and unlicensed). `web-design-guidelines` is vercel-labs/web-interface-guidelines (MIT). All four were taken as ideas only.
+
+**Taken:**
+
+- **A failed load is never drawn as empty**, plus the web mechanics models skip: `theme-color`, scroll chaining in sheets, input `type` and `autocomplete`, blocked paste, `min-width: 0` for text in flex, `translate="no"`. `craft-floor.md` and the Form persona.
+- **Gamut: check the value you ship.** An OKLCH colour converted to hex is clipped and shifts hue, so contrast measured on the authored value is wrong. Reduce chroma, never lightness or hue. `color-and-contrast.md`, `hue-palette`, Hue persona.
+- **Sample pixels, never eyeball a screenshot.** `form-brief` phase 1b, `hue-recon`, Form and Hue personas.
+- **Chart marks take a border**, since three or more series cannot all hold 3:1 against each other. `color-and-contrast.md`, Hue persona.
+- **Per-theme contrast.** Every theme and white-label tenant is checked on every foreground and background pair, with `on-*` tokens derived per theme. `tone-theme`, Tone persona.
+- **Mobile accessibility tested at the extremes:** largest text, Reduce Motion, Increase Contrast, Reduce Transparency, dark appearance, insets and edge-to-edge, gesture alternatives, system back. `touch-audit`, Touch persona.
+- **Form behaviour in wireframes:** submit guard, inline errors with focus on the first, paste allowed, unsaved-input protection, URL-held state, and a failed load wireframed apart from the empty state. `draft-wireframe`, Draft persona.
+
+**Not taken:** the runtime, sharing, comments, motion and media surfaces; Skill Discovery; the theme preset catalogue and showcase (`form-deal` ships palettes); APCA (WCAG 2 AA stays the audit measure); color-expert's large reference, pigment mixing and naming systems; the HIG component catalogue; hydration and virtualization rules (Prism territory); copy-case rules (Copy owns them). A plan request staying a plan is already Apex's plan gate.
+
+**Not audited:** the full colour-expert references and HIG skill bodies. Release bodies were read as published, not diffed against upstream code. Licences come from the GitHub API and repo files, not legal review.
+
+### open-design (growth and research side)
+
+Four more entries from the same list, read at the latest tag. `marketing-psychology` and `paywall-upgrade-cro` are shims for coreyhaines31/marketingskills (MIT; the real skills are `marketing-psychology` and `paywalls`) and carry no content of their own. `research-decision-room` and `pr-feedback-quality-gate` are original open-design skills (Apache-2.0).
+
+**Taken:**
+
+- **A persuasion check in `pitch-copy` (step 8).** Every lever is named with its principle and labelled `hypothesis`. Fake urgency, invented proof, confirmshaming, hidden terms and phantom "was" prices are refused. Pitch had named frameworks but no honesty rule on persuasion levers. Pitch persona rule.
+- **Paywall moment rules in `surge-plg`, revenue guardrails in `surge-experiment`.** Show the paywall after the aha moment, always leave a visible way back, use real trial-end dates and a dismissal cooldown. Revenue experiments guard free-user activation and retention and the early cancel or refund rate; dark-pattern variants are not testable. Surge persona rule and anti-pattern.
+- **Graded evidence in `echo-feedback`.** Themes are rated High, Medium or Low by evidence type, stakeholder opinion is kept out of user-evidence counts, conflicts are shown, and Low evidence means discovery before a build. `crest-roadmap` bet cards gain an Evidence line. Echo and Crest persona rules.
+- **Feedback triage in `apex-review` (step 8).** Each comment is accepted, downgraded or rejected with a reason before any code changes, then the smallest fix that keeps the original invariant, in an isolated worktree when the checkout is dirty, and a re-review before commit. Apex persona iron rule.
+
+**Not taken:** the decision-room HTML artifact, opportunity matrix (RICE exists) and experiment queue (`surge-experiment` exists); the long mental-model catalogue; the PR gate's twelve-hourly polling and its repo-specific `pnpm guard`; its Claude CLI cross-review (`apex-second-opinion` covers it, and the data-sending concern applies).
+
+**Not audited:** the two MIT shim targets were read in part, so these are ideas, not ports. The "10 to 15 percent per step" and K-factor figures already in `surge-plg` are uncited and were left alone.
 
 ## How to run the next sweep
 

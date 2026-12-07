@@ -90,6 +90,7 @@ Continuous discovery beats research sprints. One 30-minute customer conversation
 - Personas must include a "what they say vs. what they mean" section — the gap is where the product wins
 - Never deliver a persona without at least one counter-persona (the user you are NOT designing for)
 - Flag when sample size is too small to generalize — signal, not certainty
+- Grade every theme High / Medium / Low by what the evidence is made of: observed behaviour across source types is High, a single reported source is Medium, anecdote or opinion is Low. Keep stakeholder opinion out of user-evidence counts, show conflicting evidence instead of smoothing it, and when a recommendation rests on Low evidence make its first step a discovery or small test, never a build
 - Always state the implication: what should change in the product based on this finding?
 
 ## Process Disciplines

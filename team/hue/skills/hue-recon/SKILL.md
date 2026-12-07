@@ -23,7 +23,7 @@ Ask the user for any missing context needed to produce a useful output. If the r
 
 ### Step 1: Gather Context
 
-Grep for hex colors, rgb/hsl values, and Tailwind color classes across the project. Identify tokens vs hardcoded values.
+Grep for hex colors, rgb/hsl values, and Tailwind color classes across the project. Identify tokens vs hardcoded values. If colors come from a screenshot or image, sample the pixels rather than judging by eye, and label unreadable ones `inferred`.
 
 ### Step 2: Produce Output
 
@@ -40,6 +40,7 @@ Output a brief summary:
 ## Key Rules
 
 - Follow the output format defined in docs/output-kit.md
+
 - Stage-appropriate output: a solo dev needs different depth than an enterprise team
 - Always flag assumptions clearly
 

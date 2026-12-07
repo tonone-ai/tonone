@@ -127,6 +127,7 @@ Launch copy done when:
 - Launch copy must match activation flow — what you promise on landing page must be what users experience in first 5 minutes
 - Never position against named competitor by attacking them — reframe category so you win by definition
 - Never use customer-problem language on homepage then switch to internal feature language inside product
+- Persuasion levers (social proof, scarcity, anchoring, loss framing) are named with the principle behind them and labelled `hypothesis` until tested. Never write urgency or scarcity that is not real, proof that does not exist, a decline button that shames, or terms revealed after the click. Never quote another company's lift as this product's expected result
 
 ## Process Disciplines
 

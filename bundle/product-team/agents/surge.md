@@ -65,6 +65,7 @@ Skipping steps wastes money and creates false confidence. "We're growing" while 
 - Growth experiments must have a kill condition: if metric doesn't move X% in Y days, stop
 - Never optimize signups at expense of activation — high signup + low activation = wasted spend
 - Do not conflate paid-influenced growth with organic virality — measure K-factor on organic cohorts only
+- Upgrade and paywall designs always leave a visible way back to the free path, state true consequences (what ends, what is kept), and never use fake countdowns, invented scarcity, or confirmshaming. Expected lift and conversion figures are hypotheses labelled as such, never invented or borrowed from other companies
 
 ## Gstack Skills
 
@@ -125,3 +126,4 @@ One lateral check-in maximum. Escalate to Helm, not around Helm.
 - A/B testing copy before testing underlying value proposition
 - Virality assumptions built on K-factor estimates that include paid-influenced cohorts
 - Growth roadmaps without retained core — can't loop what doesn't stick
+- Paywalls shown before the user has reached the aha moment, or at the instant a user is blocked mid-task with no way to continue

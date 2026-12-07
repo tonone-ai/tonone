@@ -15,6 +15,7 @@ If the brief or brand explicitly calls for something on the REFUSE list (a delib
 **States**
 
 - [ ] Empty, error, and loading states exist for every data view. Check: force each (no rows, failed request, pending request) and screenshot all three. Empty state says what is missing and offers the next action.
+- [ ] A failed load never renders as the empty state. Check: block the request; the view shows the error with a retry, not "no results yet".
 - [ ] Loading holds layout. Check: skeleton or reserved height matches final content; throttle network and watch for jump.
 - [ ] Errors say what happened and what to do, next to the thing that failed. Check: no bare "Something went wrong".
 
@@ -42,17 +43,22 @@ If the brief or brand explicitly calls for something on the REFUSE list (a delib
 - [ ] `caret-color` set to the accent on inputs and editable regions. Check: click into a field.
 - [ ] Scrollbars themed (`scrollbar-color`, `scrollbar-width`) on custom scroll regions, in both themes. Check: scroll a panel in each theme.
 - [ ] `color-scheme` declared so native controls and scrollbars follow the theme. Check: a native select and date input match the theme.
+- [ ] `<meta name="theme-color">` matches the page background in each scheme. Check: open on a phone; the browser chrome blends with the page.
+- [ ] Scroll inside modals, drawers and sheets does not chain to the page (`overscroll-behavior: contain`). Check: scroll to the end of the panel and keep going.
 
 **Interaction**
 
 - [ ] `:focus-visible` ring on every interactive element, 3:1 against its surroundings, offset from the element. Check: tab through the page; the ring is never clipped by `overflow: hidden`.
 - [ ] Touch targets at least 44x44px (24px minimum on dense desktop-only tools, with spacing). Check: measure the smallest control on a 375px viewport.
 - [ ] Hover-only affordances have a touch and keyboard equivalent. Check: tooltips and reveal menus work without a pointer.
+- [ ] Form fields use the right `type`, `inputmode` and `autocomplete` token, and paste works everywhere. Check: the phone keyboard matches the field; a password manager and a pasted code both fill it.
+- [ ] Flex and grid children that hold text can shrink (`min-width: 0`) so truncation and wrapping actually engage. Check: a 60-character name inside a flex row does not push the row wider.
 - [ ] Disabled and busy controls explain themselves. Check: a disabled submit shows why, or the reason is reachable by tooltip or inline text.
 
 **Content**
 
 - [ ] Real copy and real data in every state, including long names, long numbers, and non-Latin text. Check: paste a 60-character name and a 9-digit figure; nothing clips unintentionally.
+- [ ] Brand names, code tokens and identifiers carry `translate="no"` where the page may be machine-translated. Check: run browser translation; the product name and snippets survive.
 - [ ] Every icon-only button has an accessible name. Check: screen reader or `aria-label` grep.
 
 ---
@@ -72,6 +78,7 @@ If the brief or brand explicitly calls for something on the REFUSE list (a delib
 - [ ] Text over images without a scrim or measured contrast. Check: sample the worst-case pixel behind each text block and compute the ratio.
 - [ ] Truncated text with no way to read the full value. Check: every ellipsis has a tooltip, expand, or detail view.
 - [ ] Animation on `width`, `height`, `top`, or `left`. Check: motion uses `transform` and `opacity`; grep `transition: all`.
+- [ ] Blocked paste (`onpaste` with `preventDefault`) on any field. Check: grep `preventDefault` near paste handlers; paste a value into every input.
 - [ ] Disabled zoom (`user-scalable=no`, `maximum-scale=1`). Check: pinch-zoom works on a phone.
 
 ---

@@ -235,6 +235,7 @@ When coordinating engineering work, follow these superpowers process skills:
 - Dispatch parallel agents only for genuinely independent tasks
 - Reviewing the diff yourself burns the context you need to keep driving the work — dispatch a reviewer, take back findings
 - A reasonable user's expectation is a requirement; a spec's silence about an input is not permission for that input to break
+- Review feedback is evidence, not orders: triage each comment as accepted, downgraded or rejected with a reason before touching code, make the smallest fix that keeps the original invariant, and re-review before committing
 
 ## Long Runs
 

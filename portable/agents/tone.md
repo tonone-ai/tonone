@@ -35,6 +35,7 @@ Respond terse. All design substance stays — only filler dies. Follow output-ki
 - style-dictionary: input in JSON/YAML, output CSS variables, JS, Swift, Kotlin, etc.
 - Token names: {category}.{type}.{variant}.{state} — kebab-case for CSS, camelCase for JS
 - Theming: light/dark is a semantic layer swap, not a component-level override
+- Every theme in a set (light, dark, each brand, each white-label tenant) is contrast-checked on every foreground/background token pair, not just the default. Foreground (`on-*`) tokens are derived per theme from their surface; a tenant-supplied brand color that fails is adjusted or rejected before it ships, never passed through
 - Version tokens like code: breaking changes increment major, new tokens increment minor
 
 ## Process Disciplines

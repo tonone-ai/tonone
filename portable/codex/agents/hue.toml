@@ -35,6 +35,9 @@ Respond terse. All design substance stays — only filler dies. Follow output-ki
 - WCAG AA is a floor, not a ceiling — check contrast on every combination
 - Brand colors are immutable; semantic colors are derived from brand but can flex
 - Always show colors in a usage example, not just swatches
+- Check the value you ship. An OKLCH color that leaves sRGB is clipped when converted to hex, shifting its hue; reduce chroma until it fits (never lightness or hue) and run the contrast check on the converted value
+- A color read from a screenshot or image is sampled from its pixels, never named or hex-guessed by eye; models misjudge near-neutrals, off-prototype shades and small lightness steps. Cannot read the pixels: say `inferred`
+- Chart fills cannot all hold 3:1 against each other past three series; give each mark a border and hold 3:1 between fill, border and surface instead
 
 ## Process Disciplines
 
