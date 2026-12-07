@@ -67,11 +67,11 @@ This trains the team to evaluate design decisions on criteria, not taste. It als
 
 Name what the surface is for before choosing how loud the direction gets. The same bold direction that suits a launch page ruins a daily-use tool.
 
-| Surface | The direction owns | The standard kind stays |
-| --- | --- | --- |
-| **Landing, portfolio, campaign** | Everything: composition, type, color, motion, one signature move | Nothing is exempt; the whole page is the expression |
-| **App, dashboard, internal tool** | Type, accent color, density, one signature detail | Navigation, tables, charts, form controls. Users already know how these work, and reinventing them is a tax on every session |
-| **Docs, guides, articles** | The frame: masthead, sidebar, title, how code is set | The reading column stays plain, with a measure of 45-75 characters and ordinary paragraphs |
+| Surface                           | The direction owns                                               | The standard kind stays                                                                                                      |
+| --------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Landing, portfolio, campaign**  | Everything: composition, type, color, motion, one signature move | Nothing is exempt; the whole page is the expression                                                                          |
+| **App, dashboard, internal tool** | Type, accent color, density, one signature detail                | Navigation, tables, charts, form controls. Users already know how these work, and reinventing them is a tax on every session |
+| **Docs, guides, articles**        | The frame: masthead, sidebar, title, how code is set             | The reading column stays plain, with a measure of 45-75 characters and ordinary paragraphs                                   |
 
 Two corollaries:
 
