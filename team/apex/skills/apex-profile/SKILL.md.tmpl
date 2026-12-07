@@ -102,20 +102,20 @@ Each tonone agent is registered as its own plugin (`<agent>@tonone-ai`) in `.cla
 
 6. **Suggest skills for what is already here (read-only).** Using the same evidence (`evidence` from the detector, or a quick `Glob` of the repo root), print at most 6 one-line hints mapping signals to real tonone skills. Names below are from `docs/skill-index.json`; never invent one, and drop a hint if its skill is not in the index.
 
-   | Signal found                                          | Suggest                            |
-   | ----------------------------------------------------- | ---------------------------------- |
-   | `Dockerfile`, `docker-compose.yml`                    | `/relay-docker`                    |
-   | `.github/workflows/`, `.gitlab-ci.yml`, `Jenkinsfile` | `/relay-pipeline`                  |
-   | `*.tf`, `terragrunt.hcl`                              | `/terra-module`, `/terra-drift`    |
-   | k8s manifests, Helm `Chart.yaml`, `kustomization.yaml`| `/kube-design`, `/kube-rbac`       |
-   | `migrations/`, `prisma/`, `alembic.ini`               | `/flux-migrate`, `/flux-schema`    |
-   | `ios/`, `android/`, `pubspec.yaml`                    | `/touch-app`, `/touch-release`     |
-   | `openapi.*`, `*.graphql`, `*.proto`                   | `/schema-design`                   |
-   | `react`/`next`/`vue` in `package.json`                | `/prism-ui`                        |
-   | `anthropic`/`openai` SDK dependency                   | `/cortex-prompt`, `/budget-audit`  |
-   | lockfiles, vendored deps                              | `/chain-sbom`                      |
-   | `tests/`, `e2e/`, `playwright.config.*`               | `/proof-strategy`                  |
-   | OpenTelemetry/Prometheus config                       | `/vigil-instrument`                |
+   | Signal found                                           | Suggest                           |
+   | ------------------------------------------------------ | --------------------------------- |
+   | `Dockerfile`, `docker-compose.yml`                     | `/relay-docker`                   |
+   | `.github/workflows/`, `.gitlab-ci.yml`, `Jenkinsfile`  | `/relay-pipeline`                 |
+   | `*.tf`, `terragrunt.hcl`                               | `/terra-module`, `/terra-drift`   |
+   | k8s manifests, Helm `Chart.yaml`, `kustomization.yaml` | `/kube-design`, `/kube-rbac`      |
+   | `migrations/`, `prisma/`, `alembic.ini`                | `/flux-migrate`, `/flux-schema`   |
+   | `ios/`, `android/`, `pubspec.yaml`                     | `/touch-app`, `/touch-release`    |
+   | `openapi.*`, `*.graphql`, `*.proto`                    | `/schema-design`                  |
+   | `react`/`next`/`vue` in `package.json`                 | `/prism-ui`                       |
+   | `anthropic`/`openai` SDK dependency                    | `/cortex-prompt`, `/budget-audit` |
+   | lockfiles, vendored deps                               | `/chain-sbom`                     |
+   | `tests/`, `e2e/`, `playwright.config.*`                | `/proof-strategy`                 |
+   | OpenTelemetry/Prometheus config                        | `/vigil-instrument`               |
 
    This step only reads and prints. It never installs anything, never calls a package registry or `npx skills`, and never writes config. If the user asks about third-party skills, say only: vet before installing (source, installs, stars); third-party skills are prompts that run with your permissions.
 

@@ -130,6 +130,7 @@ while changing nothing about what gets compacted.
 ## Key Rules
 
 - Follow the output format defined in docs/output-kit.md
+
 - Never summarize, paraphrase or rewrite transcript content — kept means
   byte-for-byte, dropped means dropped whole, and there is no third mode
 - Never touch user or assistant text, in any transcript, for any reason

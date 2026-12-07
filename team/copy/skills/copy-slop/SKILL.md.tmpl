@@ -55,12 +55,12 @@ if [ -n "$gate" ]; then python3 "$gate" --profile slop --pretty .tonone/copy/slo
 
 ### Step 3: Read the result
 
-| Code                                                                                                               | Meaning                                                    | Action                                 |
-| ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- | -------------------------------------- |
-| `RESIDUE` (FAIL)                                                                                                   | "Certainly!", "I hope this helps", placeholder-named slots | Fix. Always.                           |
-| `SLOP_WORD` / `SLOP_PHRASE` (WARN)                                                                                 | AI-tell words, stock phrases                               | Replace with the concrete claim.       |
+| Code                                                                                                                                   | Meaning                                                    | Action                                 |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------------------------------------- |
+| `RESIDUE` (FAIL)                                                                                                                       | "Certainly!", "I hope this helps", placeholder-named slots | Fix. Always.                           |
+| `SLOP_WORD` / `SLOP_PHRASE` (WARN)                                                                                                     | AI-tell words, stock phrases                               | Replace with the concrete claim.       |
 | `SLOP_EM_DASH`, `SLOP_CONTRAST`, `SLOP_ING_RIDER`, `SLOP_TRIAD`, `SLOP_FRAGMENT_HEADING`, `SLOP_RHETORICAL_OPENER`, `SLOP_MIDDOT_META` | A device used over its cap                                 | Cut to under the cap; one use is fine. |
-| `SLOP_BUDGET`                                                                                                      | Total score over budget (warn 3, fail 6)                   | Fix the highest-count finding first.   |
+| `SLOP_BUDGET`                                                                                                                          | Total score over budget (warn 3, fail 6)                   | Fix the highest-count finding first.   |
 
 Each message has a `slop` object with its score and per-device counts. Fix FAILs and rerun. Treat WARNs as edits: cut, or keep and say why.
 

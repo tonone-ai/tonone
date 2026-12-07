@@ -44,6 +44,7 @@ Output a brief summary:
 ## Key Rules
 
 - Follow the output format defined in docs/output-kit.md
+
 - Stage-appropriate output: a solo dev needs different depth than an enterprise team
 - Always flag assumptions clearly
 - Every rewritten alternative keeps the original's names, numbers, units, dates and negations; compare before you report it

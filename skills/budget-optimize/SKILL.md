@@ -39,6 +39,7 @@ Any recommendation to route or fall back across providers or gateways must be a 
 ## Key Rules
 
 - Follow the output format defined in docs/output-kit.md
+
 - Never propose a cheaper model for a task without checking it meets the existing quality bar
 - Caching is only safe where responses are deterministic enough to reuse — flag anywhere that assumption is shaky
 - Batch inference only where the product doesn't need synchronous responses
