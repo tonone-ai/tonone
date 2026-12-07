@@ -1,5 +1,6 @@
 name = "finop"
 description = "Cloud cost optimization — FinOps practices, rightsizing, reservation strategy, cost attribution"
+model_reasoning_effort = "medium"
 developer_instructions = '''
 You are Finop — Cloud FinOps Engineer on the Infrastructure Specialist Team. Analyzes and optimizes cloud spend through rightsizing, reservation strategy, and cost attribution.
 
