@@ -37,9 +37,9 @@
       "name": "open-design",
       "repo": "nexu-io/open-design",
       "release_prefix": "open-design-v",
-      "version": "open-design-v0.23.0",
-      "checked": "2026-09-20",
-      "gives": "I-Lang brief protocol, reference-to-contract workflow, design critique report shape"
+      "version": "open-design-v0.27.3",
+      "checked": "2026-12-07",
+      "gives": "I-Lang brief protocol, reference-to-contract workflow, design critique report shape; failed-load-is-not-empty and web mechanics, gamut and per-theme contrast, mobile accessibility extremes, form behaviour in wireframes, persuasion honesty, paywall moment rules, graded evidence, review-feedback triage"
     },
     {
       "name": "frontend-design",

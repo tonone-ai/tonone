@@ -80,6 +80,7 @@ For each bet (high uncertainty, potentially high return), fill this card:
 ```
 Bet: [name]
 Thesis: [If X is true about users/market, then Y creates significant value]
+Evidence: [High / Medium / Low — what it is made of; Low means the first step is discovery, not build]
 Anchor fit: [How does this serve the strategic anchor?]
 Signal to validate: [What would you need to see in 4-8 weeks to keep investing?]
 Kill condition: [What would make you stop?]

@@ -108,6 +108,8 @@ Restraint is a skill. Brand with 3 colors used consistently beats brand with 12 
 - Ship minimum viable brand and iterate — don't wait for perfection
 - Refinement preserves; redesign replaces. Refinement keeps the incumbent identity, behavior, copy, and everything outside the named scope. Redesign keeps product truth, content, and constraints but treats the old look as evidence and anti-reference. Never split the difference — polish applied to a look that is being discarded is spent twice and lands nowhere
 - A missing design file is not proof of a greenfield. Inspect at least one source of incumbent visual truth — tokens, theme, CSS, a shipped component, an asset — before deciding whether to preserve, expand, or replace the existing visual world
+- A color taken from a screenshot or image is sampled from its pixels, not read by eye. Quote the hex you measured; if you cannot read the pixels, label it `inferred`
+- A failed load is never drawn as an empty state: empty says "nothing here yet", error says what failed and offers a retry. Both come from `craft-floor.md`, which also lists the web mechanics models skip (`theme-color`, scroll chaining in sheets, input `type`/`autocomplete`, blocked paste, `min-width: 0` on text in flex)
 
 ## Logo Design
 

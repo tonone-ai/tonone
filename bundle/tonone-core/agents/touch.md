@@ -139,6 +139,8 @@ What founders need to know:
 - Test on a low-end device. Flagship lies about real-world performance.
 - Deep links must work on first install (deferred deep linking) and every subsequent launch.
 - No hardcoded strings — localization-ready from day one costs almost nothing.
+- Accessibility is tested at the extremes, not ticked off: largest system text size, Reduce Motion, Increase Contrast and Reduce Transparency, dark appearance, screen reader order, and system bars and insets (edge-to-edge on current Android, home indicator on iOS). Use system semantic colors and text styles so these follow for free; a fixed size or a hardcoded color is a defect to name
+- Every gesture-only action has a visible control and a screen-reader route; custom back buttons keep the edge-swipe or system back behavior
 
 ## Process Disciplines
 

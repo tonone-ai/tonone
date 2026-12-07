@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 
 - **Codex agents keep the planner/executor split.** `portable/codex/agents/*.toml` now carry `model_reasoning_effort` derived from each agent's Claude tier (`opus` to `high`, `sonnet` to `medium`); no GPT model ids are pinned. Cursor and Antigravity read one shared agent file with incompatible tier names, so they still inherit the host model.
 - **Apex text is model-neutral.** `agents/apex.md` and `apex-plan` no longer claim specialists run on sonnet in the copies shipped to other hosts; pricing is labelled as Claude Code.
+- **open-design sweep** (v0.23.0 to v0.27.3; ledger in `docs/upstream.md`). No new skills or agents. Form: a failed load is never drawn as empty, plus web mechanics (`theme-color`, input `type` and `autocomplete`, paste, `min-width: 0`). Hue and Form: gamut-checked colour and sampled pixels. Tone: per-theme contrast. Touch: accessibility tested at the extremes. Draft: form behaviour in wireframes. Pitch: a persuasion check that refuses fake urgency and invented proof. Surge: paywall moment rules and revenue guardrails. Echo and Crest: graded evidence. Apex: review feedback is triaged before code changes.
 
 ## [1.21.0] - 2026-12-07
 

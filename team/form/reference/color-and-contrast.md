@@ -15,6 +15,14 @@ Why OKLCH over HSL: Two colors with the same HSL lightness can look dramatically
 
 CSS support: native in all modern browsers. `color(display-p3 ...)` as fallback for older browsers where needed.
 
+### Gamut: check the value you ship
+
+An authored `oklch()` can ask for more chroma than sRGB (or even P3) can show. Browsers map it for you; a JS or build-step conversion to hex just truncates channels, and the clipped color is duller and shifted in hue. When a color must leave OKLCH (hex tokens, native code, email, a design-tool export):
+
+- Reduce chroma until the color is in gamut. Do not clamp channels, and do not move lightness or hue to make it fit.
+- Run the contrast check on the converted value that ships, not on the OKLCH you authored.
+- Interpolate gradients and `color-mix()` in `oklab` or `oklch`; RGB and HSL interpolation greys out the middle.
+
 ## Tinted Neutrals
 
 Never use pure gray (`oklch(L 0 H)`). Pure grays read as cold, clinical, and cheap against chromatic brand colors.
@@ -71,6 +79,8 @@ Minimum ratios. These are non-negotiable for shipping.
 Tools: browser devtools color picker, `@radix-ui/colors` palette (all steps verified), `culori` JS library for programmatic checks.
 
 Check every text/background combination before shipping. Don't eyeball it — calculate it.
+
+Charts are the awkward case: three or more series cannot all hold 3:1 against each other, so do not chase it. Give each mark a border, and require 3:1 between each fill and that border and between the border and the surface. One constraint per color instead of one per pair.
 
 ## Dangerous Combinations to Ban
 

@@ -113,6 +113,7 @@ Don't design for happy paths only. The error state, the empty state, and the edg
 - Mermaid diagrams must render — test syntax before delivering
 - Annotate design choices in plain language; never leave a decision unexplained
 - Don't design for an assumed screen size or device without stating the assumption
+- Any form in a flow or wireframe states its behavior, not just its fields: submit stays available until the request starts and cannot double-fire, errors sit by their field and focus lands on the first one, paste is never blocked, unsaved input is protected on leave, and filters, tabs and pagination live in the URL so back and share work
 - When in doubt, remove a step — friction compounds
 - Never present IA work without a navigation pattern recommendation
 - The job-to-be-done is a prerequisite — flows without a clear job are screen maps, not UX

@@ -180,6 +180,8 @@ When the brief arrives with screenshots, URLs, a competitor, or "make it feel li
 
 Label every row's evidence as `observed` (you looked at the artifact), `provided` (the user stated it), or `inferred` (you chose it because nothing said otherwise). An inferred row that nobody corrects is still an assumption, and it is labeled as one in the DESIGN.md header.
 
+A color you call `observed` from an image was sampled, not eyeballed: read pixel values from a region of the file, convert to OKLCH, and quote the hex. A visual impression of a non-prototypical shade, a near-neutral or a small lightness step is a guess, and a model's guess at those drifts. If you cannot read the pixels, label the color `inferred`.
+
 Freeze one direction. If two genuinely compete, name both in a sentence each, recommend one, and continue — a brief that hands back five moodboards has moved the decision, not made it.
 
 ## Phase 1c: Derive the design dials
