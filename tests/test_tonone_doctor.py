@@ -3,6 +3,7 @@
 import json
 import subprocess
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REPO = Path(__file__).parent.parent
@@ -88,10 +89,14 @@ def test_usage_off_and_summary_tolerates_bad_lines(tmp_path):
     r = run(tmp_path, "--usage")
     assert r.returncode == 0 and "metrics off (set TONONE_METRICS=on)" in r.stdout
     (tmp_path / ".tonone").mkdir()
+    # Relative to now: the --since 7d window below is measured from the real clock.
+    recent = (datetime.now(timezone.utc) - timedelta(hours=1)).strftime(
+        "%Y-%m-%dT%H:%M:%SZ"
+    )
     (tmp_path / ".tonone" / "metrics.jsonl").write_text(
-        '{"ts":"2026-11-08T00:00:00Z","tool":"apex-guard","event":"ask","rules":["x"]}\n'
+        f'{{"ts":"{recent}","tool":"apex-guard","event":"ask","rules":["x"]}}\n'
         "not json\n"
-        '{"ts":"2026-11-08T00:00:00Z","tool":"apex-guard","event":"ask"}\n'
+        f'{{"ts":"{recent}","tool":"apex-guard","event":"ask"}}\n'
         '{"ts":"2020-01-01T00:00:00Z","tool":"copy-slop","event":"run","warn":2}\n'
         '{"tool":"x"}\n'
         "[1]\n"
