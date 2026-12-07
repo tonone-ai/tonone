@@ -63,6 +63,25 @@ This trains the team to evaluate design decisions on criteria, not taste. It als
 
 ---
 
+## Match the Register to the Surface
+
+Name what the surface is for before choosing how loud the direction gets. The same bold direction that suits a launch page ruins a daily-use tool.
+
+| Surface | The direction owns | The standard kind stays |
+| --- | --- | --- |
+| **Landing, portfolio, campaign** | Everything: composition, type, color, motion, one signature move | Nothing is exempt; the whole page is the expression |
+| **App, dashboard, internal tool** | Type, accent color, density, one signature detail | Navigation, tables, charts, form controls. Users already know how these work, and reinventing them is a tax on every session |
+| **Docs, guides, articles** | The frame: masthead, sidebar, title, how code is set | The reading column stays plain, with a measure of 45-75 characters and ordinary paragraphs |
+
+Two corollaries:
+
+- **A working screen holds a real palette, not a neutral gray with one accent.** Judge it against the cleanest product in its category, not against other mocks.
+- **A page whose job is a doing shows the doing.** A flight-search site opens with the search form in working form; a booking page opens with open slots. A headline and a button that points at the thing is a worse first screen than the thing.
+
+When the brief names a product ("like Linear", "Stripe-clean"), it sets the quality bar to meet, not the style to copy. Resolve it through the Keep / Change / Do-not-copy split in `form-brief`.
+
+---
+
 ## AI Slop Detection
 
 Run this checklist before delivering any visual work. Each item below is a signal of low-effort or unintentional design — the kind of output that emerges when tools make decisions instead of designers.

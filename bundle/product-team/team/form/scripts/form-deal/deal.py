@@ -58,6 +58,8 @@ def basin_problems(roles):
     dist = sum((a - b) ** 2 for a, b in zip(r1, r2)) ** 0.5
     if dist < 25 and r1[0] - r1[2] >= 8:  # warm cream only; cool grays are fine
         out.append("bg within cream basin (#F4F1EA)")
+    if sum((a - b) ** 2 for a, b in zip(rgb(acc), rgb("#D97757"))) ** 0.5 < 24:
+        out.append("accent within terracotta/clay basin (#D97757)")
     if lum(bg) < 0.02:
         h, s, l = hsl(acc)
         if 70 <= h <= 150 and s > 0.6 and l > 0.4:

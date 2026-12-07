@@ -163,6 +163,18 @@ def test_rule_of_three():
     )
 
 
+def test_middot_meta_strings():
+    line = "Design · Strategy · Build"
+    assert "SLOP_MIDDOT_META" not in findings(slop(line))
+    assert "SLOP_MIDDOT_META" in findings(
+        slop(line + "\nFast · Calm · Clear\n"), "WARN"
+    )
+    # one separator (a byline) and a lone dot are fine
+    assert "SLOP_MIDDOT_META" not in findings(
+        slop("Posted by Ana · 4 min read\nPlan A · Plan B\n")
+    )
+
+
 def test_rhetorical_openers():
     t = "Tired of messy spreadsheets?\n\nOur tool helps."
     assert "SLOP_RHETORICAL_OPENER" in findings(slop(t), "WARN")

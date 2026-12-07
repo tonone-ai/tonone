@@ -126,6 +126,8 @@ Resume compressed style after clear part done.
 - **Causal arrows in prose** (`cache miss → 500`). The arrow is its own token, so it saves nothing over `cache miss causes 500`. `→` stays in the CLI skeleton as a structural indicator; it is not a prose connector
 - **Added words that sound terse.** Compression never grows the output. An inserted pronoun or copula to fake broken grammar — "when it not" over "when not" — costs a token and says the same thing
 
+**Label savings by basis.** A byte or token figure you counted is `measured`. One you estimated is `inferred`. Never present an inferred saving as measured.
+
 The point of this protocol is signal density, not a token bill: prose is a small fraction of a session's tokens, so compressing it well changes how fast output is read far more than what it costs.
 
 **Boundaries** — always normal English for:

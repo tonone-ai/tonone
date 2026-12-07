@@ -87,6 +87,19 @@ Silent-failure red flags — any of these is a finding on its own:
 - Fallback to a mock/stub implementation outside test code
 - Errors caught at a layer that skips required cleanup or resource release
 
+### Step 5b: Language Pitfalls Linters Miss
+
+Apply only the line for the stack detected in Step 0. These are what reviewers skip because the compiler stays quiet; anything a configured linter or type checker already flags is not a finding (Step 8).
+
+- **TypeScript/JS:** `forEach(async ...)` and floating promises; `as` casts and `!` that silence a type error; untrusted objects merged into config (prototype pollution); a touched `tsconfig` that loosens strictness.
+- **Python:** mutable default arguments; `except Exception: pass`; blocking calls inside `async def`; f-string SQL; `yaml.load` and `pickle` on untrusted input; resources opened without `with`.
+- **Go:** `_` discarding an error; `return err` with no `%w` context; goroutines with no `context` cancellation; loop-variable capture in closures; `err == target` where `errors.Is` is needed; `InsecureSkipVerify`.
+- **Rust:** `unwrap`/`expect`/`panic!` on request paths; `let _ =` on a `#[must_use]` result; `unsafe` with no `// SAFETY:` invariant; `.clone()` added only to quiet the borrow checker; locks held across `.await`.
+- **Java/Kotlin:** `Optional.get()` with no check; swallowed `catch (Exception)`; business logic in controllers; field injection; Kotlin `GlobalScope` and a caught `CancellationException`; blocking IO on the main dispatcher.
+- **C#:** `.Result`/`.Wait()` on async; `async void` outside event handlers; undisposed `IDisposable`; `!` suppressing nullable warnings; `TypeNameHandling.All` or `BinaryFormatter` on untrusted data.
+- **PHP/Laravel:** `create($request->all())` with an open `$guarded`; `{!! !!}` on user input; `unserialize` on untrusted data; controller actions with no FormRequest; unvalidated uploads; N+1 from lazy-loaded relations.
+- **Ruby/Rails:** `params.permit!`; interpolated SQL in `where`/`order`; `send`/`constantize` on user input; `rescue => e` or `rescue nil` hiding failures; ignored `save` return values; record lookups not scoped to the current user.
+
 ### Step 6: Check Pagination, Rate Limiting, and Timeouts
 
 Verify:
@@ -105,6 +118,7 @@ Verify:
 - Error cases are tested (bad input, unauthorized, not found)
 - Edge cases: empty lists, large payloads, concurrent requests
 - Tests actually assert on response body and status code, not just "no error"
+- At least one new test would fail if the change were reverted; a test that passes either way proves nothing
 - Integration tests exist for critical flows
 
 ### Step 8: Score Findings Before Reporting

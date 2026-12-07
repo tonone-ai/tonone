@@ -3353,11 +3353,25 @@
     "path": "team/spine/skills/spine-api/SKILL.md"
   },
   {
+    "name": "spine-debt",
+    "agent": "spine",
+    "team": "Engineering",
+    "description": "List every `shortcut:` comment in the codebase as a debt ledger ranked by blast radius, with limits and upgrade paths. Use when asked to \"list the shortcuts\", \"show tech debt ledger\", \"what did we defer\", or \"what did we cut corners on\".",
+    "path": "team/spine/skills/spine-debt/SKILL.md"
+  },
+  {
     "name": "spine-design",
     "agent": "spine",
     "team": "Engineering",
     "description": "Produce a system design doc \u2014 components, data flow, decisions made, tradeoffs, failure modes. Not a list of options. An actual design with calls made. Use when asked for \"system design for\", \"architect this\", \"how should we build\", or \"design the backend\".",
     "path": "team/spine/skills/spine-design/SKILL.md"
+  },
+  {
+    "name": "spine-fix-build",
+    "agent": "spine",
+    "team": "Engineering",
+    "description": "Resolve build, type-check, and lint failures with the smallest possible diff \u2014 one error class at a time, stop when green, never suppress. Use when asked to \"fix the build\", \"fix type errors\", \"CI is red\", \"compile error\", or \"make tsc pass\".",
+    "path": "team/spine/skills/spine-fix-build/SKILL.md"
   },
   {
     "name": "spine-perf",

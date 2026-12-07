@@ -4,7 +4,7 @@
 
 **Founder + Tonone = whole company.**
 
-140 specialist agents in 15 teams, plus 574 skills, for Claude Code, GitHub Copilot CLI, Grok Build, Codex, Cursor, Antigravity and Capy. Tell the lead what you're building. It scopes the work into depth tiers, shows which specialists each tier uses and what it costs, then runs the one you pick. MIT licensed.
+140 specialist agents in 15 teams, plus 576 skills, for Claude Code, GitHub Copilot CLI, Grok Build, Codex, Cursor, Antigravity and Capy. Tell the lead what you're building. It scopes the work into depth tiers, shows which specialists each tier uses and what it costs, then runs the one you pick. MIT licensed.
 
 ```bash
 claude plugin marketplace add tonone-ai/tonone
@@ -97,7 +97,7 @@ mkdir -p ~/.codex/agents && cp -n portable/codex/agents/*.toml ~/.codex/agents/ 
 
 **Cursor** (untested against a live Cursor): Customize -> From GitHub Repository -> `tonone-ai/tonone` (reads `.cursor-plugin/marketplace.json`). All 140 agents: `mkdir -p .cursor/agents && cp -n portable/agents/*.md .cursor/agents/`.
 
-**Capy** (untested against a live Capy): Settings -> MCP & plugins -> From GitHub repository -> `https://github.com/tonone-ai/tonone/tree/main/portable/capy`. Installs the 83 core skills, an `apex` router skill (routes to the `apex-*` skills and carries the 15 core agent definitions for dispatch as Capy subagents), plus the `tonone` MCP server (`npx -y tonone-mcp`, which routes to all 140 agents and 574 skills). Capy ignores plugin hooks and subagents, so those are Claude Code only. Updates need Sync in Capy.
+**Capy** (untested against a live Capy): Settings -> MCP & plugins -> From GitHub repository -> `https://github.com/tonone-ai/tonone/tree/main/portable/capy`. Installs the 83 core skills, an `apex` router skill (routes to the `apex-*` skills and carries the 15 core agent definitions for dispatch as Capy subagents), plus the `tonone` MCP server (`npx -y tonone-mcp`, which routes to all 140 agents and 576 skills). Capy ignores plugin hooks and subagents, so those are Claude Code only. Updates need Sync in Capy.
 
 **Antigravity** (validated and installed with `agy`)
 
@@ -121,7 +121,7 @@ npx skills add tonone-ai/tonone --skill warden-audit
 
 ### MCP server
 
-[`tonone-mcp`](mcp/README.md) lets any MCP client ask which of the 140 agents and 574 skills fits a task. Read-only, no credentials:
+[`tonone-mcp`](mcp/README.md) lets any MCP client ask which of the 140 agents and 576 skills fits a task. Read-only, no credentials:
 
 ```bash
 claude mcp add tonone -- npx -y tonone-mcp
@@ -433,7 +433,7 @@ Phase 3 — Takeover report:
 
 ## How it works
 
-Each agent is a system prompt (a markdown file in `agents/`) paired with a set of skills (markdown workflow documents in `team/<agent>/skills/<name>/SKILL.md`, mirrored to `skills/<name>/SKILL.md` at the repo root). The Claude Code plugin system installs all 140 agents and 574 skills in a single command. When you invoke a skill, Claude loads the workflow document and follows it — no code runs, no build step, no configuration.
+Each agent is a system prompt (a markdown file in `agents/`) paired with a set of skills (markdown workflow documents in `team/<agent>/skills/<name>/SKILL.md`, mirrored to `skills/<name>/SKILL.md` at the repo root). The Claude Code plugin system installs all 140 agents and 576 skills in a single command. When you invoke a skill, Claude loads the workflow document and follows it — no code runs, no build step, no configuration.
 
 Every engineering agent detects your stack automatically:
 
@@ -445,14 +445,14 @@ Every engineering agent detects your stack automatically:
 - **Mobile:** Swift/SwiftUI, Kotlin/Compose, React Native, Flutter
 - **ML:** PyTorch, scikit-learn, Vertex AI, SageMaker, OpenAI, Anthropic
 
-## All 574 Skills
+## All 576 Skills
 
 Machine-readable list: [`docs/skill-index.json`](docs/skill-index.json) (name, agent, team, description for every skill).
 
 <details>
 <summary>Click to expand full skill list</summary>
 
-#### Engineering Team (15 agents, 105 skills)
+#### Engineering Team (15 agents, 107 skills)
 
 **Apex** (Engineering Lead)
 
@@ -493,7 +493,9 @@ Machine-readable list: [`docs/skill-index.json`](docs/skill-index.json) (name, a
 **Spine** (Backend)
 
 - `/spine-api` — Design and spec an API
+- `/spine-debt` — List every `shortcut:` comment as a debt ledger ranked by blast radius
 - `/spine-design` — Produce a system design doc
+- `/spine-fix-build` — Resolve build, type-check and lint failures with the smallest diff, never by suppressing
 - `/spine-perf` — Find and fix performance bottlenecks
 - `/spine-recon` — Backend reconnaissance
 - `/spine-review` — API and backend code review

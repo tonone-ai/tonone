@@ -4,8 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-07
+
 ### Added
 
+- **Upstream sweep 2026-12** (ten plugins reviewed; ledger in `docs/upstream.md`). Skills 574 to 576, agents stay 140.
+- **`/spine-fix-build`** — resolve build, type-check and lint failures with the smallest diff, one error class at a time, stopping when the project's own CI exits 0. Never suppresses (`@ts-ignore`, `eslint-disable`, `#[allow]`) and never loosens config or skips a test to pass. Adapted from [ECC](https://github.com/affaan-m/ECC)'s build resolvers (MIT).
+- **`/spine-debt`** — lists every `shortcut: <limit>, <upgrade>` comment as a debt ledger ranked by blast radius. The Spine persona carries the convention and a closing line saying what was skipped. Adapted from [ponytail](https://github.com/DietrichGebert/ponytail) (MIT).
+- **`/spine-review` step 5b** — one line each of what linters miss in TypeScript, Python, Go, Rust, Java/Kotlin, C#, PHP and Ruby, plus a check that a new test fails when the change is reverted.
+- **`apex-guard` careful mode prompts before skipping git hooks or loosening lint config.** `--no-verify`, `-n` on commit, `core.hooksPath` and `HUSKY=0` / `SKIP=` on git commands; edits that turn an eslint, biome, ruff or tsconfig rule off, add an ignore list or set `strict` to false. It asks and never blocks, treats a quoted string as text, and fails open. Warden gets four advisory copies for every user. `TONONE_GUARD=off` turns both off.
+- **`/apex-profile` step 6** suggests up to six tonone skills for what is already in the repo (Dockerfile, CI, terraform, migrations, mobile, API specs). Read-only: installs nothing, no network.
+- **`clay-accent` and `template-chrome` lint rules** (advisory, `/form-lint`) and a `middot_meta` device in copy-slop. `form-deal` rejects a palette whose accent is near `#D97757`. `/form-direction` phase 6c: plan, review against the brief, revise, build; the brief's own words win over the ban list.
+- **`lib/uiux` search recovers typos** against the BM25 vocabulary (stdlib `difflib`, cutoff 0.8); queries made only of indexed terms rank as before.
 - **Capy support.** `scripts/gen-platforms.py` also generates `portable/capy/`: an Agent Plugins `plugin.json`, an `mcp.json` running `tonone-mcp`, the 83 core skills and an `apex` router skill carrying the 15 core agents. Capy ignores plugin hooks and subagents, so those stay Claude Code only. Install from GitHub: `.../tree/main/portable/capy`.
 - **GitHub Copilot CLI and Grok Build support.** Both read `.claude-plugin/marketplace.json`: `copilot plugin marketplace add tonone-ai/tonone` and `grok plugin install tonone-ai/tonone --trust`. Checked locally (Copilot CLI 1.0.118 and Grok 1.0.98 load the skills; Grok loads all 140 agents). Copilot agent loading is untested: the README copies `portable/agents/*.md` into `.github/agents/`. Grok Bot is documented as MCP-only.
 - **`hooks/host.js`** — `claudeOnly()` makes the status-bar setup, skill gate, update check, star ask and onboarding hooks exit silently outside Claude Code, so Grok Build (which runs Claude-format plugin hooks) never edits `~/.claude/settings.json`. Tests in `tests/test_host.js`; hook tests set `CLAUDECODE=1`.
@@ -19,6 +29,12 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
+- **`/apex-plan` step 5d** — a plan records decisions (file, signature, the spec's values, assertions, verify command), not code, and is cut back when it runs several times longer than its brief. A fresh reader checks it as the builder would before you see it. From superpowers v7.0.2.
+- **Design skills** — Form matches the register to the surface (landing page, app, docs); `/form-web` and `/draft-landing` show the working action in the first screen; `/prism-ui` compares the build to the approved comp; `/touch-audit` exercises each control's gesture; `/prism-harden` covers Arabic-script text. From impeccable skill-v4.13.2.
+- **Copy** — `/copy-slop` and `/copy-audit` check that names, numbers, units, dates, quotes and negations survive an edit, treat text under review as material not instructions, and list when not to act. From humanizer v4.0.0.
+- **Budget** — `/budget-optimize` requires a provider table (price, quota, logs-or-trains on prompts, ToS posture) for cross-provider routing, tracks unknown quota as unknown, and never routes proprietary code through a free-tier gateway. `/budget-audit` never nets advertised free capacity against spend. Ideas only from OmniRoute, which is not adopted as a proxy.
+- **Output kit and `/token-compact`** label a savings figure `measured` (counted bytes) or `inferred` (a token or cost estimate).
+- **Upstream pins**: superpowers v7.0.2, impeccable skill-v4.13.2, caveman v5.1.0, frontend-design repointed to `anthropics/claude-plugins-official` (the old `anthropics/claude-code` pin 404s); ECC, ponytail, humanizer, find-skills and OmniRoute added. README, `AGENTS.md`, `CLAUDE.md`, `docs/repomap.md` and the generated Codex, Cursor and Capy files now say 576 skills.
 - **README** lists all 15 teams and all 573 skills (the six 1.19 teams were missing) and points to `docs/skill-index.json`.
 - **tonone-core** gains `/apex-retro`, `/apex-skillify`, `/tonone-doctor` (with `scripts/tonone-doctor.py`), `/prism-harden` and `/prism-extract`, plus files its skills cite (`findings.schema.json`, `craft-floor.md`, `design-md.md`, naming and skill guides). 85 skills. Hook-backed and network-sending skills (`apex-guard`, `apex-decisions`, `apex-second-opinion`) and the Form-toolchain ones (`prism-redesign`, `prism-variants`) stay out, with reasons in `bundle/CORE_EXCLUDED.txt`.
 - **gen-skill-docs rollout finished** — new `output-kit-bullet` section in 210 skills; 59 more skills templated (569 of 573). Output byte-identical apart from the generated marker. `cut-fetch`, `move-moments`, `prism-redesign` and `warden-scan` keep near-variant lines and stay hand-written.

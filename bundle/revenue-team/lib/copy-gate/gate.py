@@ -373,6 +373,7 @@ DEVICES = {
     "ing_rider": (2, 4),
     "triad": (3, 5),
     "rhetorical_opener": (1, 3),
+    "middot_meta": (2, 4),
 }
 DEVICE_ABOUT = {
     "em_dash": "em dashes per 100 words",
@@ -381,9 +382,11 @@ DEVICE_ABOUT = {
     "ing_rider": 'trailing -ing riders (", making it easier")',
     "triad": "rule-of-three lists (A, B, and C)",
     "rhetorical_opener": "paragraphs opening on a rhetorical question",
+    "middot_meta": 'middle-dot meta strings ("A · B · C")',
 }
 DEFAULT_BUDGET = {"warn": 3, "fail": 6}  # slop points per message
 
+MIDDOT_RE = re.compile(r"\w\s[·•]\s\w")
 FRAG_LINE_RE = re.compile(r"^(?:[A-Z][\w'-]*(?:\s+[\w'-]+){0,2}[.!]\s*){2,}$")
 _SEP = r"(?:[.;:]|,|\s*[—–]|\s-{1,2}\s)\s*"
 STRONG_CONTRAST_RE = re.compile(
@@ -572,6 +575,9 @@ def slop_scan(whole, hard, soft, legacy_dash, budget, limits):
     rest = STRONG_CONTRAST_RE.sub(" ", text)
     counts["contrast"] = 2 * len(strong) + len(WEAK_CONTRAST_RE.findall(rest))
     counts["ing_rider"] = len(ING_RIDER_RE.findall(text))
+    counts["middot_meta"] = sum(
+        1 for ln in whole.splitlines() if len(MIDDOT_RE.findall(ln)) >= 2
+    )
     counts["triad"] = sum(
         1
         for m in TRIAD_RE.finditer(text)

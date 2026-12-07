@@ -116,6 +116,7 @@ Audit accessibility:
 
 - **Content descriptions** — are images and icons labeled for screen readers?
 - **Touch targets** — minimum 44x44pt (iOS) or 48x48dp (Android)
+- **Primary gesture per control** — a resized screenshot proves layout, not touch. For each interactive control, exercise its main gesture (tap, long-press, swipe, drag, pull) on a device or simulator and record that it fires, gives feedback, and can be undone or cancelled. Mark any control tested by sight only as `unverified`
 - **Color contrast** — text meets WCAG AA (4.5:1 for normal text)
 - **Dynamic Type / Font scaling** — does text scale with system settings?
 - **VoiceOver / TalkBack support** — is the navigation order logical?

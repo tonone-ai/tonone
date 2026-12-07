@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "tonone-core",
-  "version": "1.20.0",
-  "description": "Engineering lead plus 14 specialists and 83 skills: infrastructure, DevOps, backend, data, security, reliability, frontend, ML, mobile, embedded, docs, analytics, QA, platform.",
+  "version": "1.21.0",
+  "description": "Engineering lead plus 14 specialists and 85 skills: infrastructure, DevOps, backend, data, security, reliability, frontend, ML, mobile, embedded, docs, analytics, QA, platform.",
   "extensions": {
     "ai.capy": {
       "displayName": "tonone core"

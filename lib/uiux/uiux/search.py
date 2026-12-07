@@ -5,6 +5,7 @@ Stdlib only — zero external dependencies.
 """
 
 import csv
+import difflib
 import re
 from collections import defaultdict
 from math import log
@@ -418,6 +419,29 @@ def _load_csv(filepath: Path) -> list[dict]:
         return list(csv.DictReader(fh))
 
 
+def _recover_typos(bm25: BM25, query: str) -> str:
+    """Replace query tokens absent from the index with their closest indexed term.
+
+    Stdlib-only (difflib), conservative: a token is only rewritten when it is
+    not in the vocabulary and a term scores >= 0.8 similarity. Queries whose
+    tokens all exist are returned untouched, so ranking for well-spelled
+    queries is unchanged.
+    """
+    vocab = list(bm25.idf)
+    if not vocab:
+        return query
+    fixed: list[str] = []
+    changed = False
+    for token in bm25.tokenize(query):
+        if token not in bm25.idf:
+            close = difflib.get_close_matches(token, vocab, n=1, cutoff=0.8)
+            if close:
+                token = close[0]
+                changed = True
+        fixed.append(token)
+    return " ".join(fixed) if changed else query
+
+
 def _search_csv(
     filepath: Path,
     search_cols: list[str],
@@ -434,7 +458,7 @@ def _search_csv(
 
     bm25 = BM25()
     bm25.fit(documents)
-    ranked = bm25.score(query)
+    ranked = bm25.score(_recover_typos(bm25, query))
 
     results: list[dict] = []
     for idx, score in ranked[:limit]:

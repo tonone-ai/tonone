@@ -17,6 +17,23 @@
 //            a small catastrophic tier (rm -rf /, fork bomb, dd to a disk) -> `deny`.
 //   freeze   Edit/MultiEdit/Write/NotebookEdit outside the frozen dir -> `deny`.
 //
+// Two rules aimed at the model taking a shortcut rather than fixing the
+// problem (both `ask`, never `deny`; the user's confirmation is the escape):
+//   - careful, Bash: bypassing git hooks. `--no-verify` on commit/push/merge/
+//     am/rebase/pull, `-n` on commit, `core.hooksPath` overrides (`-c` or
+//     `git config`), `HUSKY=0` / `HUSKY_SKIP_HOOKS=` / `SKIP=` on a git command.
+//     A flag inside a quoted string is not a flag: `git commit -m "fix
+//     --no-verify docs"` passes. The scan is a regex over one shell segment,
+//     NOT a shell parser: it does not follow variables, aliases, `sh -c`,
+//     `eval`, or heredoc bodies, and is a guardrail, not proof. Anything it
+//     cannot read cleanly (unbalanced quote) is allowed.
+//   - careful, Edit/MultiEdit/Write: loosening a lint/type config to make a
+//     failing check pass. Only the lines an edit ADDS (or, for tsconfig strict
+//     flags, REMOVES) are inspected: rule set to off/0, new ignore lists,
+//     `"strict": false`-style flags. Tightening, reformatting and unrelated
+//     edits pass; a brand-new config file passes. Bare rule codes added to an
+//     existing multi-line `ignore = [...]` array can be missed.
+//
 // Contract: print a PreToolUse decision JSON and exit 0, or print nothing and
 // exit 0 (allow, leaving the user's normal permission prompts untouched). We
 // never emit "allow". Every error path — bad JSON, unreadable state, timeout —
@@ -45,6 +62,7 @@ const STATE_REL = path.join(".claude", "tonone-guard.json");
 const STDIN_TIMEOUT_MS = 3000;
 const MAX_WALK = 20;
 const MAX_STATE_BYTES = 64 * 1024;
+const MAX_CONFIG_BYTES = 1024 * 1024;
 const MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const WRITE_TOOLS = new Set(["Edit", "MultiEdit", "Write", "NotebookEdit"]);
 
@@ -53,6 +71,18 @@ const WRITE_TOOLS = new Set(["Edit", "MultiEdit", "Write", "NotebookEdit"]);
 // rm is handled separately (see checkRm) because it needs per-target logic.
 
 const SEG = "[^;&|\\n]"; // stay inside one shell segment
+
+// Git-hook-bypass building blocks. QSEG walks one shell segment, treating a
+// quoted string as a single unit, so a flag inside quotes is never seen.
+// CMD_START anchors at a command position (start, or after an UNQUOTED ; & | (
+// or newline, past env assignments and wrappers): everything before it must be
+// balanced quoted/plain text, so `echo "x; git commit --no-verify"` passes and
+// an unbalanced quote makes the rule fail open.
+const QSEG = `(?:[^"'\\n;&|]|"(?:\\\\.|[^"\\\\])*"|'[^']*')*`;
+const CMD_LEAD = `^(?:[^"'\\\\]|\\\\.|"(?:\\\\.|[^"\\\\])*"|'[^']*')*?(?:^|[;&|(\\n])\\s*`;
+const CMD_START = `${CMD_LEAD}(?:(?:[A-Za-z_]\\w*=\\S*|env|sudo|command|nohup|time)\\s+)*`;
+const GIT_OPTS = `(?:-[cC]\\s+(?:"[^"]*"|'[^']*'|\\S+)\\s+|--[\\w-]+(?:=\\S+)?\\s+|-[pP]\\s+)*`;
+const SKIP_ENV = `(?:HUSKY=0(?![\\w.])|HUSKY_SKIP_HOOKS=\\S+|SKIP=\\S+)`;
 
 const RULES = [
   // deny tier
@@ -75,6 +105,42 @@ const RULES = [
     reason: "dd writing to a physical disk device",
   },
   // ask tier
+  // git hook bypass (ask). One shell segment, quotes skipped as units.
+  {
+    id: "git-no-verify",
+    decision: "ask",
+    re: new RegExp(
+      `${CMD_START}git\\s+${GIT_OPTS}(?:commit|push|merge|am|rebase|pull)(?=\\s)${QSEG}\\s--no-verify(?![\\w=-])`,
+    ),
+    reason:
+      "git --no-verify skips the repo's hooks. Fix what the hook reports; bypass only if the user asked for it",
+  },
+  {
+    id: "git-commit-n",
+    decision: "ask",
+    re: new RegExp(
+      `${CMD_START}git\\s+${GIT_OPTS}commit(?=\\s)${QSEG}\\s-[apqvseioz]*n(?=[a-zA-Z]*(?:\\s|$|[;&|)]))`,
+    ),
+    reason:
+      "git commit -n is --no-verify and skips the pre-commit hooks. Fix what the hook reports; bypass only if the user asked for it",
+  },
+  {
+    id: "git-hookspath",
+    decision: "ask",
+    re: new RegExp(`${CMD_START}git\\s+${QSEG}core\\.hookspath`, "i"),
+    unless: /\s--(?:get|get-all|get-regexp|unset|unset-all|list)(?![\w-])/,
+    reason:
+      "overriding core.hooksPath redirects or disables git hooks. Confirm this is meant to enable hooks, not skip them",
+  },
+  {
+    id: "git-hook-skip-env",
+    decision: "ask",
+    re: new RegExp(
+      `${CMD_LEAD}(?:export\\s+${SKIP_ENV}|(?:[A-Za-z_]\\w*=\\S*\\s+)*${SKIP_ENV}\\s+(?:[A-Za-z_]\\w*=\\S*\\s+)*git\\s)`,
+    ),
+    reason:
+      "HUSKY=0 / HUSKY_SKIP_HOOKS / SKIP= disables git hooks for this command. Fix what the hook reports; bypass only if the user asked for it",
+  },
   {
     id: "git-force-push",
     decision: "ask",
@@ -278,6 +344,158 @@ function checkCommand(command) {
   return findings;
 }
 
+// ── Config loosening ─────────────────────────────────────────────────────────
+// Per config family: file-name test, and signals tested against each line the
+// edit ADDS (`added`) or REMOVES (`removed`). Narrow on purpose: a signal must
+// be a line that, by itself, weakens a check.
+
+const TS_STRICT_KEYS =
+  "strict|noImplicitAny|strictNullChecks|strictFunctionTypes|strictBindCallApply|strictPropertyInitialization|noImplicitThis|useUnknownInCatchVariables|alwaysStrict|noUncheckedIndexedAccess|noImplicitReturns|noUnusedLocals|noUnusedParameters|exactOptionalPropertyTypes|noFallthroughCasesInSwitch|noImplicitOverride";
+
+const CONFIG_FAMILIES = [
+  {
+    id: "eslint",
+    file: /^(?:\.eslintrc(?:\.\w+)?|eslint\.config(?:\.[\w-]+)*\.[cm]?[jt]s)$/i,
+    added: [
+      [/["'][@\w/-]+["']\s*:\s*(?:["']off["']|0)(?![\w.])/, "rule set to off"],
+      [
+        /["'][@\w/-]+["']\s*:\s*\[\s*(?:["']off["']|0)(?![\w.])/,
+        "rule set to off",
+      ],
+      [/\b(?:ignores|ignorePatterns)["']?\s*:/, "new ignore list"],
+      [
+        /\breportUnusedDisableDirectives\s*:\s*(?:false|["']off["']|0)/,
+        "disable-directive check off",
+      ],
+    ],
+  },
+  {
+    id: "eslintignore",
+    file: /^\.eslintignore$/i,
+    added: [[/^[^#\s]/, "new ignored path"]],
+  },
+  {
+    id: "tsconfig",
+    file: /^tsconfig(?:\.[\w-]+)*\.json$/i,
+    added: [
+      [
+        new RegExp(`["'](?:${TS_STRICT_KEYS})["']\\s*:\\s*false\\b`),
+        "strictness flag set to false",
+      ],
+    ],
+    removed: [
+      [
+        new RegExp(`["'](?:${TS_STRICT_KEYS})["']\\s*:\\s*true\\b`),
+        "strictness flag removed",
+      ],
+    ],
+  },
+  {
+    id: "biome",
+    file: /^\.?biome\.jsonc?$/i,
+    added: [
+      [/:\s*["']off["']/, "rule set to off"],
+      [/["']level["']\s*:\s*["']off["']/, "rule set to off"],
+      [/["']ignore["']\s*:/, "new ignore list"],
+      [/^\s*["']!/, "negated include pattern"],
+    ],
+  },
+  {
+    id: "ruff",
+    file: /^(?:\.?ruff\.toml|pyproject\.toml)$/i,
+    added: [
+      [/^\s*(?:extend-)?(?:per-file-)?ignores?\s*=/, "new ignore list"],
+      [/^\s*extend-per-file-ignores\s*=/, "new ignore list"],
+      [
+        /^\s*\[(?:tool\.ruff\.(?:lint\.)?)?per-file-ignores\]/,
+        "new ignore list",
+      ],
+      [
+        /^\s*(?:ignore_errors|ignore_missing_imports)\s*=\s*true\b/i,
+        "type errors ignored",
+      ],
+      [
+        /^\s*(?:strict|disallow_untyped_defs|check_untyped_defs)\s*=\s*false\b/i,
+        "type strictness off",
+      ],
+    ],
+  },
+];
+
+// Lines present in `next` beyond those in `prev` (multiset difference, trimmed,
+// trailing comma ignored so reordering JSON keys is not a change).
+const normLines = (text) =>
+  String(text)
+    .split("\n")
+    .map((x) => x.trim().replace(/,$/, ""));
+
+function changedLines(prev, next) {
+  const counts = new Map();
+  for (const l of normLines(prev)) counts.set(l, (counts.get(l) || 0) + 1);
+  const out = [];
+  for (const l of normLines(next)) {
+    const n = counts.get(l) || 0;
+    if (n > 0) counts.set(l, n - 1);
+    else if (l) out.push(l);
+  }
+  return out;
+}
+
+function loosenSignals(family, prev, next) {
+  const found = new Set();
+  const added = changedLines(prev, next);
+  for (const [re, label] of family.added || [])
+    if (added.some((l) => re.test(l))) found.add(label);
+  if (family.removed) {
+    const removed = changedLines(next, prev);
+    for (const [re, label] of family.removed)
+      if (removed.some((l) => re.test(l))) found.add(label);
+  }
+  return [...found];
+}
+
+// Returns {decision, reason, rules} or null. Never throws; any doubt -> null.
+function checkConfigLoosening(input) {
+  try {
+    const ti = input.tool_input || {};
+    const raw = ti.file_path;
+    if (typeof raw !== "string" || !raw) return null;
+    const base = path.basename(raw);
+    const family = CONFIG_FAMILIES.find((f) => f.file.test(base));
+    if (!family) return null;
+
+    // [previous, next] text pairs this call would produce.
+    const pairs = [];
+    if (input.tool_name === "Edit") {
+      if (typeof ti.new_string === "string")
+        pairs.push([ti.old_string || "", ti.new_string]);
+    } else if (input.tool_name === "MultiEdit") {
+      for (const e of Array.isArray(ti.edits) ? ti.edits : [])
+        if (e && typeof e.new_string === "string")
+          pairs.push([e.old_string || "", e.new_string]);
+    } else if (input.tool_name === "Write") {
+      if (typeof ti.content !== "string") return null;
+      const cwd =
+        typeof input.cwd === "string" && input.cwd ? input.cwd : process.cwd();
+      const file = path.resolve(cwd, raw);
+      const st = fs.statSync(file); // missing file throws -> first write allowed
+      if (!st.isFile() || st.size > MAX_CONFIG_BYTES) return null;
+      pairs.push([fs.readFileSync(file, "utf8"), ti.content]);
+    }
+    const labels = new Set();
+    for (const [prev, next] of pairs)
+      for (const l of loosenSignals(family, prev, next)) labels.add(l);
+    if (!labels.size) return null;
+    return {
+      decision: "ask",
+      reason: `${base}: ${[...labels].join(", ")}. A failing check means fix the code, not the config. Confirm only if the user asked to loosen it`,
+      rules: [`config-loosen-${family.id}`],
+    };
+  } catch {
+    return null;
+  }
+}
+
 // ── Paths / freeze ───────────────────────────────────────────────────────────
 
 // realpath of the deepest existing ancestor + the remaining tail.
@@ -417,12 +635,12 @@ function evaluate(input, env, now) {
     };
   }
 
-  if (
-    WRITE_TOOLS.has(tool) &&
-    typeof state.freeze === "string" &&
-    state.freeze
-  ) {
-    return checkFreeze(input, state);
+  if (WRITE_TOOLS.has(tool)) {
+    if (typeof state.freeze === "string" && state.freeze) {
+      const frozen = checkFreeze(input, state);
+      if (frozen) return frozen;
+    }
+    if (state.careful === true) return checkConfigLoosening(input);
   }
   return null;
 }
@@ -527,6 +745,7 @@ module.exports = {
   checkCommand,
   checkRm,
   checkFreeze,
+  checkConfigLoosening,
   guardDisabled,
   render,
 };

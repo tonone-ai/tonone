@@ -195,6 +195,7 @@ Hierarchy check:
 
 - **Mobile-first.** Write the 375px spec before the 1280px spec for every section. If you find yourself specifying the desktop layout first, stop and reverse.
 - **Above the fold earns the scroll.** The Hook section must include: one headline (value prop), one subhead (context or proof), one primary CTA button, and optionally one trust signal (social proof fragment or visual). Nothing else.
+- **The Hook shows the action when the page's job is a doing.** If visitors come to search, book, calculate, or try something, the first screen holds that thing in working form (the search fields, the open slots, the input with a live result), not a button that points at it. Name the visitor's job in the spec; if it is a doing, the Hook's dominant element is the working control. Register rules (landing vs app vs docs) are in `team/form/reference/design-craft.md`.
 - **No decorative elements without a functional brief.** A gradient is allowed if the brand brief calls for warmth or energy. A geometric shape is allowed if it carries meaning. Decoration for its own sake is rejected.
 - **Spacing from scale only.** Every padding, margin, and gap value must be a valid stop on the 8px scale. "Approximately 20px" is not a valid spec.
 - **Typography max 3 sizes per section.** Display, heading, body — and only when all three are needed.

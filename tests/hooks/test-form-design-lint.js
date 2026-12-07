@@ -364,3 +364,72 @@ test("metrics: on writes form-lint hook_shown; output unchanged; off writes noth
   assert.strictEqual(lines[0].event, "hook_shown");
   assert.ok(lines[0].shown >= 1 && Array.isArray(lines[0].rules));
 });
+
+// ── frontend-design sweep: clay-accent, template-chrome (advisory, CLI only) ──
+function ruleHits(files, id) {
+  const dir = project(files);
+  const { json } = lintJson([dir, "--root", dir]);
+  return json.findings.filter((f) => f.rule === id);
+}
+
+test("clay-accent: flags near-#D97757, ignores other oranges and blues", () => {
+  assert.strictEqual(
+    ruleHits(
+      { "a.css": ".x { color: #d97757; }\n.y { color: #D2704F; }\n" },
+      "clay-accent",
+    ).length,
+    2,
+  );
+  const none = ruleHits(
+    {
+      "b.css":
+        ".x { color: #ff6a00; }\n.y { color: #2563eb; }\n.z { color: #b45309; }\n",
+    },
+    "clay-accent",
+  );
+  assert.deepStrictEqual(none, []);
+});
+
+test("template-chrome: flags dot strings, CAPS dash labels, arrow links", () => {
+  const src = [
+    "export const A = () => (",
+    "  <div>",
+    "    <p>Design · Strategy · Build</p>",
+    "    <span>FEATURE — faster builds</span>",
+    '    <a href="/x">Read more →</a>',
+    "    <button>Get started &rarr;</button>",
+    "  </div>",
+    ");",
+  ].join("\n");
+  const hits = ruleHits({ "A.tsx": src }, "template-chrome");
+  assert.deepStrictEqual(
+    hits.map((h) => h.line),
+    [3, 4, 5, 6],
+  );
+  assert.ok(hits.every((h) => h.tier === "advisory" && h.severity === "info"));
+});
+
+test("template-chrome: false-positive guard for ordinary prose and legit forms", () => {
+  const src = [
+    "export const A = () => (",
+    "  <div>",
+    "    <p>Posted by Ana · 4 min read</p>",
+    "    <p>The build is faster — by a lot — than before.</p>",
+    "    <p>© 2026 · Terms · Privacy</p>",
+    "    <p>Next → then done</p>",
+    '    <a href="/x">Read the docs</a>',
+    "    <span>NOTE: careful</span>",
+    "  </div>",
+    ");",
+  ].join("\n");
+  assert.deepStrictEqual(ruleHits({ "B.tsx": src }, "template-chrome"), []);
+});
+
+test("new advisory rules never reach the hook", () => {
+  const dir = project(
+    { "A.tsx": 'export const A = () => <a href="/x">Go →</a>;\n' },
+    { hook: true },
+  );
+  const r = runHook(hookInput(dir, "A.tsx"));
+  assert.strictEqual(r.stdout, "");
+});

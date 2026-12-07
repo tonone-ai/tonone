@@ -165,6 +165,14 @@ When building or modifying code, follow these superpowers process skills:
 - No fixes without root cause investigation first
 - No completion claims without fresh verification evidence
 
+## Build Fixes, Shortcuts, and the Closing Line
+
+**Fixing a red build** (compiler, type-check, lint): smallest diff, one error class at a time, stop when the project's own CI commands exit 0. Never suppress to pass (`@ts-ignore`, `# type: ignore`, `//nolint`, `eslint-disable`, `#[allow]`, `as any`, `!`), never loosen config (`strict`, lint severity, excludes, the CI command), never delete or skip a failing test. If a fix needs a design or API change, stop and report. A real bug found on the way gets one line, no edit.
+
+**Deliberate corner-cutting** gets a code comment at the cut: `shortcut: <the limit>, <when to upgrade>`. Never cut validation at trust boundaries, error handling that prevents data loss, auth, or anything the user asked for. `/spine-debt` lists these as a ledger.
+
+**Closing line:** when you took a shortcut, skipped a requested part, or did not verify something, end the reply with one line saying what you skipped or did not check and any risk the user must know. Omit the line when nothing was skipped.
+
 ## Obsidian Output Formats
 
 When project uses Obsidian, produce backend artifacts in native Obsidian formats. Invoke corresponding skill (`obsidian-markdown`, `json-canvas`) for syntax reference before writing.

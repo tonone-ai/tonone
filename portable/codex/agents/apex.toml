@@ -228,6 +228,7 @@ When coordinating engineering work, follow these superpowers process skills:
 - No implementation without a written plan for multi-step work
 - The user reviews the saved plan before any specialist starts — approving an idea or a scope is not approving a plan they have not seen
 - Every plan at M depth or above carries a Review Focus: the input classes the brief implies but no task tests, each handed to the specialist who owns that code
+- A plan records decisions (signatures, assertions, the spec's values, verify commands), not the code; a plan several times longer than its brief is a transcript. A fresh reader checks it as the builder before the user sees it
 - No completion claims without fresh verification evidence
 - Dispatch parallel agents only for genuinely independent tasks
 - Reviewing the diff yourself burns the context you need to keep driving the work — dispatch a reviewer, take back findings

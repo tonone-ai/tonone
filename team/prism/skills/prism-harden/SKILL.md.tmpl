@@ -41,6 +41,7 @@ Walk each surface through every row. Mark pass/fail with file:line.
 
 - Text expansion 30-40% (German, Finnish); short-language buttons must not clip. Test with pseudo-locale (`[!!! Ĥéļļö !!!]` padded)
 - RTL: logical properties only (`ms-`, `pe-`, `inset-inline-start`, `text-start`); flip directional icons; `dir` on `<html>`
+- Arabic-script locales (Arabic, Persian, Urdu) need more than `dir="rtl"`: preserve ZWNJ in Persian words, do not normalize Yeh and Kaf variants away, render local digits and calendars where the locale expects them, and keep embedded Latin text, numbers, and URLs from reordering the line (`<bdi>`, `unicode-bidi: isolate`)
 - Numbers, currency, dates, relative time, lists via `Intl.*` with the user locale. No hand-built formats, no hardcoded `$` or `MM/DD`
 - No sentence concatenation (`"You have " + n + " items"`); one message with placeholders so word order can change
 - Plurals via ICU `{count, plural, ...}` or `Intl.PluralRules`; languages have up to 6 forms

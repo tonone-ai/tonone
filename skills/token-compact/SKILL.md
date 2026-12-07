@@ -140,6 +140,7 @@ while changing nothing about what gets compacted.
   result is a correct answer, not a bug to tune away
 - Never gate a drop on a non-hosted Jev answer — check `source` before trusting
   `answer`, per `lib/jev/README.md`
+- Bytes in the plan are counted. Any token or cost figure derived from them is an estimate: label it `inferred`, never `verified`, unless a tokenizer counted it
 - Do not claim this compacts the live session, and do not propose a `PreCompact`
   hook without first reading `docs/adr/0001-no-precompact-transcript-rewrite.md`
 
