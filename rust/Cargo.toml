@@ -9,3 +9,9 @@ opt-level = 3
 lto = true
 codegen-units = 1
 strip = true
+
+# Parity tests feed multi-MB inputs through the real binary. An unoptimised build
+# is ~20x slower than release and times out on small CI runners. Keep
+# debug-assertions on: apex_guard's scan budget relies on cfg!(debug_assertions).
+[profile.dev]
+opt-level = 2

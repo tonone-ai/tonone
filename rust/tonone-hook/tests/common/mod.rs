@@ -50,8 +50,18 @@ pub struct Run {
     pub code: i32,
 }
 
-/// Spawn `cmd`, feed stdin from a thread (no pipe deadlock on big input), 10s timeout.
+/// Spawn `cmd`, feed stdin from a thread (no pipe deadlock on big input), TIMEOUT.
+/// git is pinned non-interactive for both the JS oracle and the Rust binary, so a
+/// developer shell's GIT_EDITOR / credential helper cannot hide a hang that a CI
+/// runner (no terminal) would hit.
 pub fn run_cmd(mut cmd: Command, stdin: &[u8]) -> Run {
+    cmd.env("GIT_TERMINAL_PROMPT", "0").env("GIT_EDITOR", "true").env("GIT_PAGER", "cat");
+    cmd.env_remove("GIT_ASKPASS").env_remove("SSH_ASKPASS");
+    let desc = format!(
+        "{cmd:?} cwd={:?} stdin[..200]={:?}",
+        cmd.get_current_dir(),
+        String::from_utf8_lossy(&stdin[..stdin.len().min(200)])
+    );
     let mut child = cmd
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -76,7 +86,7 @@ pub fn run_cmd(mut cmd: Command, stdin: &[u8]) -> Run {
         }
         if start.elapsed() > TIMEOUT {
             let _ = child.kill();
-            panic!("hook timed out after {TIMEOUT:?}");
+            panic!("hook timed out after {TIMEOUT:?}: {desc}");
         }
         std::thread::sleep(Duration::from_millis(2));
     };
