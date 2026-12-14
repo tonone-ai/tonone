@@ -167,3 +167,5 @@ Fixed: apex_guard regex budget (2.5s, fails closed with `ask`); launcher falls b
 - `notify.rs` detached osascript/afplay have no kill timeout: a hung notifier would leave an orphan process (unconfirmed).
 - A crash AFTER the binary started (SIGKILL on a truncated file = 137, SIGSEGV = 139) is fail-open by design: no node fallback, to avoid re-running side effects.
 - Rust matcher is ~8x slower than V8 on pathological commands; budget makes it safe, memoising the backtracker would make it fast.
+
+- **elephant-engrave.js: numeric `transcript_path` is read as a file descriptor.** `fs.readFileSync(5, "utf8")` reads fd 5; on Linux that can be an open pipe and the read blocks until the hook timeout (macOS: fd closed, fails fast). Claude Code always sends a string, so low risk, but the JS should reject non-string paths. The Rust port ignores non-strings. The parity fixture `transcript_path_number_five` was removed because its JS outcome is OS-dependent.
