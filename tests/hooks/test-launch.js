@@ -28,7 +28,7 @@ const plat =
 
 function mapping(file) {
   const src = fs.readFileSync(file, "utf8");
-  return [...src.matchAll(/^\s{2}(\w+\)) js=(\S+) ;;$/gm)].map((m) => [
+  return [...src.matchAll(/^\s*(\w+\)) js=(\S+) ;;$/gm)].map((m) => [
     m[1].slice(0, -1),
     m[2],
   ]);

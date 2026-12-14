@@ -15,6 +15,10 @@ jobs:
     defaults: { run: { working-directory: rust } }
     steps:
       - uses: actions/checkout@v4
+      # The elephant parity tests compare against the elephant plugin's JS hooks,
+      # which live in a separate repo, expected as a sibling of this checkout.
+      - name: elephant hooks (sibling checkout, parity oracle)
+        run: git clone --depth 1 https://github.com/tonone-ai/elephant "${GITHUB_WORKSPACE}/../elephant"
       - uses: dtolnay/rust-toolchain@stable
         with: { components: clippy }
       - run: cargo clippy --all-targets -- -D warnings
