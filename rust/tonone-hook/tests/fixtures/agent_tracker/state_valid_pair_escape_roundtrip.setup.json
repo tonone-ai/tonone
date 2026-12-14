@@ -1,0 +1,10 @@
+{
+  "tmp_files": {
+    "tonone-agents-s1.json": "{\"agents\":[{\"desc\":\"\\ud83d\\ude00 \\u00e9 \\/ \\b\\f\",\"started\":{{NOW-1000}},\"finished\":null}]}"
+  },
+  "expect": {
+    "has": {
+      "tmp/tonone-agents-s1.json": "\"desc\":\"😀 é / \\b\\f\""
+    }
+  }
+}

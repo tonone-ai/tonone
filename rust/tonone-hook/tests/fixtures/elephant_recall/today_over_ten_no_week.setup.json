@@ -1,0 +1,8 @@
+{
+  "files": {
+    "ELEPHANT.md": "{{TS:0}} : today0\n{{TS:0}} : today1\n{{TS:0}} : today2\n{{TS:0}} : today3\n{{TS:0}} : today4\n{{TS:0}} : today5\n{{TS:0}} : today6\n{{TS:0}} : today7\n{{TS:0}} : today8\n{{TS:0}} : today9\n{{TS:0}} : today10\n{{TS:0}} : today11\n{{TS:-2880}} : weekx\n"
+  },
+  "expect": {
+    "stdout": "today11"
+  }
+}

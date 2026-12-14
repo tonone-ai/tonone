@@ -1,0 +1,168 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "lines": {
+    "proj/.tonone/decisions.jsonl": [
+      {
+        "id": "L-s",
+        "ts": "2026-02-01T00:00:00Z",
+        "kind": "learning",
+        "lesson": "w L-s",
+        "confirmed": "3",
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-hex",
+        "ts": "2026-02-02T00:00:00Z",
+        "kind": "learning",
+        "lesson": "w L-hex",
+        "confirmed": "0x10",
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-arr",
+        "ts": "2026-02-03T00:00:00Z",
+        "kind": "learning",
+        "lesson": "w L-arr",
+        "confirmed": [5],
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-null",
+        "ts": "2026-02-04T00:00:00Z",
+        "kind": "learning",
+        "lesson": "w L-null",
+        "confirmed": null,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-true",
+        "ts": "2026-02-05T00:00:00Z",
+        "kind": "learning",
+        "lesson": "w L-true",
+        "confirmed": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-inf",
+        "ts": "2026-02-06T00:00:00Z",
+        "kind": "learning",
+        "lesson": "w L-inf",
+        "confirmed": "1e999",
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-neg",
+        "ts": "2026-02-07T00:00:00Z",
+        "kind": "learning",
+        "lesson": "w L-neg",
+        "confirmed": -5,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-frac",
+        "ts": "2026-02-08T00:00:00Z",
+        "kind": "learning",
+        "lesson": "w L-frac",
+        "confirmed": 2.5,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-big",
+        "ts": "2026-02-09T00:00:00Z",
+        "kind": "learning",
+        "lesson": "w L-big",
+        "confirmed": 1e21,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-nan",
+        "ts": "2026-02-10T00:00:00Z",
+        "kind": "learning",
+        "lesson": "w L-nan",
+        "confirmed": "abc",
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-empty",
+        "ts": "2026-02-11T00:00:00Z",
+        "kind": "learning",
+        "lesson": "w L-empty",
+        "confirmed": "",
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-ws",
+        "ts": "2026-02-12T00:00:00Z",
+        "kind": "learning",
+        "lesson": "w L-ws",
+        "confirmed": " 7 ",
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-obj",
+        "ts": "2026-02-13T00:00:00Z",
+        "kind": "learning",
+        "lesson": "w L-obj",
+        "confirmed": {},
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-arr2",
+        "ts": "2026-02-14T00:00:00Z",
+        "kind": "learning",
+        "lesson": "w L-arr2",
+        "confirmed": [1, 2],
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-zero",
+        "ts": "2026-02-15T00:00:00Z",
+        "kind": "learning",
+        "lesson": "w L-zero",
+        "confirmed": 0,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-bin",
+        "ts": "2026-02-16T00:00:00Z",
+        "kind": "learning",
+        "lesson": "w L-bin",
+        "confirmed": "0b11",
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-us",
+        "ts": "2026-02-17T00:00:00Z",
+        "kind": "learning",
+        "lesson": "w L-us",
+        "confirmed": "1_000",
+        "status": "active",
+        "by": "apex"
+      },
+      "{\"id\":\"L-rawinf\",\"kind\":\"learning\",\"lesson\":\"w rawinf\",\"confirmed\":1e999,\"ts\":\"2026-03-01T00:00:00Z\"}",
+      "{\"id\":\"L-bigint\",\"kind\":\"learning\",\"lesson\":\"w bigint\",\"confirmed\":123456789012345678901234567890,\"ts\":\"2026-03-02T00:00:00Z\"}"
+    ]
+  },
+  "stdin": {
+    "hook_event_name": "SessionStart",
+    "source": "startup",
+    "cwd": "{{ROOT}}/proj"
+  }
+}

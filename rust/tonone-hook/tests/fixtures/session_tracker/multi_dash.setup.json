@@ -1,0 +1,7 @@
+{
+ "expect": {
+  "has": {
+   "repo/.claude/session-agents": "warden\n"
+  }
+ }
+}

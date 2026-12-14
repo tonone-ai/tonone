@@ -1,0 +1,11 @@
+{
+  "home_files": {
+    ".claude/plugins/cache/tonone-ai/tonone/1.0.0/.elephant/memory.md": "plain\nlines\n\n"
+  },
+  "expect": {
+    "stdout": "no memory yet",
+    "has": {
+      "repo/ELEPHANT.md": "plain"
+    }
+  }
+}

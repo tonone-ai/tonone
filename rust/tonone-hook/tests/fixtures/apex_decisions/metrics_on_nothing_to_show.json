@@ -1,0 +1,20 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "lines": {
+    "proj/.tonone/decisions.jsonl": [
+      {
+        "op": "redact",
+        "id": "D-1"
+      }
+    ]
+  },
+  "stdin": {
+    "hook_event_name": "SessionStart",
+    "source": "startup",
+    "cwd": "{{ROOT}}/proj"
+  },
+  "env": {
+    "TONONE_METRICS": "on"
+  }
+}

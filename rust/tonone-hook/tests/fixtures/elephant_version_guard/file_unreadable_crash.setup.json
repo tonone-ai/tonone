@@ -1,0 +1,10 @@
+{
+ "files": {
+  "VERSION": "1.0.0\n",
+  "secret": "2.0.0",
+  ".elephant-versions.json": "{\"sources\": [{\"file\": \"VERSION\", \"type\": \"regex\", \"pattern\": \"(.+)\"}, {\"file\": \"secret\", \"type\": \"regex\", \"pattern\": \"(.+)\"}]}"
+ },
+ "chmod": {
+  "secret": 0
+ }
+}

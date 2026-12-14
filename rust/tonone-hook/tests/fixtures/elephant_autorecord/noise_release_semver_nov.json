@@ -1,0 +1,4 @@
+{
+  "tool_name": "Bash",
+  "tool_input": { "command": "git commit -m \"Release 10.20.30\"" }
+}

@@ -1,0 +1,25 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git", "proj/.tonone", "real"],
+  "lines": {
+    "real/log.jsonl": [
+      {
+        "id": "D-1",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "via symlink",
+        "decision": "d",
+        "why": "w",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      }
+    ]
+  },
+  "symlinks": {
+    "proj/.tonone/decisions.jsonl": "{{ROOT}}/real/log.jsonl"
+  },
+  "stdin": {},
+  "env": {
+    "TONONE_METRICS": "on"
+  }
+}

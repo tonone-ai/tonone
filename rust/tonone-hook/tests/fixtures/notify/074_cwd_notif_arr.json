@@ -1,0 +1,7 @@
+{
+  "stdin": {
+    "hook_event_name": "Notification",
+    "message": "m",
+    "cwd": ["a"]
+  }
+}

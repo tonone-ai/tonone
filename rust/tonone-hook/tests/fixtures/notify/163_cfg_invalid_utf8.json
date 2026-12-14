@@ -1,0 +1,11 @@
+{
+  "stdin": {
+    "hook_event_name": "Stop",
+    "cwd": "/a/proj"
+  },
+  "files": {
+    ".config/tonone/config.json": {
+      "hex": "7b226e6f74696679223a7b22736f756e64223a66616c73652c2278223a22ff227d7d"
+    }
+  }
+}

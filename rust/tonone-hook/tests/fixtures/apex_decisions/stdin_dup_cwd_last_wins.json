@@ -1,0 +1,19 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "lines": {
+    "proj/.tonone/decisions.jsonl": [
+      {
+        "id": "D-1",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "survives",
+        "decision": "d",
+        "why": "w",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      }
+    ]
+  },
+  "stdin_raw": "{\"cwd\":\"/nope\",\"cwd\":\"{{ROOT}}/proj\"}"
+}

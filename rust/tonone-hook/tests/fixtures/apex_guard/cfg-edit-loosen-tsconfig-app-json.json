@@ -1,0 +1,19 @@
+{
+  "event": {
+    "tool_name": "Edit",
+    "cwd": "{ROOT}",
+    "session_id": "s1",
+    "tool_input": {
+      "file_path": "{ROOT}/tsconfig.app.json",
+      "old_string": "\"strict\": true,\n",
+      "new_string": ""
+    }
+  },
+  "env": {
+    "CLAUDE_PROJECT_DIR": "{ROOT}"
+  },
+  "files": {
+    ".claude/tonone-guard.json": "{\"version\": 1, \"careful\": true, \"freeze\": null, \"session_id\": \"s1\", \"armed_at\": \"{NOW}\"}"
+  },
+  "expect": "ask"
+}

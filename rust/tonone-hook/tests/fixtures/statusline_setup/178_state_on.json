@@ -1,0 +1,6 @@
+{
+  "files": {
+    "cfg/statusline": "on\n",
+    "claude/settings.json": "{\"a\":1}"
+  }
+}

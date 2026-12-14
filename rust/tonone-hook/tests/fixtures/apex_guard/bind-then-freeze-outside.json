@@ -1,0 +1,17 @@
+{
+  "event": {
+    "tool_name": "Write",
+    "cwd": "{ROOT}",
+    "session_id": "abc",
+    "tool_input": {
+      "file_path": "{ROOT}/x.js"
+    }
+  },
+  "env": {
+    "CLAUDE_PROJECT_DIR": "{ROOT}"
+  },
+  "files": {
+    ".claude/tonone-guard.json": "{\"version\": 1, \"careful\": true, \"freeze\": \"{ROOT}/src\", \"session_id\": null, \"armed_at\": \"{NOW}\"}"
+  },
+  "expect": "deny"
+}

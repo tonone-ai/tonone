@@ -1,0 +1,10 @@
+{
+  "tmp_files": {
+    "tonone-agents-s1.json": "{\"b\":1,\"10\":1,\"2\":2,\"agents\":[{\"desc\":\"audit\",\"started\":{{NOW-1000}},\"finished\":null,\"9\":1,\"1\":2}]}"
+  },
+  "expect": {
+    "has": {
+      "tmp/tonone-agents-s1.json": "{\"2\":2,\"10\":1,\"b\":1,\"agents\":[{\"1\":2,\"9\":1,\"desc\":\"audit\""
+    }
+  }
+}

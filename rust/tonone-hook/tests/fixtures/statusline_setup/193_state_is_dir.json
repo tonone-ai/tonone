@@ -1,0 +1,8 @@
+{
+  "files": {
+    "cfg/statusline": {
+      "dir": true
+    },
+    "claude/settings.json": "{}"
+  }
+}

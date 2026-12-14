@@ -1,0 +1,9 @@
+{
+  "files": {
+    "VERSION": "1.0.0\n",
+    ".elephant-versions.json": "{\"sources\": [{\"file\": \"VERSION\", \"type\": \"regex\", \"pattern\": \"(.+)\"}, {\"file\": \"broken\", \"type\": \"regex\", \"pattern\": \"(.+)\"}]}"
+  },
+  "symlinks": {
+    "broken": "does-not-exist"
+  }
+}

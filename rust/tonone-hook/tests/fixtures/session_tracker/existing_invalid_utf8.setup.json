@@ -1,0 +1,10 @@
+{
+ "raw_files": {
+  ".claude/session-agents": "73 70 69 6e 65 0a ff fe 0a c3 28 0a"
+ },
+ "expect": {
+  "has": {
+   "repo/.claude/session-agents": "forge"
+  }
+ }
+}

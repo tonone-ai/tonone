@@ -1,0 +1,9 @@
+{
+  "git": true,
+  "email": "dev.person@example.com",
+  "name": "Dev Person",
+  "files": {
+    ".elephant/memory.md": "legacy\n",
+    "ELEPHANT.md": "---\n> Team memory managed by [🐘 elephant](https://github.com/tonone-ai/elephant) — commit this file with your changes. Shared across sessions, repos, and teammates.\n---\n\n2020-01-01 10:00 : feat: add thing — @old\n"
+  }
+}

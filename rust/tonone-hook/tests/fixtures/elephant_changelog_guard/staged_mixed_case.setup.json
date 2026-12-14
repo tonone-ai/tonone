@@ -1,0 +1,10 @@
+{
+ "git": true,
+ "files": {
+  "ELEPHANT.md": "x\n",
+  "ChangeLog.MD": "c\n"
+ },
+ "stage": [
+  "ChangeLog.MD"
+ ]
+}

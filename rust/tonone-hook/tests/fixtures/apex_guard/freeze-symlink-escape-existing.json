@@ -1,0 +1,21 @@
+{
+  "event": {
+    "tool_name": "Write",
+    "cwd": "{ROOT}",
+    "session_id": "s1",
+    "tool_input": {
+      "file_path": "{ROOT}/src/link"
+    }
+  },
+  "env": {
+    "CLAUDE_PROJECT_DIR": "{ROOT}"
+  },
+  "files": {
+    ".claude/tonone-guard.json": "{\"version\": 1, \"careful\": false, \"freeze\": \"{ROOT}/src\", \"session_id\": \"s1\", \"armed_at\": \"{NOW}\"}"
+  },
+  "expect": "deny",
+  "dirs": ["src", "src-other", "outside", "src/deep"],
+  "symlinks": {
+    "src/link": "../outside"
+  }
+}

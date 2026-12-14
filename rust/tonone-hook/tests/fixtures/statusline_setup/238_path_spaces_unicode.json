@@ -1,0 +1,8 @@
+{
+  "default_dirs": false,
+  "env": {
+    "CLAUDE_CONFIG_DIR": "{{ROOT}}/cl aude ü 日本/ sub",
+    "TONONE_CONFIG_DIR": "{{ROOT}}/c fg ß/x y"
+  },
+  "files": {}
+}

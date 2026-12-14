@@ -1,0 +1,7 @@
+{
+  "agents": "spine\nwarden\n",
+  "stdin_raw": "{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"gh\\u0020pr\\tcreate\"},\"tool_response\":\"https:\\/\\/github.com\\/a\\/b\\/pull\\/3\"}",
+  "gh": {
+    "body_out": "b"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "home_files": {
+    ".claude/plugins/cache/tonone-ai/tonone/1.0.0/.elephant/memory.md": "{{TS:-5}} : from old dir\n",
+    ".claude/plugins/cache/tonone-ai/tonone/2.0.0/.elephant/memory.md": "{{TS:-5}} : from new dir\n",
+    ".claude/plugins/cache/tonone-ai/tonone/3.0.0/.elephant/memory.md": "{{TS:-5}} : from mid dir\n"
+  },
+  "mtimes": {
+    "{{HOME}}/.claude/plugins/cache/tonone-ai/tonone/1.0.0/.elephant/memory.md": 5000,
+    "{{HOME}}/.claude/plugins/cache/tonone-ai/tonone/2.0.0/.elephant/memory.md": 10,
+    "{{HOME}}/.claude/plugins/cache/tonone-ai/tonone/3.0.0/.elephant/memory.md": 900
+  },
+  "expect": {
+    "stdout": "migrated 1",
+    "has": {
+      "repo/ELEPHANT.md": "from new dir"
+    }
+  }
+}

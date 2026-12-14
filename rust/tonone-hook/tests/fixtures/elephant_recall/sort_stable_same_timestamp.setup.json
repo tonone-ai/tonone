@@ -1,0 +1,8 @@
+{
+ "files": {
+  "ELEPHANT.md": "{{TS:-30}} : first\n{{TS:-30}} : second\n{{TS:-30}} : third\n{{TS:-20}} : newer\n"
+ },
+ "expect": {
+  "stdout": "newer"
+ }
+}

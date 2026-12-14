@@ -1,0 +1,13 @@
+{
+  "agents": "spine\n",
+  "stdin": {
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "gh pr create"
+    }
+  },
+  "gh": {
+    "url_out": "https://github.com/o/r/pull/9"
+  },
+  "claude_dir": false
+}

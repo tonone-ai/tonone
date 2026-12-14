@@ -1,0 +1,22 @@
+{
+ "mkdirs": [
+  "proj/.git"
+ ],
+ "files": {
+  "proj/a.css": ".s { font-size: 8px; }\n",
+  "tmp/tonone-design-lint-s1.json": "null"
+ },
+ "env": {
+  "TONONE_DESIGN_LINT": "on"
+ },
+ "cwd": "proj",
+ "stdin": {
+  "session_id": "s1",
+  "cwd": "{{ROOT}}/proj",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Write",
+  "tool_input": {
+   "file_path": "{{ROOT}}/proj/a.css"
+  }
+ }
+}

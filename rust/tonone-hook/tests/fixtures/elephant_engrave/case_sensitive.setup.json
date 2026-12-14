@@ -1,0 +1,8 @@
+{
+ "files": {
+  "t.jsonl": "{\"Type\":\"assistant\"}{\"type\":\"Assistant\"}{\"Type\":\"assistant\"}{\"type\":\"Assistant\"}{\"Type\":\"assistant\"}{\"type\":\"Assistant\"}{\"Type\":\"assistant\"}{\"type\":\"Assistant\"}{\"Type\":\"assistant\"}{\"type\":\"Assistant\"}{\"Type\":\"assistant\"}{\"type\":\"Assistant\"}{\"Type\":\"assistant\"}{\"type\":\"Assistant\"}{\"Type\":\"assistant\"}{\"type\":\"Assistant\"}{\"Type\":\"assistant\"}{\"type\":\"Assistant\"}{\"Type\":\"assistant\"}{\"type\":\"Assistant\"}"
+ },
+ "expect": {
+  "stdout_empty": true
+ }
+}

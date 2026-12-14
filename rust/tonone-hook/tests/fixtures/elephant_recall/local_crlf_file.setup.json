@@ -1,0 +1,8 @@
+{
+  "files": {
+    "ELEPHANT.md": "{{TS:-5}} : crlf a\r\n{{TS:-6}} : crlf b\r\n"
+  },
+  "expect": {
+    "stdout": "crlf a"
+  }
+}

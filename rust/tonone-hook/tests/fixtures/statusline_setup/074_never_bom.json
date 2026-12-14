@@ -1,0 +1,6 @@
+{
+  "args": ["--never"],
+  "files": {
+    "claude/settings.json": "﻿{\"a\":1}"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "git": true,
+  "email": "dev.person@example.com",
+  "name": "Dev Person",
+  "home_files": {
+    ".claude": "i am a file"
+  }
+}

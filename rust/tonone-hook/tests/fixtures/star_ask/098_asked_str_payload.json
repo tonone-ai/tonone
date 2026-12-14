@@ -1,0 +1,6 @@
+{
+  "stdin": "abc",
+  "files": {
+    "cfg/star-ask.json": "{\"asked\":true,\"sessions\":[]}"
+  }
+}

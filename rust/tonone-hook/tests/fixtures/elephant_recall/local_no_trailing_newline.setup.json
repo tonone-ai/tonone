@@ -1,0 +1,8 @@
+{
+ "files": {
+  "ELEPHANT.md": "{{TS:-5}} : no newline"
+ },
+ "expect": {
+  "stdout": "1 entries loaded"
+ }
+}

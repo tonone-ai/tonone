@@ -1,0 +1,9 @@
+{
+  "git": true,
+  "email": "dev.person@example.com",
+  "name": "Dev Person",
+  "files": {
+    "a.txt": "1"
+  },
+  "stage": ["a.txt"]
+}

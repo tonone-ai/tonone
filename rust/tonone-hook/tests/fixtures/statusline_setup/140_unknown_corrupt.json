@@ -1,0 +1,6 @@
+{
+  "args": ["--bogus"],
+  "files": {
+    "claude/settings.json": "{"
+  }
+}

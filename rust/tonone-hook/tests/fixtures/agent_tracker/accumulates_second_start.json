@@ -1,0 +1,5 @@
+{
+  "session_id": "s1",
+  "tool_input": { "description": "two" },
+  "tool_output": { "agentId": "a2" }
+}

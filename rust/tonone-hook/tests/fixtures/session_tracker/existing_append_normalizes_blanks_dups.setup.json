@@ -1,0 +1,10 @@
+{
+ "files": {
+  ".claude/session-agents": "spine\n\n\nflux\nspine\n\n"
+ },
+ "expect": {
+  "has": {
+   "repo/.claude/session-agents": "spine\nflux\nforge\n"
+  }
+ }
+}

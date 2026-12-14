@@ -1,0 +1,10 @@
+{
+  "tmp_files": {
+    "tonone-agents-s1.json": "{\"agents\":[1,\"s\",true,[2]]}"
+  },
+  "expect": {
+    "has": {
+      "tmp/tonone-agents-s1.json": "\"agents\":[]"
+    }
+  }
+}

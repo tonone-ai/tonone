@@ -1,0 +1,8 @@
+{
+ "expect": {
+  "lacks": [
+   "tmp/tonone-agents-s1.json"
+  ],
+  "stdout_empty": true
+ }
+}

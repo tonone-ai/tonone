@@ -1,0 +1,1 @@
+{"tool_name":"Bash","tool_input":{"command":"echo \"x\"\nrm -rf $X\u0041\t\u00e9"}}

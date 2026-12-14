@@ -1,0 +1,8 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git", "proj/.tonone"],
+  "symlinks": {
+    "proj/.tonone/decisions.jsonl": "{{ROOT}}/nope"
+  },
+  "stdin": {}
+}

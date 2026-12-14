@@ -1,0 +1,5 @@
+{
+  "git": true,
+  "email": "local@x.y",
+  "global_gitconfig": "[user]\n\temail = glob@x.y\n"
+}

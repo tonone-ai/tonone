@@ -1,0 +1,7 @@
+{
+  "env": {
+    "TONONE_CONFIG_DIR": "relcfg",
+    "CLAUDE_CONFIG_DIR": "relclaude"
+  },
+  "files": {}
+}

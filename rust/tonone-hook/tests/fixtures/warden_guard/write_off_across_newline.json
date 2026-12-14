@@ -1,0 +1,10 @@
+{
+  "session_id": "s1",
+  "cwd": "/tmp",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": "/a.js",
+    "content": "eval(userInput)\n// warden-guard:\n\n  off\n"
+  }
+}

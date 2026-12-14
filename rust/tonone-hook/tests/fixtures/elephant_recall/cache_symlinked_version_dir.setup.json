@@ -1,0 +1,11 @@
+{
+  "outside_files": {
+    "v/.elephant/memory.md": "{{TS:-5}} : legacy one\n{{TS:-6}} : legacy two\n"
+  },
+  "symlinks": {
+    "{{HOME}}/.claude/plugins/cache/tonone-ai/tonone/9.9.9": "{{OUTSIDE}}/v"
+  },
+  "expect": {
+    "stdout": "migrated 2"
+  }
+}

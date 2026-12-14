@@ -1,0 +1,8 @@
+{
+  "home_files": {
+    ".claude/elephant/memory.md": "{{TS:-5}} : plain text no repo\n{{TS:-6}} : ts : : x\n{{TS:-7}} :    : spaced\n"
+  },
+  "expect": {
+    "stdout": "ts : : x"
+  }
+}

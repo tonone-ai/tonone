@@ -1,0 +1,19 @@
+{
+  "event": {
+    "tool_name": "Edit",
+    "cwd": "{ROOT}",
+    "session_id": "s1",
+    "tool_input": {
+      "file_path": "{ROOT}/ruff.toml",
+      "old_string": "line-length = 80",
+      "new_string": "line-length = 100"
+    }
+  },
+  "env": {
+    "CLAUDE_PROJECT_DIR": "{ROOT}"
+  },
+  "files": {
+    ".claude/tonone-guard.json": "{\"version\": 1, \"careful\": true, \"freeze\": null, \"session_id\": \"s1\", \"armed_at\": \"{NOW}\"}"
+  },
+  "expect": ""
+}

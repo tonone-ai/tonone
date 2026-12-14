@@ -1,0 +1,5 @@
+{
+  "session_id": "s1",
+  "tool_input": { "prompt": "do the thing please" },
+  "tool_output": { "agentId": "a1" }
+}

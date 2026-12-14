@@ -1,0 +1,6 @@
+{
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "git commit -m \"$(cat <<'EOF'\nfeat: add the thing\n\nLonger body text.\n\nCo-Authored-By: Tonone <noreply@tonone.ai>\nEOF\n)\""
+  }
+}

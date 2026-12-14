@@ -1,0 +1,10 @@
+{
+ "files": {
+  ".claude": "x"
+ },
+ "expect": {
+  "has": {
+   "repo/.claude": "x"
+  }
+ }
+}

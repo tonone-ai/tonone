@@ -1,0 +1,8 @@
+{
+ "repo_dir": "my repo é 日本",
+ "expect": {
+  "has": {
+   "my repo é 日本/.claude/session-agents": "spine"
+  }
+ }
+}

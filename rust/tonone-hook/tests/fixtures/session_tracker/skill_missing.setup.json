@@ -1,0 +1,8 @@
+{
+ "expect": {
+  "lacks": [
+   "repo/.claude/session-agents"
+  ],
+  "stdout_empty": true
+ }
+}

@@ -1,0 +1,4 @@
+{
+  "tool_name": "Bash",
+  "tool_input": { "command": "git commit -S -c HEAD -F msg.txt" }
+}

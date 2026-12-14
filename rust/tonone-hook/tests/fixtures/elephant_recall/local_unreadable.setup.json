@@ -1,0 +1,11 @@
+{
+ "files": {
+  "ELEPHANT.md": "{{TS:-5}} : x\n"
+ },
+ "chmod": {
+  "ELEPHANT.md": 0
+ },
+ "expect": {
+  "stdout": "no memory yet"
+ }
+}

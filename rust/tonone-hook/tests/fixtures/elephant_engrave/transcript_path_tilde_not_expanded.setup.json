@@ -1,0 +1,8 @@
+{
+  "home_files": {
+    "t.jsonl": "{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n"
+  },
+  "expect": {
+    "stdout_empty": true
+  }
+}

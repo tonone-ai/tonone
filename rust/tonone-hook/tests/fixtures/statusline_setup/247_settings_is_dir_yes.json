@@ -1,0 +1,8 @@
+{
+  "args": ["--yes"],
+  "files": {
+    "claude/settings.json": {
+      "dir": true
+    }
+  }
+}

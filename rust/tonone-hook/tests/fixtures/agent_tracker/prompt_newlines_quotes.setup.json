@@ -1,0 +1,7 @@
+{
+ "expect": {
+  "has": {
+   "tmp/tonone-agents-s1.json": "\\n\\\"q\\\"\\\\t\\u0001"
+  }
+ }
+}

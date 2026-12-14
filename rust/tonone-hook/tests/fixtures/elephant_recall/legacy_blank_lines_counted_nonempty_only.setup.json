@@ -1,0 +1,8 @@
+{
+  "files": {
+    ".elephant/memory.md": "\n\n{{TS:-5}} : legacy one\n{{TS:-6}} : legacy two\n\n\nnot an entry\n"
+  },
+  "expect": {
+    "stdout": "migrated 3 entries"
+  }
+}

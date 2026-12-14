@@ -1,0 +1,11 @@
+{
+ "files": {
+  "ELEPHANT.md": "{{TS:0}} : mine\n"
+ },
+ "home_files": {
+  ".claude/elephant/memory.md": "{{TS:0}} : r0 : t0\n{{TS:-1}} : r1 : t1\n{{TS:-2}} : r2 : t2\n{{TS:-3}} : r3 : t3\n{{TS:-4}} : r4 : t4\n{{TS:-5}} : r5 : t5\n{{TS:-6}} : r6 : t6\n{{TS:-7}} : r7 : t7\n{{TS:-8}} : r8 : t8\n{{TS:-9}} : r9 : t9\n{{TS:-10}} : r10 : t10\n{{TS:-11}} : r11 : t11\n{{TS:-12}} : r12 : t12\n{{TS:-13}} : r13 : t13\n{{TS:-14}} : r14 : t14\n{{TS:-15}} : r15 : t15\n{{TS:-16}} : r16 : t16\n{{TS:-17}} : r17 : t17\n{{TS:-18}} : r18 : t18\n{{TS:-19}} : r19 : t19\n{{TS:-20}} : r20 : t20\n{{TS:-21}} : r21 : t21\n{{TS:-22}} : r22 : t22\n{{TS:-23}} : r23 : t23\n{{TS:-24}} : r24 : t24\n{{TS:-25}} : r25 : t25\n{{TS:-26}} : r26 : t26\n{{TS:-27}} : r27 : t27\n{{TS:-28}} : r28 : t28\n{{TS:-29}} : r29 : t29\n"
+ },
+ "expect": {
+  "stdout": "r12 : t12"
+ }
+}

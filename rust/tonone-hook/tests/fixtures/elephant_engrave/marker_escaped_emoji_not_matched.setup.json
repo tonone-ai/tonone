@@ -1,0 +1,8 @@
+{
+ "files": {
+  "t.jsonl": "{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n\\ud83d\\udc18 memory updated"
+ },
+ "expect": {
+  "stdout": "\"decision\":\"block\""
+ }
+}

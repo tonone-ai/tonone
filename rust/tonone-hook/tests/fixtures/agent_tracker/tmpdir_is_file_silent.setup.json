@@ -1,0 +1,11 @@
+{
+  "files": {
+    "../tmpfile": "x"
+  },
+  "env": {
+    "TMPDIR": "{{ROOT}}/tmpfile"
+  },
+  "expect": {
+    "stdout_empty": true
+  }
+}

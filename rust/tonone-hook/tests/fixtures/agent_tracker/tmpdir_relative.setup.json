@@ -1,0 +1,11 @@
+{
+  "env": {
+    "TMPDIR": "rel/t"
+  },
+  "expect": {
+    "has": {
+      "repo/rel/t/tonone-agents-s1.json": "\"id\":\"a1\""
+    }
+  },
+  "dirs": ["rel/t"]
+}

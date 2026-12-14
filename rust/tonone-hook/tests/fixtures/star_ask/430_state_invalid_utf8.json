@@ -1,0 +1,10 @@
+{
+  "files": {
+    "cfg/star-ask.json": {
+      "hex": "7b2261736b6564223a66616c73652c2273657373696f6e73223a5b22ff225d7d"
+    }
+  },
+  "stdin": {
+    "session_id": "b"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "agents": "spine\nwarden\nproof\nforge\napex\n",
+  "stdin": {
+    "session_id": "s1",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "gh pr create"
+    },
+    "tool_response": {
+      "stdout": "https://github.com/owner/repo/pull/42\n",
+      "stderr": ""
+    }
+  },
+  "gh": {
+    "body_out": ""
+  }
+}

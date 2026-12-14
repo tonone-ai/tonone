@@ -1,0 +1,21 @@
+{
+ "mkdirs": [
+  "proj/.git"
+ ],
+ "copy": {
+  "proj/emoji-as-icon.tsx": "tests/fixtures/design-lint/positive/emoji-as-icon.tsx"
+ },
+ "env": {
+  "TONONE_DESIGN_LINT": "on"
+ },
+ "cwd": "proj",
+ "stdin": {
+  "session_id": "s1",
+  "cwd": "{{ROOT}}/proj",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Write",
+  "tool_input": {
+   "file_path": "{{ROOT}}/proj/emoji-as-icon.tsx"
+  }
+ }
+}

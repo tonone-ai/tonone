@@ -1,0 +1,8 @@
+{
+ "files": {
+  "ELEPHANT.md": "   {{TS:-5}} : indented\n\t{{TS:-6}} : tabbed\n {{TS:-7}} : nbsp\n﻿{{TS:-8}} : bom line\n"
+ },
+ "expect": {
+  "stdout": "indented"
+ }
+}

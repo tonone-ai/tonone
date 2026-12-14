@@ -1,0 +1,9 @@
+{
+ "files": {
+  "ELEPHANT.md": "x\n",
+  "t.jsonl": "{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n🐘 memory updated"
+ },
+ "expect": {
+  "stdout_empty": true
+ }
+}

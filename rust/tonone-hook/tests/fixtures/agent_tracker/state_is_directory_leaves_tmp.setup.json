@@ -1,0 +1,8 @@
+{
+  "dirs": ["{{TMP}}/tonone-agents-s1.json"],
+  "expect": {
+    "has": {
+      "tmp/tonone-agents-s1.json.tmp.<PID>": "\"id\":\"a1\""
+    }
+  }
+}

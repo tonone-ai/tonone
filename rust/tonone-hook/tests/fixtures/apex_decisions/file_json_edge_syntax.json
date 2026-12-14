@@ -1,0 +1,8 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "files": {
+    "proj/.tonone/decisions.jsonl": "{\"id\":\"D-1\",\"title\":\"trailing comma\",}\n{\"id\":\"D-2\",\"title\":\"ok  \",\"decision\":\"x\" , \"why\" : \"y\" }\n{\"id\":\"D-3\",\"title\":\"nan\",\"decision\":NaN}\n{\"id\":\"D-4\",\"title\":\"single quote'\",\"decision\":'x'}\n{\"id\":\"D-5\",\"title\":\"ctl\tinside\",\"decision\":\"x\"}\n{\"id\":\"D-6\",\"title\":\"esc \\x\",\"decision\":\"x\"}\n{\"id\":\"D-7\",\"title\":\"num 01\",\"decision\":\"x\",\"n\":01}\n{\"id\":\"D-8\",\"title\":\"ok2\",\"decision\":\"x\",\"n\":-0.5e+3}\n{\"id\":\"D-9\",\"title\":\"dup\",\"id\":\"D-9b\",\"decision\":\"x\"}\n{\"__proto__\":{\"a\":1},\"id\":\"D-10\",\"title\":\"proto\",\"decision\":\"x\"}\n{\"id\":\"D-11\",\"title\":\"unicode \\u00e9\\u4e2d\",\"decision\":\"x\"}\n{\"id\":\"D-12\",\"title\":\"bad hex \\u00zz\",\"decision\":\"x\"}\n{\"id\":\"D-13\",\"title\":\"u+00a0 ws\",\"decision\":\"x\"}\n {\"id\":\"D-14\",\"title\":\"nbsp prefix trimmed\",\"decision\":\"x\"}\n{\"id\":\"D-15\",\"title\":\"nbsp inside object ws\",\"decision\":\"x\"}\n"
+  },
+  "stdin": {}
+}

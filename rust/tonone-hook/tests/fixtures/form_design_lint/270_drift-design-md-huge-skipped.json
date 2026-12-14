@@ -1,0 +1,26 @@
+{
+  "mkdirs": ["proj/.git"],
+  "files": {
+    "proj/a.css": ".t { color: #ff00aa; }"
+  },
+  "env": {
+    "TONONE_DESIGN_LINT": "on"
+  },
+  "cwd": "proj",
+  "gen": {
+    "proj/DESIGN.md": {
+      "prefix": "#112233 #445566 #778899\n",
+      "repeat": "x ",
+      "times": 270000
+    }
+  },
+  "stdin": {
+    "session_id": "s1",
+    "cwd": "{{ROOT}}/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "{{ROOT}}/proj/a.css"
+    }
+  }
+}

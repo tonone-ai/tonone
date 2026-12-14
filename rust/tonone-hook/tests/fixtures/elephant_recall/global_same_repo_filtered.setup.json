@@ -1,0 +1,11 @@
+{
+  "files": {
+    "ELEPHANT.md": "{{TS:0}} : mine\n"
+  },
+  "home_files": {
+    ".claude/elephant/memory.md": "{{TS:-5}} : repo : same\n{{TS:-6}} : other : kept\n"
+  },
+  "expect": {
+    "stdout": "other : kept"
+  }
+}

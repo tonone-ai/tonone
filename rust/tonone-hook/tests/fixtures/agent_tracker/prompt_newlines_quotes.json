@@ -1,0 +1,1 @@
+{"session_id": "s1", "tool_input": {"prompt": "line1\n\"q\"\\t\u0001"}, "tool_output": {"agentId": "a1"}}

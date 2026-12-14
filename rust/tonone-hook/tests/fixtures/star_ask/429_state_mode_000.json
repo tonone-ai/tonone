@@ -1,0 +1,11 @@
+{
+  "files": {
+    "cfg/star-ask.json": {
+      "mode": "000",
+      "hex": "7b7d"
+    }
+  },
+  "stdin": {
+    "session_id": "a"
+  }
+}

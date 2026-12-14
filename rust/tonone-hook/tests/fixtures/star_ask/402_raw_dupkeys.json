@@ -1,0 +1,6 @@
+{
+  "stdin_raw": "{\"session_id\":\"a\",\"session_id\":\"b\"}",
+  "files": {
+    "cfg/star-ask.json": "{\"asked\":false,\"sessions\":[\"a\",\"b\",\"c\",\"d\"]}"
+  }
+}

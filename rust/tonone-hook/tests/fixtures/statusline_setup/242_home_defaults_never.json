@@ -1,0 +1,7 @@
+{
+  "default_dirs": false,
+  "files": {
+    ".config/tonone/statusline": "never"
+  },
+  "args": []
+}

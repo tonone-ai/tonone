@@ -1,0 +1,10 @@
+{
+  "default_dirs": false,
+  "env": {
+    "CLAUDE_CONFIG_DIR": "",
+    "TONONE_CONFIG_DIR": ""
+  },
+  "files": {
+    ".claude/settings.json": "{}"
+  }
+}

@@ -1,0 +1,18 @@
+{
+ "git": true,
+ "remote": true,
+ "files": {
+  "ELEPHANT.md": "old\n",
+  "t.jsonl": "{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n🐘 memory updated"
+ },
+ "sh": [
+  "git add -A && git commit -q -m init && git push -q origin main",
+  "git clone -q \"{{REMOTE}}\" \"{{ROOT}}/other\" && cd \"{{ROOT}}/other\" && echo OTHER > ELEPHANT.md && git add -A && git commit -q -m other && git push -q origin main"
+ ],
+ "files_after": {
+  "ELEPHANT.md": "LOCAL\n"
+ },
+ "expect": {
+  "git_log": "rebasing=false"
+ }
+}

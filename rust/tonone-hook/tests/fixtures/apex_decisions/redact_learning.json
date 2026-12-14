@@ -1,0 +1,36 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "lines": {
+    "proj/.tonone/decisions.jsonl": [
+      {
+        "id": "L-1",
+        "ts": "2026-01-01T00:00:00Z",
+        "kind": "learning",
+        "lesson": "secret lesson",
+        "confirmed": 1,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-2",
+        "ts": "2026-01-02T00:00:00Z",
+        "kind": "learning",
+        "lesson": "kept lesson",
+        "confirmed": 1,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "op": "redact",
+        "id": "L-1",
+        "reason": "r"
+      }
+    ]
+  },
+  "stdin": {
+    "hook_event_name": "SessionStart",
+    "source": "startup",
+    "cwd": "{{ROOT}}/proj"
+  }
+}

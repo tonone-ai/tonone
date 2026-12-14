@@ -1,0 +1,1 @@
+{ "tool_name": "Bash", "tool_input": { "command": "FOO=1 git push" } }

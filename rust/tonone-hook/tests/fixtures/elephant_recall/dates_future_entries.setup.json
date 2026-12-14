@@ -1,0 +1,8 @@
+{
+  "files": {
+    "ELEPHANT.md": "2999-01-01 10:00 : future\n[!!] 2999-01-01 11:00 : future important\n"
+  },
+  "expect": {
+    "stdout": "future"
+  }
+}

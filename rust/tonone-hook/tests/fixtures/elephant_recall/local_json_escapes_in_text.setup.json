@@ -1,0 +1,8 @@
+{
+  "files": {
+    "ELEPHANT.md": "{{TS:-5}} : quote \" back\\slash tab\t ctl\u0001 del ls  emoji 😀 é\n"
+  },
+  "expect": {
+    "stdout": "quote"
+  }
+}

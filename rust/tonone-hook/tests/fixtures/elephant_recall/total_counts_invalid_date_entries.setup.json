@@ -1,0 +1,8 @@
+{
+  "files": {
+    "ELEPHANT.md": "2026-13-01 10:00 : invalid\n[!!] 2026-13-02 10:00 : invalid imp\n{{TS:-5}} : valid\n"
+  },
+  "expect": {
+    "stdout": "3 entries loaded (1 important"
+  }
+}

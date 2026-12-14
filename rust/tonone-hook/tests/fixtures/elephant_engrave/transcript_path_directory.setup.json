@@ -1,0 +1,6 @@
+{
+  "dirs": ["d"],
+  "expect": {
+    "stdout_empty": true
+  }
+}

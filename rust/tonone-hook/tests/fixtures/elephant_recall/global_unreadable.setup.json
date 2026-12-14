@@ -1,0 +1,14 @@
+{
+  "files": {
+    "ELEPHANT.md": "{{TS:-5}} : x\n"
+  },
+  "home_files": {
+    ".claude/elephant/memory.md": "{{TS:-5}} : zz : y\n"
+  },
+  "chmod": {
+    "{{HOME}}/.claude/elephant/memory.md": 0
+  },
+  "expect": {
+    "stdout": "1 entries"
+  }
+}

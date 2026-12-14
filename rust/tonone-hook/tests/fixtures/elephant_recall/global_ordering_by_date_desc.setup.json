@@ -1,0 +1,8 @@
+{
+  "home_files": {
+    ".claude/elephant/memory.md": "{{TS:-100}} : a : old\n{{TS:-5}} : b : new\n{{TS:-50}} : c : mid\n"
+  },
+  "expect": {
+    "stdout": "b : new"
+  }
+}

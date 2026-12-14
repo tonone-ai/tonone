@@ -1,0 +1,7 @@
+{
+  "files": {
+    "A": "1.2.3\n",
+    "B": "v=1.2.3",
+    ".elephant-versions.json": "{\"sources\": [{\"file\": \"A\", \"type\": \"regex\", \"pattern\": \"^(\\\\S+)\"}, {\"file\": \"B\", \"type\": \"regex\", \"pattern\": \"v=(\\\\S+)\"}]}"
+  }
+}

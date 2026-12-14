@@ -1,0 +1,9 @@
+{
+ "files": {
+  "VERSION": "1.0.0\n",
+  ".elephant-versions.json": "{\"sources\": [{\"file\": \"VERSION\", \"type\": \"regex\", \"pattern\": \"(.+)\"}, {\"file\": \"bin.txt\", \"type\": \"regex\", \"pattern\": \"v=(\\\\S+)\"}]}"
+ },
+ "raw_files": {
+  "bin.txt": "76 3d 31 2e 32 ff fe 33"
+ }
+}

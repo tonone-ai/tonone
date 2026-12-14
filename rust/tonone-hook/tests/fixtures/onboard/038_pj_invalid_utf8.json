@@ -1,0 +1,13 @@
+{
+  "env": {
+    "CLAUDE_PLUGIN_ROOT": "{{ROOT}}/plugin"
+  },
+  "files": {
+    "plugin/.claude-plugin/plugin.json": {
+      "hex": "7b2276657273696f6e223a2261ff62227d"
+    },
+    "plugin/agents/a.md": "x",
+    "plugin/agents/b.md": "x",
+    "plugin/skills/s1/SKILL.md": "x"
+  }
+}

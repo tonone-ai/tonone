@@ -1,0 +1,8 @@
+{
+ "files": {
+  "ELEPHANT.md": "{{TS:-100}} : c\n{{TS:-5}} : a\n{{TS:-50}} : b\n{{TS:-3000}} : d\n"
+ },
+ "expect": {
+  "stdout": "├"
+ }
+}

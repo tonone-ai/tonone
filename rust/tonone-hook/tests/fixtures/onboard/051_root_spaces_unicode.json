@@ -1,0 +1,10 @@
+{
+  "env": {
+    "CLAUDE_PLUGIN_ROOT": "{{ROOT}}/pl ugin ü"
+  },
+  "files": {
+    "pl ugin ü/.claude-plugin/plugin.json": "{\"version\":\"7\"}",
+    "pl ugin ü/agents/a.md": "x",
+    "pl ugin ü/skills/s/x": "x"
+  }
+}

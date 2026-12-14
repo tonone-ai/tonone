@@ -1,0 +1,11 @@
+{
+  "env": {
+    "CLAUDE_PLUGIN_ROOT": "{{ROOT}}/plugin"
+  },
+  "files": {
+    "plugin/.claude-plugin/plugin.json": "{\"version\":\"1\"}",
+    "plugin/agents/é.md": "x",
+    "plugin/agents/日本.md": "x",
+    "plugin/skills/ü s/x": "x"
+  }
+}

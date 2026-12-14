@@ -1,0 +1,22 @@
+{
+  "event": {
+    "tool_name": "Write",
+    "cwd": "{ROOT}",
+    "session_id": "s1",
+    "tool_input": {
+      "file_path": "{ROOT}/tsconfig.json",
+      "content": "{\"strict\": false}"
+    }
+  },
+  "env": {
+    "CLAUDE_PROJECT_DIR": "{ROOT}"
+  },
+  "files": {
+    "real.json": "{\n  \"strict\": true\n}\n",
+    ".claude/tonone-guard.json": "{\"version\": 1, \"careful\": true, \"freeze\": null, \"session_id\": \"s1\", \"armed_at\": \"{NOW}\"}"
+  },
+  "expect": "ask",
+  "symlinks": {
+    "tsconfig.json": "real.json"
+  }
+}

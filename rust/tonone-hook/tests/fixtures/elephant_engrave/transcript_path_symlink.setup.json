@@ -1,0 +1,11 @@
+{
+  "outside_files": {
+    "real": "{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n"
+  },
+  "symlinks": {
+    "link": "{{OUTSIDE}}/real"
+  },
+  "expect": {
+    "stdout": "\"decision\":\"block\""
+  }
+}

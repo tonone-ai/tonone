@@ -1,0 +1,5 @@
+{
+  "files": {
+    "claude/settings.json": "{\"statusLine\":{\"command\":\"node \\\"{{PLUGIN}}/hooks/tonone-statusline.js\\\" \"}}"
+  }
+}

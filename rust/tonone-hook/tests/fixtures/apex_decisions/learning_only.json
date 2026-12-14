@@ -1,0 +1,32 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "lines": {
+    "proj/.tonone/decisions.jsonl": [
+      {
+        "id": "L-1",
+        "ts": "2026-01-01T00:00:00Z",
+        "kind": "learning",
+        "lesson": "use pnpm",
+        "confirmed": 1,
+        "status": "active",
+        "by": "apex",
+        "scope": "js"
+      },
+      {
+        "id": "L-2",
+        "ts": "2026-01-02T00:00:00Z",
+        "kind": "learning",
+        "lesson": "run tests first",
+        "confirmed": 1,
+        "status": "active",
+        "by": "apex"
+      }
+    ]
+  },
+  "stdin": {
+    "hook_event_name": "SessionStart",
+    "source": "startup",
+    "cwd": "{{ROOT}}/proj"
+  }
+}

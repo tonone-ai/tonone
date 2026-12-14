@@ -1,0 +1,1 @@
+{"session_id":"s1","cwd":"/tmp","hook_event_name":"PreToolUse","tool_name":"MultiEdit","tool_input":{"file_path":"/a.js","edits":[{"old_string":"a","new_string":"eval(x1)"},{"old_string":"b","new_string":"el.innerHTML = y"}]}}

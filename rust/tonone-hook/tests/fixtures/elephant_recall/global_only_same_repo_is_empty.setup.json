@@ -1,0 +1,8 @@
+{
+  "home_files": {
+    ".claude/elephant/memory.md": "{{TS:-5}} : repo : same\n"
+  },
+  "expect": {
+    "stdout": "no memory yet"
+  }
+}

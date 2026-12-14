@@ -1,0 +1,6 @@
+{
+  "stdin": {
+    "hook_event_name": "Stop",
+    "cwd": "//"
+  }
+}

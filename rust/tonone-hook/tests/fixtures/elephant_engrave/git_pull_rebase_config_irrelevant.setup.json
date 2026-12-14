@@ -1,0 +1,21 @@
+{
+ "git": true,
+ "remote": true,
+ "files": {
+  "ELEPHANT.md": "old\n",
+  "t.jsonl": "{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n🐘 memory updated"
+ },
+ "sh": [
+  "git add -A && git commit -q -m init && git push -q origin main"
+ ],
+ "files_after": {
+  "ELEPHANT.md": "old\nnew\n"
+ },
+ "git_config": {
+  "pull.rebase": "false",
+  "pull.ff": "only"
+ },
+ "expect": {
+  "git_log": "remote=\"chore: engrave session memory\\ninit\\n\""
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "files": {
+  "ELEPHANT.md": "2026-13-01 10:00 : invalid\n{{TS:-5}} : valid\n"
+ },
+ "expect": {}
+}

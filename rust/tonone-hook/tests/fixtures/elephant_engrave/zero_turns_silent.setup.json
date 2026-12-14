@@ -1,0 +1,8 @@
+{
+  "files": {
+    "t.jsonl": "{\"type\":\"user\",\"message\":{\"content\":\"yo\"}}\n{\"type\":\"user\",\"message\":{\"content\":\"yo\"}}\n{\"type\":\"user\",\"message\":{\"content\":\"yo\"}}\n{\"type\":\"user\",\"message\":{\"content\":\"yo\"}}\n{\"type\":\"user\",\"message\":{\"content\":\"yo\"}}\n"
+  },
+  "expect": {
+    "stdout_empty": true
+  }
+}

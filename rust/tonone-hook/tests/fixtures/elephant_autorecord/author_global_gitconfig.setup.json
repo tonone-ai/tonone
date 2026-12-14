@@ -1,0 +1,4 @@
+{
+  "git": true,
+  "global_gitconfig": "[user]\n\temail = glob.user@corp.example\n\tname = Glob User\n"
+}

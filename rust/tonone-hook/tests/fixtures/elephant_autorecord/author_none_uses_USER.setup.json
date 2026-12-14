@@ -1,0 +1,6 @@
+{
+  "git": true,
+  "env": {
+    "USER": "someuser"
+  }
+}

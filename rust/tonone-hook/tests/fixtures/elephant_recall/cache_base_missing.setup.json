@@ -1,0 +1,6 @@
+{
+  "expect": {
+    "stdout": "no memory yet",
+    "lacks": ["repo/ELEPHANT.md"]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git", "real/.tonone"],
+  "lines": {
+    "real/.tonone/decisions.jsonl": [
+      {
+        "id": "D-1",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "dir link",
+        "decision": "d",
+        "why": "w",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      }
+    ]
+  },
+  "symlinks": {
+    "proj/.tonone": "{{ROOT}}/real/.tonone"
+  },
+  "stdin": {}
+}

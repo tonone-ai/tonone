@@ -1,0 +1,81 @@
+name: rust-hooks
+# Builds tonone-hook for 4 targets and uploads them with SHA256SUMS. A maintainer
+# runs scripts/install-rust-bins.sh on the downloaded artifact and commits bin/
+# in the release PR (binaries are committed, not downloaded at install time).
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths: ["rust/**", "hooks/launch.sh", "tests/hooks/test-launch.js"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: rust } }
+    steps:
+      - uses: actions/checkout@v4
+      # The elephant parity tests compare against the elephant plugin's JS hooks,
+      # which live in a separate repo, expected as a sibling of this checkout.
+      - name: elephant hooks (sibling checkout, parity oracle)
+        run: git clone --depth 1 https://github.com/tonone-ai/elephant "${GITHUB_WORKSPACE}/../elephant"
+      - uses: dtolnay/rust-toolchain@stable
+        with: { components: clippy }
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - run: node --test ../tests/hooks/test-launch.js
+
+  build:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, target: aarch64-apple-darwin, name: darwin-arm64 }
+          - {
+              os: macos-15-intel,
+              target: x86_64-apple-darwin,
+              name: darwin-x64,
+            }
+          - {
+              os: ubuntu-latest,
+              target: x86_64-unknown-linux-musl,
+              name: linux-x64,
+            }
+          - {
+              os: ubuntu-24.04-arm,
+              target: aarch64-unknown-linux-musl,
+              name: linux-arm64,
+            }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: "${{ matrix.target }}" }
+      - name: musl tools
+        if: contains(matrix.target, 'musl')
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+      - run: cargo build --release --target ${{ matrix.target }} --manifest-path rust/Cargo.toml
+      - run: cp rust/target/${{ matrix.target }}/release/tonone-hook tonone-hook-${{ matrix.name }}
+      - uses: actions/upload-artifact@v4
+        with:
+          {
+            name: "tonone-hook-${{ matrix.name }}",
+            path: "tonone-hook-${{ matrix.name }}",
+          }
+
+  assemble:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: tag must match plugin.json
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          want=$(python3 -c 'import json;print(json.load(open(".claude-plugin/plugin.json"))["version"])')
+          [ "v$want" = "${GITHUB_REF_NAME}" ] || { echo "tag ${GITHUB_REF_NAME} != plugin.json $want"; exit 1; }
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - run: cd dist && chmod +x tonone-hook-* && sha256sum tonone-hook-* > SHA256SUMS && cat SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with: { name: rust-hooks-bin, path: dist }

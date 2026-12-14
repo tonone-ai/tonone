@@ -1,0 +1,178 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "lines": {
+    "proj/.tonone/decisions.jsonl": [
+      {
+        "id": "D-1",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "t1",
+        "decision": "d1",
+        "why": "w1",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-2",
+        "ts": "2026-01-02T00:00:00Z",
+        "title": "t2",
+        "decision": "d2",
+        "why": "w2",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-3",
+        "ts": "2026-01-03T00:00:00Z",
+        "title": "t3",
+        "decision": "d3",
+        "why": "w3",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-4",
+        "ts": "2026-01-04T00:00:00Z",
+        "title": "t4",
+        "decision": "d4",
+        "why": "w4",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-5",
+        "ts": "2026-01-05T00:00:00Z",
+        "title": "t5",
+        "decision": "d5",
+        "why": "w5",
+        "reversible": false,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-6",
+        "ts": "2026-01-06T00:00:00Z",
+        "title": "t6",
+        "decision": "d6",
+        "why": "w6",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-7",
+        "ts": "2026-01-07T00:00:00Z",
+        "title": "t7",
+        "decision": "d7",
+        "why": "w7",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-8",
+        "ts": "2026-01-08T00:00:00Z",
+        "title": "t8",
+        "decision": "d8",
+        "why": "w8",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-9",
+        "ts": "2026-01-09T00:00:00Z",
+        "title": "t9",
+        "decision": "d9",
+        "why": "w9",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-10",
+        "ts": "2026-01-10T00:00:00Z",
+        "title": "t10",
+        "decision": "d10",
+        "why": "w10",
+        "reversible": false,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-11",
+        "ts": "2026-01-11T00:00:00Z",
+        "title": "t11",
+        "decision": "d11",
+        "why": "w11",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-12",
+        "ts": "2026-01-12T00:00:00Z",
+        "title": "t12",
+        "decision": "d12",
+        "why": "w12",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-1",
+        "ts": "2026-02-01T00:00:00Z",
+        "kind": "learning",
+        "lesson": "lesson 1",
+        "confirmed": 1,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-2",
+        "ts": "2026-02-02T00:00:00Z",
+        "kind": "learning",
+        "lesson": "lesson 2",
+        "confirmed": 2,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-3",
+        "ts": "2026-02-03T00:00:00Z",
+        "kind": "learning",
+        "lesson": "lesson 3",
+        "confirmed": 3,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-4",
+        "ts": "2026-02-04T00:00:00Z",
+        "kind": "learning",
+        "lesson": "lesson 4",
+        "confirmed": 4,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-5",
+        "ts": "2026-02-05T00:00:00Z",
+        "kind": "learning",
+        "lesson": "lesson 5",
+        "confirmed": 5,
+        "status": "active",
+        "by": "apex"
+      }
+    ]
+  },
+  "stdin": {
+    "hook_event_name": "SessionStart",
+    "source": "startup",
+    "cwd": "{{ROOT}}/proj"
+  }
+}

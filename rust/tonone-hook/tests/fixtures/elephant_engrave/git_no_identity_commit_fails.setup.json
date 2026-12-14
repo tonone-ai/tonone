@@ -1,0 +1,25 @@
+{
+ "git": true,
+ "remote": true,
+ "files": {
+  "ELEPHANT.md": "old\n",
+  "t.jsonl": "{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n🐘 memory updated"
+ },
+ "sh": [
+  "git add -A && git commit -q -m init && git push -q origin main",
+  "git config --unset user.name; git config --unset user.email; git config user.useConfigOnly true"
+ ],
+ "files_after": {
+  "ELEPHANT.md": "old\nnew\n"
+ },
+ "global_gitconfig": "[user]\n\tuseConfigOnly = true\n",
+ "env_remove": [
+  "GIT_AUTHOR_NAME",
+  "GIT_AUTHOR_EMAIL",
+  "GIT_COMMITTER_NAME",
+  "GIT_COMMITTER_EMAIL"
+ ],
+ "expect": {
+  "git_log": "log=\"init\\n\""
+ }
+}

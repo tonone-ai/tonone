@@ -1,0 +1,4 @@
+{
+  "tool_name": "Bash",
+  "tool_input": { "command": "git add . && git commit -m \"feat: after add\"" }
+}

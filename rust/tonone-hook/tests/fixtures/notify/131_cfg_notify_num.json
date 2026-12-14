@@ -1,0 +1,9 @@
+{
+  "stdin": {
+    "hook_event_name": "Stop",
+    "cwd": "/a/proj"
+  },
+  "files": {
+    ".config/tonone/config.json": "{\"notify\":5}"
+  }
+}

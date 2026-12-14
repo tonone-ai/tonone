@@ -1,0 +1,11 @@
+{
+  "files": {
+    ".elephant/memory.md": "just text\nmore text\n"
+  },
+  "expect": {
+    "stdout": "no memory yet",
+    "has": {
+      "repo/ELEPHANT.md": "just text"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+ "files": {
+  "t.jsonl": ""
+ },
+ "expect": {
+  "stdout_empty": true
+ }
+}

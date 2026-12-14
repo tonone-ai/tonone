@@ -1,0 +1,8 @@
+{
+  "files": {
+    "ELEPHANT.md": "{{TS:0}} : today0\n{{TS:-1}} : today1\n{{TS:-2}} : today2\n{{TS:-3}} : today3\n{{TS:-2880}} : week0\n{{TS:-2881}} : week1\n{{TS:-2882}} : week2\n{{TS:-2883}} : week3\n{{TS:-2884}} : week4\n{{TS:-2885}} : week5\n{{TS:-2886}} : week6\n{{TS:-2887}} : week7\n{{TS:-2888}} : week8\n{{TS:-2889}} : week9\n{{TS:-2890}} : week10\n{{TS:-2891}} : week11\n"
+  },
+  "expect": {
+    "stdout": "week5"
+  }
+}

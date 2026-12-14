@@ -1,0 +1,13 @@
+{
+ "files": {
+  ".claude/session-agents": "spine\n"
+ },
+ "chmod": {
+  ".claude/session-agents": 292
+ },
+ "expect": {
+  "has": {
+   "repo/.claude/session-agents": "spine\nforge\n"
+  }
+ }
+}

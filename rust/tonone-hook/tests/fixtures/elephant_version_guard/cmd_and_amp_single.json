@@ -1,0 +1,1 @@
+{ "tool_name": "Bash", "tool_input": { "command": "sleep 1 & git push" } }

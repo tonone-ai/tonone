@@ -1,0 +1,15 @@
+{
+  "agents": "spine\nwarden\n",
+  "stdin": {
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "gh pr create"
+    },
+    "tool_response": {
+      "stdout": "https://github.com.evil.com/a/b/pull/1"
+    }
+  },
+  "gh": {
+    "url_out": "https://github.com/fallback/r/pull/9"
+  }
+}

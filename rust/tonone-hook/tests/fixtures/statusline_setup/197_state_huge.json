@@ -1,0 +1,11 @@
+{
+  "files": {
+    "cfg/statusline": {
+      "repeat_of": "x",
+      "times": 3000000,
+      "prefix": "never",
+      "suffix": ""
+    },
+    "claude/settings.json": "{}"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "event": {
+    "tool_name": "MultiEdit",
+    "cwd": "{ROOT}",
+    "session_id": "s1",
+    "tool_input": {
+      "file_path": "{ROOT}/tsconfig.json",
+      "edits": [
+        {
+          "old_string": 5,
+          "new_string": "\"strict\": false"
+        },
+        {
+          "old_string": ["x"],
+          "new_string": "\"alwaysStrict\": false"
+        },
+        {
+          "old_string": true,
+          "new_string": "\"noImplicitThis\": false"
+        }
+      ]
+    }
+  },
+  "env": {
+    "CLAUDE_PROJECT_DIR": "{ROOT}"
+  },
+  "files": {
+    ".claude/tonone-guard.json": "{\"version\": 1, \"careful\": true, \"freeze\": null, \"session_id\": \"s1\", \"armed_at\": \"{NOW}\"}"
+  },
+  "expect": "ask"
+}

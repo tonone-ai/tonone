@@ -1,0 +1,17 @@
+{
+  "env": {
+    "CLAUDE_PLUGIN_ROOT": "{{ROOT}}/plugin"
+  },
+  "files": {
+    "plugin/.claude-plugin/plugin.json": "{\"version\":\"1\"}",
+    "plugin/agents/a.md": "x",
+    "plugin/agents/b.txt": "x",
+    "plugin/agents/c.MD": "x",
+    "plugin/agents/.md": "x",
+    "plugin/agents/d.md.bak": "x",
+    "plugin/agents/sub/e.md": "x",
+    "plugin/skills/s1/SKILL.md": "x",
+    "plugin/skills/s2/SKILL.md": "x",
+    "plugin/skills/file.txt": "x"
+  }
+}

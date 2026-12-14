@@ -1,0 +1,9 @@
+{
+  "env": {
+    "CLAUDE_PLUGIN_ROOT": "{{ROOT}}/plugin"
+  },
+  "files": {
+    "plugin/.claude-plugin/plugin.json": "{\"version\":\"1\"}",
+    "plugin/skills/s/x": "x"
+  }
+}

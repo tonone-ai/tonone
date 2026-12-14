@@ -1,0 +1,13 @@
+{
+  "files": {
+    "cfg/star-ask.json": {
+      "repeat_of": "\"s\",",
+      "times": 300000,
+      "prefix": "{\"asked\":false,\"sessions\":[",
+      "suffix": "\"e\"]}"
+    }
+  },
+  "stdin": {
+    "session_id": "new"
+  }
+}

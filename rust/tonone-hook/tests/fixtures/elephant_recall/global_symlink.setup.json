@@ -1,0 +1,14 @@
+{
+  "files": {
+    "ELEPHANT.md": "{{TS:-5}} : x\n"
+  },
+  "outside_files": {
+    "g": "{{TS:-5}} : zz : via link\n"
+  },
+  "symlinks": {
+    "{{HOME}}/.claude/elephant/memory.md": "{{OUTSIDE}}/g"
+  },
+  "expect": {
+    "stdout": "zz : via link"
+  }
+}

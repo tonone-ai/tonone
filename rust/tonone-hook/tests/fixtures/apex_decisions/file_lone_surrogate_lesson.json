@@ -1,0 +1,8 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "files": {
+    "proj/.tonone/decisions.jsonl": "{\"id\":\"L-1\",\"kind\":\"learning\",\"ts\":\"2026-01-01T00:00:00Z\",\"lesson\":\"bad \\ud800 half \\udc00 and \\ud83d\\ude00 ok\"}\n{\"id\":\"D-1\\ud800\",\"ts\":\"2026-01-02T00:00:00Z\",\"title\":\"t\",\"decision\":\"d\",\"why\":\"w\"}\n"
+  },
+  "stdin": {}
+}

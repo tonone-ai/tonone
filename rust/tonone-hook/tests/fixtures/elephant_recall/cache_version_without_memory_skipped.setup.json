@@ -1,0 +1,9 @@
+{
+  "home_files": {
+    ".claude/plugins/cache/tonone-ai/tonone/1.0.0/.elephant/memory.md": "{{TS:-5}} : legacy one\n{{TS:-6}} : legacy two\n"
+  },
+  "dirs": ["{{HOME}}/.claude/plugins/cache/tonone-ai/tonone/0.9.0/.elephant"],
+  "expect": {
+    "stdout": "migrated 2"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "files": {
+    "VERSION": "0.0.0-anchor\n",
+    "data.txt": "a=1\r\nb=2\rc=3\nd=4 e=5",
+    ".elephant-versions.json": "{\"sources\": [{\"file\": \"VERSION\", \"type\": \"regex\", \"pattern\": \"(.+)\"}, {\"file\": \"data.txt\", \"type\": \"regex\", \"pattern\": \"^c=(\\\\d)$\"}, {\"file\": \"data.txt\", \"type\": \"regex\", \"pattern\": \"^d=(\\\\d)$\"}, {\"file\": \"data.txt\", \"type\": \"regex\", \"pattern\": \"^e=(\\\\d)\"}, {\"file\": \"data.txt\", \"type\": \"regex\", \"pattern\": \"a=(\\\\d)$\"}, {\"file\": \"data.txt\", \"type\": \"regex\", \"pattern\": \"b=(\\\\d)$\"}, {\"file\": \"data.txt\", \"type\": \"regex\", \"pattern\": \"^b=(\\\\d)\\\\r\"}, {\"file\": \"data.txt\", \"type\": \"regex\", \"pattern\": \"(\\\\d)$\"}]}"
+  }
+}

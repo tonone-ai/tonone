@@ -1,0 +1,8 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "files": {
+    "proj/.tonone/decisions.jsonl": "﻿{\"id\":\"D-1\",\"ts\":\"2026-01-01T00:00:00Z\",\"title\":\"bom\",\"decision\":\"d\",\"why\":\"w\",\"reversible\":true,\"status\":\"active\",\"by\":\"apex\"}\n{\"id\":\"D-2\",\"ts\":\"2026-01-02T00:00:00Z\",\"title\":\"two\",\"decision\":\"d\",\"why\":\"w\",\"reversible\":true,\"status\":\"active\",\"by\":\"apex\"}\n"
+  },
+  "stdin": {}
+}

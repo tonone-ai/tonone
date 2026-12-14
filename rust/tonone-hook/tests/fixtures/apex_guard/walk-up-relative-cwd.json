@@ -1,0 +1,16 @@
+{
+  "event": {
+    "tool_name": "Bash",
+    "cwd": "a/b",
+    "session_id": "s1",
+    "tool_input": {
+      "command": "git reset --hard"
+    }
+  },
+  "env": {},
+  "files": {
+    ".claude/tonone-guard.json": "{\"version\": 1, \"careful\": true, \"freeze\": null, \"session_id\": \"s1\", \"armed_at\": \"{NOW}\"}"
+  },
+  "expect": "ask",
+  "dirs": ["a/b"]
+}

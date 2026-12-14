@@ -1,0 +1,17 @@
+[workspace]
+resolver = "3"
+members = ["tonone-hook"]
+
+# NOTE: never set panic = "abort" here. main() relies on catch_unwind so a
+# panic exits 0 (JS parity: a crash must never become a blocking exit 2).
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+# Parity tests feed multi-MB inputs through the real binary. An unoptimised build
+# is ~20x slower than release and times out on small CI runners. Keep
+# debug-assertions on: apex_guard's scan budget relies on cfg!(debug_assertions).
+[profile.dev]
+opt-level = 2

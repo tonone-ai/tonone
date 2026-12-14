@@ -1,0 +1,11 @@
+{
+  "files": {
+    "VERSION": "1.0.0\n",
+    "q\"uote.txt": "2.0.0",
+    "sp ace é.txt": "3.0.0",
+    "日本-😀.txt": "4.0.0",
+    "back\\slash.txt": "5.0.0",
+    "tab\tname.txt": "6.0.0",
+    ".elephant-versions.json": "{\"sources\": [{\"file\": \"VERSION\", \"type\": \"regex\", \"pattern\": \"(.+)\"}, {\"file\": \"q\\\"uote.txt\", \"type\": \"regex\", \"pattern\": \"(.+)\"}, {\"file\": \"sp ace \\u00e9.txt\", \"type\": \"regex\", \"pattern\": \"(.+)\"}, {\"file\": \"\\u65e5\\u672c-\\ud83d\\ude00.txt\", \"type\": \"regex\", \"pattern\": \"(.+)\"}, {\"file\": \"back\\\\slash.txt\", \"type\": \"regex\", \"pattern\": \"(.+)\"}, {\"file\": \"tab\\tname.txt\", \"type\": \"regex\", \"pattern\": \"(.+)\"}]}"
+  }
+}
