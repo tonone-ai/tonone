@@ -31,7 +31,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-14, target: aarch64-apple-darwin, name: darwin-arm64 }
+          - { os: macos-15, target: aarch64-apple-darwin, name: darwin-arm64 }
           - {
               os: macos-15-intel,
               target: x86_64-apple-darwin,
