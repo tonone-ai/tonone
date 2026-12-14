@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- **`tonone-mcp` never started under `npx`.** The entrypoint guarded `main()` with `fileURLToPath(import.meta.url) === process.argv[1]`, but npm links bins as symlinks, so `argv[1]` was `node_modules/.bin/tonone-mcp` while `import.meta.url` resolved to the real `server.mjs`. The guard compared false, `main()` never ran, and the process exited 0 with no `initialize` response — so `npx -y tonone-mcp`, `claude mcp add tonone -- npx -y tonone-mcp`, and the Capy plugin's `mcp.json` all handed clients a server with no tools. Both sides are now compared through `realpathSync`, with a regression test that spawns the server through a bin symlink, a new `test-mcp` CI job, and `tonone-mcp` bumped to 0.1.2.
+
 ## [1.22.0] - 2026-12-14
 
 ### Added
