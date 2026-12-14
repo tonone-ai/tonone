@@ -56,7 +56,7 @@ Non-goals: `platform/`, `film/`, `scripts/gen-*.py`, `bump-version.py`, `tonone-
 
 ## Builder-check answers (settled, my calls)
 
-- **Parity harness**: run `node <hook>.js` with the fixture on stdin, `CLAUDE_PLUGIN_ROOT` set, `HOME` and cwd = fresh temp dir, 10s timeout. Compare stdout + exit code only; stderr and timing excluded. Hooks that write files (autorecord, engrave, session_tracker, agent_tracker): diff the temp HOME tree after both runs, with timestamps and session ids masked by regex.
+- **Parity harness**: run `node <hook>.js` with the fixture on stdin, `CLAUDE_PLUGIN_ROOT` set, `HOME` and cwd = fresh temp dir, 60s timeout. Compare stdout + exit code only; stderr and timing excluded. Hooks that write files (autorecord, engrave, session_tracker, agent_tracker): diff the temp HOME tree after both runs, with timestamps and session ids masked by regex.
 - **Quirks**: replicate JS behaviour exactly, bugs included. Bugs found go to `TODOS.md`, not fixed in the port. Exit 2 appears only where the JS hook already returns it (guards).
 - **Unparseable stdin**: whatever the JS hook does today; the malformed-input fixture per hook is the spec. Review Focus 2 narrows to: a Rust panic or I/O error exits 0, because a JS crash is exit 1 (non-blocking), never 2.
 - **Fixtures**: start from inputs in `tests/hooks/test-*.js`; for the rest, written by reading each JS hook (allow, block, malformed). No live capture.

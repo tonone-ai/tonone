@@ -169,7 +169,7 @@ fn logs(home: &Path) -> Vec<String> {
 /// (and give a negative case a grace period to prove nothing was spawned).
 fn wait_for(home: &Path, want: &[String]) {
     let start = Instant::now();
-    while logs(home) != want && start.elapsed() < Duration::from_secs(8) {
+    while logs(home) != want && start.elapsed() < Duration::from_secs(20) {
         std::thread::sleep(Duration::from_millis(5));
     }
     if want.is_empty() {

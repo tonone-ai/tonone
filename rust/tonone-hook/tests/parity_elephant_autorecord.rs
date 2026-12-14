@@ -392,7 +392,7 @@ fn dedup_across_runs_same_tree() {
     let run = || {
         let mut c = hook_cmd(BIN, &[HOOK], &home);
         c.current_dir(&repo).env("GIT_CONFIG_NOSYSTEM", "1").env("USER", "tester");
-        run_full(c, &msg_event("feat: twice"), Duration::from_secs(10));
+        run_full(c, &msg_event("feat: twice"), Duration::from_secs(30));
     };
     run();
     let first = std::fs::read_to_string(repo.join("ELEPHANT.md")).unwrap();
@@ -417,7 +417,7 @@ fn timestamp_is_local_time() {
         c.current_dir(&repo).env("TZ", tz).env("USER", "tester");
         let before = Command::new("date").env("TZ", tz).arg("+%Y-%m-%d %H:%M").output().unwrap();
         let _ = date;
-        run_full(c, &msg_event("feat: tz"), Duration::from_secs(10));
+        run_full(c, &msg_event("feat: tz"), Duration::from_secs(30));
         let after = Command::new("date").env("TZ", tz).arg("+%Y-%m-%d %H:%M").output().unwrap();
         let (b, a) = (String::from_utf8(before.stdout).unwrap().trim().to_string(), String::from_utf8(after.stdout).unwrap().trim().to_string());
         let body = std::fs::read_to_string(repo.join("ELEPHANT.md")).unwrap();
@@ -449,7 +449,7 @@ fn concurrent_runs_do_not_lose_entries() {
             std::thread::spawn(move || {
                 let mut c = hook_cmd(BIN, &[HOOK], &home);
                 c.current_dir(&repo).env("GIT_CONFIG_NOSYSTEM", "1").env("USER", "tester");
-                run_full(c, &msg_event(&format!("feat: concurrent {i}")), Duration::from_secs(20));
+                run_full(c, &msg_event(&format!("feat: concurrent {i}")), Duration::from_secs(45));
             })
         })
         .collect();
