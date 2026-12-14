@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- **The Capy plugin installed skills but no MCP server, and dropped `apex`.** Capy validates the plugin folder before adding it: `portable/capy/mcp.json` declared no `$schema`, so Capy treated it as a different Agent Plugins version than `plugin.json` and disabled the `tonone` MCP server; the generated `skills/apex/SKILL.md` carried an unquoted `description` containing `internally: new features`, which YAML reads as a nested mapping, so Capy skipped the router skill. `plugin.json` and `mcp.json` now both target Agent Plugins 1.0.0, the server declares `type: stdio`, the router description is quoted, and `tests/test_portable_plugin.py` parses every generated `SKILL.md` and checks both manifests so neither can regress silently.
 - **`tonone-mcp` never started under `npx`.** The entrypoint guarded `main()` with `fileURLToPath(import.meta.url) === process.argv[1]`, but npm links bins as symlinks, so `argv[1]` was `node_modules/.bin/tonone-mcp` while `import.meta.url` resolved to the real `server.mjs`. The guard compared false, `main()` never ran, and the process exited 0 with no `initialize` response — so `npx -y tonone-mcp`, `claude mcp add tonone -- npx -y tonone-mcp`, and the Capy plugin's `mcp.json` all handed clients a server with no tools. Both sides are now compared through `realpathSync`, with a regression test that spawns the server through a bin symlink, a new `test-mcp` CI job, and `tonone-mcp` bumped to 0.1.2.
 
 ## [1.22.0] - 2026-12-14

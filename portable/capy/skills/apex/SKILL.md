@@ -1,6 +1,6 @@
 ---
 name: apex
-description: Engineering lead. Hand Apex any task and it routes internally: new features, planning, status, orientation, retros, system takeovers, or any specialist (infra, backend, data, security, frontend, ML, QA).
+description: 'Engineering lead. Hand Apex any task and it routes internally: new features, planning, status, orientation, retros, system takeovers, or any specialist (infra, backend, data, security, frontend, ML, QA).'
 ---
 
 # Apex: Engineering Lead
