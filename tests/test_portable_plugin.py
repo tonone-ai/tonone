@@ -61,22 +61,43 @@ def test_portable_skill_folders_are_slugs():
     assert not bad, f"invalid skill folder names: {sorted(set(bad))}"
 
 
+CAPY_ROOTS = ("capy", "capy-full")
+
+
 def test_capy_manifests_target_the_same_agent_plugins_version():
-    root = PORTABLE / "capy"
-    plugin = json.loads((root / "plugin.json").read_text())
-    mcp = json.loads((root / "mcp.json").read_text())
-    plugin_version = plugin["$schema"].rsplit("/", 2)[-2]
-    mcp_version = mcp["$schema"].rsplit("/", 2)[-2]
-    assert plugin_version == mcp_version, (
-        f"mcp.json targets {mcp_version} but plugin.json targets {plugin_version}; "
-        "Capy disables the MCP component when they differ"
-    )
+    for name in CAPY_ROOTS:
+        root = PORTABLE / name
+        plugin = json.loads((root / "plugin.json").read_text())
+        mcp = json.loads((root / "mcp.json").read_text())
+        plugin_version = plugin["$schema"].rsplit("/", 2)[-2]
+        mcp_version = mcp["$schema"].rsplit("/", 2)[-2]
+        assert plugin_version == mcp_version, (
+            f"{name}: mcp.json targets {mcp_version} but plugin.json targets "
+            f"{plugin_version}; Capy disables the MCP component when they differ"
+        )
 
 
 def test_capy_mcp_servers_are_declared_for_stdio():
-    mcp = json.loads((PORTABLE / "capy" / "mcp.json").read_text())
-    servers = mcp["mcpServers"]
-    assert servers, "Capy plugin declares no MCP server"
-    for name, server in servers.items():
-        assert server.get("type") == "stdio", f"{name}: missing type stdio"
-        assert server.get("command"), f"{name}: missing command"
+    for name in CAPY_ROOTS:
+        mcp = json.loads((PORTABLE / name / "mcp.json").read_text())
+        servers = mcp["mcpServers"]
+        assert servers, f"{name}: Capy plugin declares no MCP server"
+        for server_name, server in servers.items():
+            assert (
+                server.get("type") == "stdio"
+            ), f"{name}/{server_name}: missing type stdio"
+            assert server.get("command"), f"{name}/{server_name}: missing command"
+
+
+def test_capy_full_carries_the_whole_roster():
+    root = PORTABLE / "capy-full"
+    router = root / "skills" / "tonone-router"
+    agents = sorted((router / "references" / "agents").glob("*.md"))
+    assert len(agents) == 140, f"{len(agents)} agent personas, expected 140"
+    assert frontmatter(router / "SKILL.md").get("description")
+    skills = sorted((root / "skills").glob("*/SKILL.md"))
+    source = sorted((REPO / "skills").glob("*/SKILL.md"))
+    assert len(skills) >= len(source) - 2, (
+        f"capy-full has {len(skills)} skills, source has {len(source)}: more than the "
+        "two skills that need a Claude plugin root are missing"
+    )

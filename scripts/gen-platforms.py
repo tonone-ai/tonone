@@ -259,6 +259,109 @@ def capy_apex(files: dict) -> dict:
     return out
 
 
+CAPY_FULL_ROUTER = """\
+---
+name: tonone-router
+description: 'Route work to the right tonone specialist: {agents} agents across {teams} teams. Use when a task is outside the engineering core (product, revenue, marketing, finance, people, operations, support, legal, design, data science, security ops, developer experience, infrastructure, AI ops) or when you need the full roster.'
+---
+
+# tonone router
+
+The `tonone` MCP server knows the whole roster:
+
+- `recommend` with the task text returns the ranked agents and skills for it.
+- `get_agent` with a name returns that agent's role, what it owns, and its skills.
+- `list_agents` lists the {teams} teams and their agents.
+
+Without the MCP server, read the table below and then `references/agents/<name>.md` for the full role.
+
+To dispatch a specialist as a Capy subagent, give the subagent a brief made of `references/agents/<name>.md` plus the task. If you cannot start one, read the file and work in that role yourself.
+
+## Agents
+
+{table}
+"""
+
+
+def capy_full(version: str, index) -> dict:
+    """The full roster as a Capy plugin.
+
+    Capy ignores Claude plugin hooks and subagents, so the full plugin carries
+    every skill plus one router skill holding all agent personas, and the MCP
+    router that covers the same roster.
+    """
+    out = {}
+    for d in sorted((REPO / "skills").iterdir()):
+        if not d.is_dir() or not (d / "SKILL.md").is_file():
+            continue
+        for f in sorted(d.rglob("*")):
+            if f.is_symlink():
+                sys.exit(f"{f}: symlinks are not copied (see sync-bundles.py)")
+            if f.is_file() and "__pycache__" not in f.parts:
+                rel = f.relative_to(REPO / "skills")
+                out[f"portable/capy-full/skills/{rel}"] = f.read_text()
+    for a in sorted((REPO / "agents").glob("*.md")):
+        out[f"portable/capy-full/skills/tonone-router/references/agents/{a.name}"] = (
+            portable_agent(a)
+        )
+    teams = {}
+    for e in index:
+        teams.setdefault(e["team"], []).append(e)
+    table = []
+    for team, entries in teams.items():
+        table += [
+            "",
+            f"### {team}",
+            "",
+            "| Agent | Hat | Owns |",
+            "| --- | --- | --- |",
+        ]
+        for e in entries:
+            table.append(f"| `{e['name']}` | {e['hat']} | {e['owns']} |")
+    out["portable/capy-full/skills/tonone-router/SKILL.md"] = CAPY_FULL_ROUTER.format(
+        agents=len(index), teams=len(teams), table="\n".join(table)
+    )
+    out["portable/capy-full/LICENSE"] = (REPO / "LICENSE").read_text()
+    out["portable/capy-full/docs/output-kit.md"] = (
+        REPO / "docs" / "output-kit.md"
+    ).read_text()
+    cited = {
+        m
+        for k, v in out.items()
+        if k.endswith(".md")
+        for m in re.findall(r"team/([a-z]+)/reference", v)
+    }
+    for name in sorted(cited):
+        ref = REPO / "team" / name / "reference"
+        for f in sorted(ref.rglob("*")):
+            if f.is_symlink():
+                sys.exit(f"{f}: symlinks are not copied (see sync-bundles.py)")
+            if f.is_file():
+                out[
+                    f"portable/capy-full/team/{name}/reference/{f.relative_to(ref)}"
+                ] = f.read_text()
+    n_skills = sum(1 for k in out if k.endswith("/SKILL.md"))
+    manifests = {
+        "plugin.json": {
+            "$schema": CAPY_SCHEMA,
+            "name": "tonone",
+            "version": version,
+            "description": (
+                f"Full tonone roster for Capy: {len(index)} specialist agents across "
+                f"{len(teams)} teams in a router skill, {n_skills} skill workflows, "
+                "and the tonone MCP router. Capy ignores the Claude plugin hooks and subagents."
+            ),
+            "extensions": {"ai.capy": {"displayName": "tonone"}},
+        },
+        "mcp.json": capy_manifests(version, "")["mcp.json"],
+    }
+    for rel, data in manifests.items():
+        out[f"portable/capy-full/{rel}"] = (
+            json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+        )
+    return out
+
+
 def agents_md(index, n_skills_total: int) -> str:
     teams = {}
     for e in index:
@@ -305,6 +408,11 @@ def build() -> dict:
     files = {}
 
     all_agents = sorted((REPO / "agents").glob("*.md"))
+    index = json.loads((REPO / "docs" / "agent-index.json").read_text())
+    if {e["name"] for e in index} != {a.stem for a in all_agents}:
+        sys.exit(
+            "docs/agent-index.json is stale: run python scripts/gen-agent-index.py"
+        )
     for a in all_agents:
         files[f"portable/agents/{a.name}"] = portable_agent(a)
         files[f"portable/codex/agents/{a.stem}.toml"] = codex_agent(a)
@@ -360,6 +468,7 @@ def build() -> dict:
         files[f"portable/capy/{rel}"] = (
             json.dumps(data, indent=2, ensure_ascii=False) + "\n"
         )
+    files.update(capy_full(version, index))
     # Root catalogs: counts come from the same manifest, so they cannot drift.
     desc = mf[".cursor-plugin/plugin.json"]["description"]
     catalogs = {
@@ -393,11 +502,6 @@ def build() -> dict:
     for rel, data in catalogs.items():
         files[rel] = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
-    index = json.loads((REPO / "docs" / "agent-index.json").read_text())
-    if {e["name"] for e in index} != {a.stem for a in all_agents}:
-        sys.exit(
-            "docs/agent-index.json is stale: run python scripts/gen-agent-index.py"
-        )
     n_skills = len(json.loads((REPO / "docs" / "skill-index.json").read_text()))
     files["AGENTS.md"] = agents_md(index, n_skills)
     if len(files["AGENTS.md"].encode()) > AGENTS_MD_LIMIT:

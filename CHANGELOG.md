@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **`portable/capy-full`: the whole roster as a Capy plugin.** `portable/capy` carries the 15-agent engineering core; this target carries all 606 skills, a `tonone-router` skill holding all 140 agent personas under `references/agents/` for dispatch as Capy subagents, the cited `docs/output-kit.md` and `team/*/reference` files, and the same `tonone` MCP router. ~780 files and 4.8 MB, inside Capy's 2,000-file / 20 MiB GitHub plugin limit. `tests/test_portable_plugin.py` now parses both Capy plugin roots the way Capy does and asserts the full one holds 140 agent personas and the whole skill set.
+
 ### Fixed
 
 - **The Capy plugin installed skills but no MCP server, and dropped `apex`.** Capy validates the plugin folder before adding it: `portable/capy/mcp.json` declared no `$schema`, so Capy treated it as a different Agent Plugins version than `plugin.json` and disabled the `tonone` MCP server; the generated `skills/apex/SKILL.md` carried an unquoted `description` containing `internally: new features`, which YAML reads as a nested mapping, so Capy skipped the router skill. `plugin.json` and `mcp.json` now both target Agent Plugins 1.0.0, the server declares `type: stdio`, the router description is quoted, and `tests/test_portable_plugin.py` parses every generated `SKILL.md` and checks both manifests so neither can regress silently.

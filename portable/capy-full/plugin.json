@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tonone",
+  "version": "1.22.0",
+  "description": "Full tonone roster for Capy: 140 specialist agents across 15 teams in a router skill, 606 skill workflows, and the tonone MCP router. Capy ignores the Claude plugin hooks and subagents.",
+  "extensions": {
+    "ai.capy": {
+      "displayName": "tonone"
+    }
+  }
+}
