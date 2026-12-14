@@ -56,7 +56,10 @@ ANTIGRAVITY_SCHEMA = "https://antigravity.google/schemas/v1/plugin.json"
 # Capy reads the Agent Plugins layout: plugin.json + mcp.json at the plugin root
 # (docs.capy.ai/integrations/plugins). It ignores hooks and subagents, so only skills
 # and the MCP router carry over.
-CAPY_SCHEMA = "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json"
+CAPY_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+# mcp.json must declare the same Agent Plugins version as plugin.json, or Capy
+# drops the whole MCP component ("MCP disabled, its $schema does not match").
+CAPY_MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
 
 # model: tiers are host-specific. tools: names Claude tools; a wrong name can hang an
 # Antigravity subagent, so the agent inherits the host's tools instead.
@@ -192,8 +195,17 @@ def capy_manifests(version: str, desc: str):
         },
         # The server routes a task to any of the 140 agents / 574 skills; the plugin
         # itself only carries core. No secrets, so no Capy recipe is needed.
+        # `type` and a matching `$schema` are required by the Agent Plugins mcp
+        # schema; without them Capy installs the skills and silently drops the server.
         "mcp.json": {
-            "mcpServers": {"tonone": {"command": "npx", "args": ["-y", "tonone-mcp"]}}
+            "$schema": CAPY_MCP_SCHEMA,
+            "mcpServers": {
+                "tonone": {
+                    "type": "stdio",
+                    "command": "npx",
+                    "args": ["-y", "tonone-mcp"],
+                }
+            },
         },
     }
 
@@ -201,7 +213,7 @@ def capy_manifests(version: str, desc: str):
 CAPY_APEX = """\
 ---
 name: apex
-description: Engineering lead. Hand Apex any task and it routes internally: new features, planning, status, orientation, retros, system takeovers, or any specialist (infra, backend, data, security, frontend, ML, QA).
+description: 'Engineering lead. Hand Apex any task and it routes internally: new features, planning, status, orientation, retros, system takeovers, or any specialist (infra, backend, data, security, frontend, ML, QA).'
 ---
 
 # Apex: Engineering Lead

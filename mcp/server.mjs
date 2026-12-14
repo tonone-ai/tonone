@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // tonone-mcp — tells an AI agent which tonone specialist agent or skill to use for a task.
 // Read-only: serves the generated catalog indexes (agent-index.json, skill-index.json).
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -180,5 +180,11 @@ async function main() {
   await server.connect(new StdioServerTransport());
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1])
+// npm links bin entries as symlinks, so argv[1] is node_modules/.bin/tonone-mcp
+// while import.meta.url resolves to the real file. Compare real paths or the
+// server starts, runs nothing, and exits 0 under npx.
+if (
+  process.argv[1] &&
+  realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))
+)
   await main();

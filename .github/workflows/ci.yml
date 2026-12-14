@@ -71,6 +71,26 @@ jobs:
         run: python -m pytest tests/test_eval_select.py tests/evals -v
 
   # ---------------------------------------------------------------------------
+  # Job 6: tonone-mcp tests
+  # Covers the published npm package, including the entrypoint every host
+  # launches through node_modules/.bin (a symlink), which no other job exercises.
+  # ---------------------------------------------------------------------------
+  test-mcp:
+    name: Test tonone-mcp
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies
+        working-directory: mcp
+        run: npm ci
+      - name: Run MCP tests
+        working-directory: mcp
+        run: npm test
+
+  # ---------------------------------------------------------------------------
   # Job 3: Shell script linting
   # All setup.sh files are linted at WARNING severity. Errors in setup scripts
   # silently fail for end users who run them — shellcheck catches the common
