@@ -1,0 +1,19 @@
+{
+  "mkdirs": ["proj/.git"],
+  "files": {
+    "proj/a.css": "@media (min-width: 1px) { .a { font-size: 8px; } }\n@font-face { font-family: x; font-size: 7px }\n@keyframes k { from { font-size: 6px } }\n.b, .c { font-size: 5px }\n"
+  },
+  "env": {
+    "TONONE_DESIGN_LINT": "on"
+  },
+  "cwd": "proj",
+  "stdin": {
+    "session_id": "s1",
+    "cwd": "{{ROOT}}/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "{{ROOT}}/proj/a.css"
+    }
+  }
+}

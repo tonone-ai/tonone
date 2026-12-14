@@ -1,0 +1,6 @@
+{
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "git commit -m \"fix: just really basically actually simply the a an bug\""
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "home_files": {
+    ".claude/elephant/memory.md": "{{TS:-5}} : my repo name : text : more : colons\n"
+  },
+  "expect": {
+    "stdout": "my repo name : text : more : colons"
+  }
+}

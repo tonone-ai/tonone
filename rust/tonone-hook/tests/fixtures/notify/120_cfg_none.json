@@ -1,0 +1,7 @@
+{
+  "stdin": {
+    "hook_event_name": "Stop",
+    "cwd": "/a/proj"
+  },
+  "files": {}
+}

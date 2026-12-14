@@ -1,0 +1,11 @@
+{
+ "files": {
+  "ELEPHANT.md": "{{TS:0}} : t0\n{{TS:-1}} : t1\n{{TS:-2}} : t2\n{{TS:-3}} : t3\n{{TS:-4}} : t4\n{{TS:-5}} : t5\n{{TS:-6}} : t6\n{{TS:-7}} : t7\n{{TS:-8}} : t8\n{{TS:-9}} : t9\n{{TS:-10}} : t10\n{{TS:-11}} : t11\n{{TS:-12}} : t12\n"
+ },
+ "home_files": {
+  ".claude/elephant/memory.md": "{{TS:-5}} : zz : one\n{{TS:-6}} : yy : two\n"
+ },
+ "expect": {
+  "stdout": "zz : one"
+ }
+}

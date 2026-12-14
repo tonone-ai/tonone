@@ -1,0 +1,19 @@
+{
+  "event": {
+    "tool_name": "Edit",
+    "cwd": "{ROOT}",
+    "session_id": "s1",
+    "tool_input": {
+      "file_path": "{ROOT}/eslint.config.ts",
+      "old_string": "",
+      "new_string": "reportUnusedDisableDirectives: false"
+    }
+  },
+  "env": {
+    "CLAUDE_PROJECT_DIR": "{ROOT}"
+  },
+  "files": {
+    ".claude/tonone-guard.json": "{\"version\": 1, \"careful\": true, \"freeze\": null, \"session_id\": \"s1\", \"armed_at\": \"{NOW}\"}"
+  },
+  "expect": "ask"
+}

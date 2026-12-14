@@ -1,0 +1,12 @@
+{
+  "files": {
+    ".elephant/memory.md": "{{TS:-5}} : legacy one\n{{TS:-6}} : legacy two\n"
+  },
+  "expect": {
+    "stdout": "migrated 2 entries",
+    "lacks": ["repo/.elephant/memory.md", "repo/.elephant/"],
+    "has": {
+      "repo/ELEPHANT.md": "legacy one"
+    }
+  }
+}

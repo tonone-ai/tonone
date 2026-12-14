@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "env": {
+    "TONONE_STATUSLINE": "00"
+  },
+  "files": {
+    "claude/settings.json": "{}"
+  }
+}

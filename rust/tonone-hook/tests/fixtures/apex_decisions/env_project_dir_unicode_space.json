@@ -1,0 +1,22 @@
+{
+  "cwd": "other",
+  "dirs": ["other"],
+  "lines": {
+    "my pröj/.tonone/decisions.jsonl": [
+      {
+        "id": "D-1",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "ok",
+        "decision": "d",
+        "why": "w",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      }
+    ]
+  },
+  "stdin": {},
+  "env": {
+    "CLAUDE_PROJECT_DIR": "{{ROOT}}/my pröj"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "event": {
+    "tool_name": "Write",
+    "cwd": "{ROOT}/pro ject é😀",
+    "session_id": "s1",
+    "tool_input": {
+      "file_path": "{ROOT}/pro ject é😀/out side/é.js"
+    }
+  },
+  "env": {
+    "CLAUDE_PROJECT_DIR": "{ROOT}/pro ject é😀"
+  },
+  "files": {
+    "pro ject é😀/.claude/tonone-guard.json": "{\"version\": 1, \"careful\": false, \"freeze\": \"{ROOT}/pro ject \\u00e9\\ud83d\\ude00/in side\", \"session_id\": \"s1\", \"armed_at\": \"{NOW}\"}"
+  },
+  "expect": "deny",
+  "dirs": ["pro ject é😀/in side", "pro ject é😀/out side"]
+}

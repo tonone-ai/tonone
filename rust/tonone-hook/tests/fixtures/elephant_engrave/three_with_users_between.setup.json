@@ -1,0 +1,8 @@
+{
+  "files": {
+    "t.jsonl": "{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"user\",\"message\":{\"content\":\"yo\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"user\",\"message\":{\"content\":\"yo\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"user\",\"message\":{\"content\":\"yo\"}}\n"
+  },
+  "expect": {
+    "stdout": "\"decision\":\"block\""
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "env": {
+    "CLAUDE_PLUGIN_ROOT": "{{ROOT}}/plugin",
+    "CLAUDECODE": null
+  },
+  "files": {
+    "plugin/.claude-plugin/plugin.json": "{\"version\":\"1.2.3\"}",
+    "plugin/agents/a.md": "x",
+    "plugin/agents/b.md": "x",
+    "plugin/skills/s1/SKILL.md": "x",
+    "plugin/lib/signals/project-shape.js": "module.exports={recommend:async()=>({roster:{id:\"web-app\"},evidence:[\"a\"]}),render:()=>[\"Detected: Web app - suggested roster:\",\"  spine, prism, relay\",\"  from package.json\"]};"
+  }
+}

@@ -1,0 +1,8 @@
+{
+ "files": {
+  "ELEPHANT.md": "random line\n# heading\n- bullet\n{{TS:-5}} : real\n2026-1-1 1:1 : short\n"
+ },
+ "expect": {
+  "stdout": "1 entries loaded"
+ }
+}

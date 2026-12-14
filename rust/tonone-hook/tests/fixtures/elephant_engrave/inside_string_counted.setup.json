@@ -1,0 +1,8 @@
+{
+ "files": {
+  "t.jsonl": "{\"text\":\"quote \\\"type\\\":\\\"assistant\\\" x\"}\n\"type\":\"assistant\" \"type\":\"assistant\" \"type\":\"assistant\""
+ },
+ "expect": {
+  "stdout": "\"decision\":\"block\""
+ }
+}

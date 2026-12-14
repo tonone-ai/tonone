@@ -1,0 +1,9 @@
+{
+  "stdin": {
+    "hook_event_name": "Stop",
+    "cwd": 0,
+    "workspace": {
+      "current_dir": "/w/x"
+    }
+  }
+}

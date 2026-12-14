@@ -1,0 +1,11 @@
+{
+ "cwd_sub": "a/b",
+ "expect": {
+  "has": {
+   "repo/a/b/.claude/session-agents": "spine"
+  },
+  "lacks": [
+   "repo/.claude/session-agents"
+  ]
+ }
+}

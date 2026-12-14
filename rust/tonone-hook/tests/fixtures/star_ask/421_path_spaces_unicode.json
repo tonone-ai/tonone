@@ -1,0 +1,9 @@
+{
+  "default_dirs": false,
+  "env": {
+    "TONONE_CONFIG_DIR": "{{ROOT}}/c fg ü 日本/x y"
+  },
+  "stdin": {
+    "session_id": "a"
+  }
+}

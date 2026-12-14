@@ -1,0 +1,10 @@
+{
+  "session_id": "s1",
+  "cwd": "/tmp",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "FOO=1 sudo -E git push origin x --no-verify",
+    "description": "d"
+  }
+}

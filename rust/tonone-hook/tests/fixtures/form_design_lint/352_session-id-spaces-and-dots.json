@@ -1,0 +1,18 @@
+{
+  "mkdirs": ["proj/.git"],
+  "files": {
+    "proj/a.css": ".s { font-size: 8px; }\n"
+  },
+  "env": {
+    "TONONE_DESIGN_LINT": "on"
+  },
+  "cwd": "proj",
+  "stdin": {
+    "cwd": "{{ROOT}}/proj",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "{{ROOT}}/proj/a.css"
+    },
+    "session_id": "a b.c-d_e"
+  }
+}

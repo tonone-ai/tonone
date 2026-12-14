@@ -1,0 +1,9 @@
+{
+  "default_dirs": false,
+  "env": {
+    "TONONE_CONFIG_DIR": ""
+  },
+  "stdin": {
+    "session_id": "a"
+  }
+}

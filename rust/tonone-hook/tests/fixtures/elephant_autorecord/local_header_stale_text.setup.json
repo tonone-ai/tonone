@@ -1,0 +1,8 @@
+{
+ "git": true,
+ "email": "dev.person@example.com",
+ "name": "Dev Person",
+ "files": {
+  "ELEPHANT.md": "---\n> Old header line\n---\n\n2020-01-01 10:00 : feat: add thing — @old\n"
+ }
+}

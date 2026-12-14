@@ -1,0 +1,5 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git", "proj/.tonone/decisions.jsonl"],
+  "stdin": {}
+}

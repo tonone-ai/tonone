@@ -1,0 +1,9 @@
+{
+  "stdin": {
+    "session_id": "new",
+    "source": "startup",
+    "cwd": "/x",
+    "transcript_path": "/y"
+  },
+  "files": {}
+}

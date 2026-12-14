@@ -1,0 +1,10 @@
+{
+  "session_id": "s1",
+  "cwd": "/tmp",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": "relative.py",
+    "content": "eval(userInput)\nrm -rf $X\nDROP TABLE t;\n"
+  }
+}

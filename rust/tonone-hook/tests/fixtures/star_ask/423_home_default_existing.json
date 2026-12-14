@@ -1,0 +1,9 @@
+{
+  "default_dirs": false,
+  "stdin": {
+    "session_id": "d"
+  },
+  "files": {
+    ".config/tonone/star-ask.json": "{\"asked\":false,\"sessions\":[\"a\",\"b\",\"c\",\"d\"]}"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "args": ["--yes", "--never"],
+  "files": {
+    "claude/settings.json": "{\"hooks\":{\"Stop\":[{\"matcher\":\"\",\"hooks\":[{\"type\":\"command\",\"command\":\"x\"}]}]},\"permissions\":{\"allow\":[],\"deny\":{}}}"
+  }
+}

@@ -1,0 +1,1 @@
+{"session_id":"s1","cwd":"/tmp","hook_event_name":"PreToolUse","tool_name":"MultiEdit","tool_input":{"file_path":"/a.py","new_string":"pickle.loads(a)","edits":[{"new_string":"yaml.load(f)"}]}}

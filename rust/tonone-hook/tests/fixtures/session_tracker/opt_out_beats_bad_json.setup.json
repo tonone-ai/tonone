@@ -1,0 +1,10 @@
+{
+ "env": {
+  "TONONE_PR_ATTRIBUTION": "0"
+ },
+ "expect": {
+  "lacks": [
+   "repo/.claude/session-agents"
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "files": {
+  "t.jsonl": "{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n"
+ },
+ "expect": {
+  "stdout": "— session end or topic shift? YES: edit ELEPHANT.md, 2-5 caveman lines newest-last [!!]=critical, say \\\"🐘 memory updated\\\". NO: nothing.\",\"systemMessage\":\"🐘 Engrave ("
+ }
+}

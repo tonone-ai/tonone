@@ -1,0 +1,8 @@
+{
+  "files": {
+    "t.jsonl": "{\"type\" : \"assistant\"}\n{\"type\"\t:\t\"assistant\"}\n{\"type\"\n:\n\"assistant\"}"
+  },
+  "expect": {
+    "stdout": "\"decision\":\"block\""
+  }
+}

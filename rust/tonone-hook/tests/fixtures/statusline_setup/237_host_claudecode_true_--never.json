@@ -1,0 +1,9 @@
+{
+  "args": ["--never"],
+  "env": {
+    "CLAUDECODE": "true"
+  },
+  "files": {
+    "claude/settings.json": "{}"
+  }
+}

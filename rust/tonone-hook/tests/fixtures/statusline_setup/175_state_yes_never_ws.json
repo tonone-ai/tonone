@@ -1,0 +1,7 @@
+{
+  "args": ["--yes"],
+  "files": {
+    "cfg/statusline": "  never \n\n",
+    "claude/settings.json": "{\"a\":1}"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "agents": "spine\nwarden\n",
+  "stdin": {
+    "session_id": "s1",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "git push && gh pr create"
+    },
+    "tool_response": {
+      "stdout": "https://github.com/owner/repo/pull/42\n",
+      "stderr": ""
+    }
+  }
+}

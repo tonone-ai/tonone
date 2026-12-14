@@ -1,0 +1,4 @@
+{
+  "tool_input": { "command": "git commit -m \"feat: ti\"" },
+  "input": { "command": "git commit -m \"feat: in\"" }
+}

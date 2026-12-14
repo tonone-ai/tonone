@@ -1,0 +1,9 @@
+{
+  "args": ["--yes"],
+  "env": {
+    "GROK_PLUGIN_ROOT": ""
+  },
+  "files": {
+    "claude/settings.json": "{}"
+  }
+}

@@ -1,0 +1,6 @@
+{
+ "symlinks": {
+  ".claude": "{{OUTSIDE}}/missing"
+ },
+ "expect": {}
+}

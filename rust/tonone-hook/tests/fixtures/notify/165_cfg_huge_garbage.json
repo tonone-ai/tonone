@@ -1,0 +1,14 @@
+{
+  "stdin": {
+    "hook_event_name": "Stop",
+    "cwd": "/a/proj"
+  },
+  "files": {
+    ".config/tonone/config.json": {
+      "repeat_of": "x",
+      "times": 5000000,
+      "prefix": "",
+      "suffix": ""
+    }
+  }
+}

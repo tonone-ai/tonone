@@ -1,0 +1,13 @@
+{
+ "git": true,
+ "files": {
+  "ELEPHANT.md": "x",
+  "CHANGELOG.md": "c",
+  "ü ñ.txt": "d"
+ },
+ "repo_dir": "日本 repo",
+ "stage": [
+  "ü ñ.txt",
+  "CHANGELOG.md"
+ ]
+}

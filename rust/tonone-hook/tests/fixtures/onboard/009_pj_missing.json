@@ -1,0 +1,10 @@
+{
+  "env": {
+    "CLAUDE_PLUGIN_ROOT": "{{ROOT}}/plugin"
+  },
+  "files": {
+    "plugin/agents/a.md": "x",
+    "plugin/agents/b.md": "x",
+    "plugin/skills/s1/SKILL.md": "x"
+  }
+}

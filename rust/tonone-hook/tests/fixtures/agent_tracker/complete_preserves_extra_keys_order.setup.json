@@ -1,0 +1,10 @@
+{
+  "tmp_files": {
+    "tonone-agents-s1.json": "{\"zeta\":1,\"agents\":[{\"z\":1,\"desc\":\"audit\",\"a\":2,\"started\":{{NOW-1000}},\"finished\":null,\"extra\":[1,{\"k\":null}]}],\"alpha\":{\"b\":1,\"a\":2}}"
+  },
+  "expect": {
+    "has": {
+      "tmp/tonone-agents-s1.json": "{\"zeta\":1,\"agents\":[{\"z\":1,\"desc\":\"audit\",\"a\":2,\"started\":<NUM>,\"finished\":<NUM>,\"extra\":[1,{\"k\":null}]}],\"alpha\":{\"b\":1,\"a\":2}}"
+    }
+  }
+}

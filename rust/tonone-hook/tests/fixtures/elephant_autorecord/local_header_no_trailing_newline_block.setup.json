@@ -1,0 +1,8 @@
+{
+ "git": true,
+ "email": "dev.person@example.com",
+ "name": "Dev Person",
+ "files": {
+  "ELEPHANT.md": "x\n---\n>q\n---"
+ }
+}

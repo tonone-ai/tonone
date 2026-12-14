@@ -1,0 +1,4 @@
+{
+  "git": true,
+  "env_remove": ["USER"]
+}

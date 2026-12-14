@@ -1,0 +1,10 @@
+{
+ "dirs": [
+  ".claude/session-agents"
+ ],
+ "expect": {
+  "has": {
+   "repo/.claude/session-agents.tmp.<PID>": "spine"
+  }
+ }
+}

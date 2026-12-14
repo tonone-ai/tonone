@@ -1,0 +1,12 @@
+{
+  "stdin": {
+    "hook_event_name": "Stop",
+    "cwd": "/a/proj"
+  },
+  "env": {
+    "TONONE_CONFIG_DIR": "{{ROOT}}/other"
+  },
+  "files": {
+    "other/config.json": "{\"notify\":{\"sound\":false}}"
+  }
+}

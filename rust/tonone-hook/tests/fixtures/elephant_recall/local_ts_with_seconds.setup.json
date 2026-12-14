@@ -1,0 +1,6 @@
+{
+ "files": {
+  "ELEPHANT.md": "{{TS:-5}}:30 : with seconds\n{{TS:-6}}:61 weird\n"
+ },
+ "expect": {}
+}

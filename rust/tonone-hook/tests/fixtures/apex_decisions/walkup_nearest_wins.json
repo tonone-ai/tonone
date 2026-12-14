@@ -1,0 +1,33 @@
+{
+  "cwd": "proj/a",
+  "dirs": ["proj/.git", "proj/a"],
+  "lines": {
+    "proj/.tonone/decisions.jsonl": [
+      {
+        "id": "D-1",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "outer",
+        "decision": "d",
+        "why": "w",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      }
+    ],
+    "proj/a/.tonone/decisions.jsonl": [
+      {
+        "id": "D-2",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "inner",
+        "decision": "d",
+        "why": "w",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      }
+    ]
+  },
+  "stdin": {
+    "cwd": "{{ROOT}}/proj/a"
+  }
+}

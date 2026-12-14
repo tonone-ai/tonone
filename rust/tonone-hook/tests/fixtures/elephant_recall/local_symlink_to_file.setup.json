@@ -1,0 +1,11 @@
+{
+ "outside_files": {
+  "mem": "{{TS:-5}} : via symlink\n"
+ },
+ "symlinks": {
+  "ELEPHANT.md": "{{OUTSIDE}}/mem"
+ },
+ "expect": {
+  "stdout": "via symlink"
+ }
+}

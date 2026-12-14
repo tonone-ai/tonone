@@ -1,0 +1,30 @@
+{
+  "event": {
+    "tool_name": "MultiEdit",
+    "cwd": "{ROOT}",
+    "session_id": "s1",
+    "tool_input": {
+      "file_path": "{ROOT}/pyproject.toml",
+      "edits": [
+        {
+          "old_string": "",
+          "new_string": "ignore = []"
+        },
+        {
+          "old_string": "",
+          "new_string": "strict = false"
+        },
+        {
+          "new_string": "ignore = [1]"
+        }
+      ]
+    }
+  },
+  "env": {
+    "CLAUDE_PROJECT_DIR": "{ROOT}"
+  },
+  "files": {
+    ".claude/tonone-guard.json": "{\"version\": 1, \"careful\": true, \"freeze\": null, \"session_id\": \"s1\", \"armed_at\": \"{NOW}\"}"
+  },
+  "expect": "ask"
+}

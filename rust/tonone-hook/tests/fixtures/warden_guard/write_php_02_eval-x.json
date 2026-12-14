@@ -1,0 +1,10 @@
+{
+  "session_id": "s1",
+  "cwd": "/tmp",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": "/proj/src/file.php",
+    "content": "// header\neval($x)\nconst ok = 1;\n"
+  }
+}

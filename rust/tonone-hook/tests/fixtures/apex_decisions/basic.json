@@ -1,0 +1,24 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "lines": {
+    "proj/.tonone/decisions.jsonl": [
+      {
+        "id": "D-20260101-0001",
+        "ts": "2026-01-01T00:00:00.000Z",
+        "title": "Use Postgres",
+        "decision": "Postgres is the db",
+        "why": "boring tech",
+        "reversible": true,
+        "status": "active",
+        "by": "apex",
+        "scope": "backend"
+      }
+    ]
+  },
+  "stdin": {
+    "hook_event_name": "SessionStart",
+    "source": "startup",
+    "cwd": "{{ROOT}}/proj"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "event": {
+    "tool_name": "Bash",
+    "cwd": "{ROOT}",
+    "session_id": "s1",
+    "tool_input": {
+      "command": "cat <<EOF\n{REP:90000:hello world\n}EOF\nls"
+    }
+  },
+  "env": {
+    "CLAUDE_PROJECT_DIR": "{ROOT}"
+  },
+  "files": {
+    ".claude/tonone-guard.json": "{\"version\": 1, \"careful\": true, \"freeze\": null, \"session_id\": \"s1\", \"armed_at\": \"{NOW}\"}"
+  },
+  "expect": ""
+}

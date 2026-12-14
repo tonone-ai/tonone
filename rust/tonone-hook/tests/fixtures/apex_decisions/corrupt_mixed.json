@@ -1,0 +1,37 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "lines": {
+    "proj/.tonone/decisions.jsonl": [
+      "{not json",
+      {
+        "id": "D-1",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "a",
+        "decision": "b",
+        "why": "c",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      "}{",
+      "",
+      "{\"id\":",
+      {
+        "id": "D-2",
+        "ts": "2026-01-02T00:00:00Z",
+        "title": "d",
+        "decision": "e",
+        "why": "f",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      }
+    ]
+  },
+  "stdin": {
+    "hook_event_name": "SessionStart",
+    "source": "startup",
+    "cwd": "{{ROOT}}/proj"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "agents": "spine\nwarden\n",
+  "stdin_raw": "true",
+  "gh": {
+    "body_out": "b"
+  }
+}

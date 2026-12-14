@@ -1,0 +1,8 @@
+{
+  "files": {
+    "ELEPHANT.md": "[!!] {{TS:-10085}} : outside important\n"
+  },
+  "expect": {
+    "stdout": "outside important"
+  }
+}

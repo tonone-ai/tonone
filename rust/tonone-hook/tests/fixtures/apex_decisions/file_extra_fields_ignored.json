@@ -1,0 +1,24 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "lines": {
+    "proj/.tonone/decisions.jsonl": [
+      {
+        "id": "D-1",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "t",
+        "decision": "d",
+        "why": "w",
+        "status": "redacted",
+        "superseded_by": "x",
+        "redacted_reason": "y",
+        "confirmed": 9
+      }
+    ]
+  },
+  "stdin": {
+    "hook_event_name": "SessionStart",
+    "source": "startup",
+    "cwd": "{{ROOT}}/proj"
+  }
+}

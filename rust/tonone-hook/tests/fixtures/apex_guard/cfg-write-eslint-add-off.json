@@ -1,0 +1,19 @@
+{
+  "event": {
+    "tool_name": "Write",
+    "cwd": "{ROOT}",
+    "session_id": "s1",
+    "tool_input": {
+      "file_path": "{ROOT}/eslint.config.js",
+      "content": "export default {\n \"a\": \"off\"\n}\n"
+    }
+  },
+  "env": {
+    "CLAUDE_PROJECT_DIR": "{ROOT}"
+  },
+  "files": {
+    "eslint.config.js": "export default {\n \"a\": \"error\"\n}\n",
+    ".claude/tonone-guard.json": "{\"version\": 1, \"careful\": true, \"freeze\": null, \"session_id\": \"s1\", \"armed_at\": \"{NOW}\"}"
+  },
+  "expect": "ask"
+}

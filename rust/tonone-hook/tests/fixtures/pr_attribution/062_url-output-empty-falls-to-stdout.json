@@ -1,0 +1,13 @@
+{
+  "agents": "spine\nwarden\n",
+  "stdin": {
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "gh pr create"
+    },
+    "tool_response": {
+      "output": "",
+      "stdout": "https://github.com/owner/repo/pull/42"
+    }
+  }
+}

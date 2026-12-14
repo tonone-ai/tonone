@@ -1,0 +1,13 @@
+{
+  "event": {
+    "tool_name": "Bash",
+    "cwd": "{ROOT}",
+    "session_id": "s1",
+    "tool_input": {
+      "command": "git reset --hard"
+    }
+  },
+  "env": {},
+  "files": {},
+  "expect": ""
+}

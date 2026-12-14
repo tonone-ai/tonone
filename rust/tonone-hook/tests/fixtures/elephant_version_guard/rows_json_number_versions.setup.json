@@ -1,0 +1,7 @@
+{
+  "files": {
+    "VERSION": "1.1\n",
+    "d.json": "{\"v\":1.10,\"w\":1.1,\"x\":\"1.1\",\"y\":[1.1]}",
+    ".elephant-versions.json": "{\"sources\": [{\"file\": \"VERSION\", \"type\": \"regex\", \"pattern\": \"(.+)\"}, {\"file\": \"d.json\", \"type\": \"json\", \"jq\": \".v\"}, {\"file\": \"d.json\", \"type\": \"json\", \"jq\": \".w\"}, {\"file\": \"d.json\", \"type\": \"json\", \"jq\": \".x\"}, {\"file\": \"d.json\", \"type\": \"json\", \"jq\": \".y\"}]}"
+  }
+}

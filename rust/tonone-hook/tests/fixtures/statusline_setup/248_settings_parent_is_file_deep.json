@@ -1,0 +1,8 @@
+{
+  "env": {
+    "CLAUDE_CONFIG_DIR": "{{ROOT}}/claude/a/b"
+  },
+  "files": {
+    "claude/a": "file"
+  }
+}

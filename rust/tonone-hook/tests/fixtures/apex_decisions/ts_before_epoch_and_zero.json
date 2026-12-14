@@ -1,0 +1,53 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "lines": {
+    "proj/.tonone/decisions.jsonl": [
+      {
+        "id": "D-1",
+        "ts": "1969-12-31T00:00:00Z",
+        "title": "pre",
+        "decision": "d",
+        "why": "w",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-2",
+        "ts": "1970-01-01T00:00:00Z",
+        "title": "zero",
+        "decision": "d",
+        "why": "w",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-3",
+        "ts": "1971-01-01T00:00:00Z",
+        "title": "post",
+        "decision": "d",
+        "why": "w",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-4",
+        "ts": "-000001-01-01T00:00:00Z",
+        "title": "neg year",
+        "decision": "d",
+        "why": "w",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      }
+    ]
+  },
+  "stdin": {
+    "hook_event_name": "SessionStart",
+    "source": "startup",
+    "cwd": "{{ROOT}}/proj"
+  }
+}

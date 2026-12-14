@@ -1,0 +1,14 @@
+{
+ "outside_files": {
+  "real": "spine\n"
+ },
+ "symlinks": {
+  ".claude/session-agents": "{{OUTSIDE}}/real"
+ },
+ "expect": {
+  "has": {
+   "repo/.claude/session-agents": "spine\nforge\n",
+   "outside/real": "spine\n"
+  }
+ }
+}

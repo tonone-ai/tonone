@@ -1,0 +1,8 @@
+{
+ "files": {
+  "ELEPHANT.md": "{{TS:0}} : first\n{{TS:-1}} : second\n"
+ },
+ "expect": {
+  "stdout": "2 entries loaded (0 important"
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "env": {
+    "TMPDIR": "{{OUTSIDE}}/t m é"
+  },
+  "expect": {
+    "has": {
+      "outside/t m é/tonone-agents-s1.json": "\"id\":\"a1\""
+    }
+  },
+  "dirs": ["../outside/t m é"]
+}

@@ -1,0 +1,10 @@
+{
+  "args": ["--yes"],
+  "env": {
+    "CLAUDECODE": null,
+    "CLAUDE_CODE_ENTRYPOINT": "cli"
+  },
+  "files": {
+    "claude/settings.json": "{}"
+  }
+}

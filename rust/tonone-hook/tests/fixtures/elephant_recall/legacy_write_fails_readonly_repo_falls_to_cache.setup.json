@@ -1,0 +1,14 @@
+{
+  "files": {
+    ".elephant/memory.md": "{{TS:-5}} : legacy one\n{{TS:-6}} : legacy two\n"
+  },
+  "chmod": {
+    "{{REPO}}": 365
+  },
+  "home_files": {
+    ".claude/plugins/cache/tonone-ai/tonone/1.0.0/.elephant/memory.md": "{{TS:-5}} : cache\n"
+  },
+  "expect": {
+    "stdout": "no memory yet"
+  }
+}

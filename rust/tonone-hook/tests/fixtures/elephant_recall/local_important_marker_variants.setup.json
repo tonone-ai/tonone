@@ -1,0 +1,8 @@
+{
+  "files": {
+    "ELEPHANT.md": "[!!]{{TS:-5}} : nospace\n[!!]   \t {{TS:-6}} : manyspaces\n[!!] {{TS:-7}} : normal\n[!] {{TS:-8}} : single bang not important\n[!!!] {{TS:-9}} : triple\n"
+  },
+  "expect": {
+    "stdout": "nospace"
+  }
+}

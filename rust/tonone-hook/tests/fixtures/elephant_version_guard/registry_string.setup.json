@@ -1,0 +1,7 @@
+{
+  "files": {
+    "VERSION": "1.0.0\n",
+    "package.json": "{\"version\":\"1.0.1\",\"a\":{\"b\":\"2.0.0\"},\"n\":1.10,\"t\":true,\"arr\":[\"3.0.0\"],\"nul\":null}\n",
+    ".elephant-versions.json": "\"x\""
+  }
+}

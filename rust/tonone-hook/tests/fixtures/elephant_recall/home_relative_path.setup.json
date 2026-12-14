@@ -1,0 +1,12 @@
+{
+  "env": {
+    "HOME": "rel home"
+  },
+  "files": {
+    "ELEPHANT.md": "{{TS:-5}} : x\n",
+    "rel home/.claude/elephant/memory.md": "{{TS:-5}} : zz : rel\n"
+  },
+  "expect": {
+    "stdout": "zz : rel"
+  }
+}

@@ -1,0 +1,7 @@
+{
+ "expect": {
+  "lacks": [
+   "repo/.claude/session-agents"
+  ]
+ }
+}

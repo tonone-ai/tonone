@@ -1,0 +1,6 @@
+{
+  "args": ["--yes"],
+  "files": {
+    "claude/settings.json": "{\"statusLine\":{\"type\":\"command\"}}"
+  }
+}

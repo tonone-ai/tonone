@@ -1,0 +1,10 @@
+{
+  "tmp_files": {
+    "tonone-agents-s1.json": "{\"é\":1,\"日本\":{\"k\":[]},\"agents\":[]}"
+  },
+  "expect": {
+    "has": {
+      "tmp/tonone-agents-s1.json": "{\"é\":1,\"日本\":{\"k\":[]},\"agents\":[]}"
+    }
+  }
+}

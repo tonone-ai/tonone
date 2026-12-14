@@ -1,0 +1,21 @@
+{
+  "cwd": "proj/inner/x",
+  "dirs": ["proj/inner/.git", "proj/inner/x"],
+  "lines": {
+    "proj/.tonone/decisions.jsonl": [
+      {
+        "id": "D-1",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "above root",
+        "decision": "d",
+        "why": "w",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      }
+    ]
+  },
+  "stdin": {
+    "cwd": "{{ROOT}}/proj/inner/x"
+  }
+}

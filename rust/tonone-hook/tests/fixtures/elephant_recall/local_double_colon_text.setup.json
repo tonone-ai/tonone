@@ -1,0 +1,6 @@
+{
+  "files": {
+    "ELEPHANT.md": "{{TS:-5}} : : inner\n{{TS:-6}} : a:b:c\n"
+  },
+  "expect": {}
+}

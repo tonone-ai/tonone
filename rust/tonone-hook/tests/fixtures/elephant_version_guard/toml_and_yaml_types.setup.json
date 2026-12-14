@@ -1,0 +1,7 @@
+{
+ "files": {
+  "c.toml": "version = \"1.0.0\"\n",
+  "c.yaml": "version: 2.0.0\n",
+  ".elephant-versions.json": "{\"sources\": [{\"file\": \"c.toml\", \"type\": \"toml\", \"pattern\": \"^version = \\\"(.+)\\\"\"}, {\"file\": \"c.yaml\", \"type\": \"yaml\", \"pattern\": \"^version: (.+)$\"}]}"
+ }
+}

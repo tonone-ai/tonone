@@ -1,0 +1,35 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "lines": {
+    "proj/.tonone/decisions.jsonl": [
+      {
+        "id": "D-1",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "only title"
+      },
+      {
+        "id": "D-2",
+        "ts": "2026-01-02T00:00:00Z",
+        "decision": "only decision"
+      },
+      {
+        "id": "D-3",
+        "ts": "2026-01-03T00:00:00Z",
+        "title": 5,
+        "decision": null
+      },
+      {
+        "id": "D-4",
+        "ts": "2026-01-04T00:00:00Z",
+        "title": " ",
+        "decision": ""
+      }
+    ]
+  },
+  "stdin": {
+    "hook_event_name": "SessionStart",
+    "source": "startup",
+    "cwd": "{{ROOT}}/proj"
+  }
+}

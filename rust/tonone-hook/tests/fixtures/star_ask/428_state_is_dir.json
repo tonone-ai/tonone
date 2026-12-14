@@ -1,0 +1,10 @@
+{
+  "files": {
+    "cfg/star-ask.json": {
+      "dir": true
+    }
+  },
+  "stdin": {
+    "session_id": "a"
+  }
+}

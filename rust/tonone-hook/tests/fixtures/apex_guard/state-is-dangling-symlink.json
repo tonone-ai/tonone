@@ -1,0 +1,18 @@
+{
+  "event": {
+    "tool_name": "Bash",
+    "cwd": "{ROOT}",
+    "session_id": "s1",
+    "tool_input": {
+      "command": "git reset --hard"
+    }
+  },
+  "env": {
+    "CLAUDE_PROJECT_DIR": "{ROOT}"
+  },
+  "files": {},
+  "expect": "",
+  "symlinks": {
+    ".claude/tonone-guard.json": "../nope.json"
+  }
+}

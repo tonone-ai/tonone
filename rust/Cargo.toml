@@ -1,0 +1,11 @@
+[workspace]
+resolver = "3"
+members = ["tonone-hook"]
+
+# NOTE: never set panic = "abort" here. main() relies on catch_unwind so a
+# panic exits 0 (JS parity: a crash must never become a blocking exit 2).
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

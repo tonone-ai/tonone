@@ -1,0 +1,4 @@
+{
+  "tool_name": "Bash",
+  "input": { "command": "cat <<EOF\nrun gh pr create now\nEOF" }
+}

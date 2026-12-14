@@ -1,0 +1,10 @@
+{
+  "files": {
+    "claude/settings.json": {
+      "repeat_of": "x",
+      "times": 5000000,
+      "prefix": "{\"big\":\"",
+      "suffix": "\"}"
+    }
+  }
+}

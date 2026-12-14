@@ -1,0 +1,12 @@
+{
+ "repo_dir": "Repo",
+ "files": {
+  "ELEPHANT.md": "{{TS:-5}} : x\n"
+ },
+ "home_files": {
+  ".claude/elephant/memory.md": "{{TS:-5}} : repo : lower kept\n"
+ },
+ "expect": {
+  "stdout": "repo : lower kept"
+ }
+}

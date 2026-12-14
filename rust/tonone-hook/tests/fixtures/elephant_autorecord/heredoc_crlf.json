@@ -1,0 +1,6 @@
+{
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "git commit -m \"$(cat <<'EOF'\r\nfix: crlf\r\n\r\nCo-Authored-By: X\r\nEOF\r\n)\""
+  }
+}

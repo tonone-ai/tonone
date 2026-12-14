@@ -1,0 +1,13 @@
+{
+ "dirs": [
+  ".claude"
+ ],
+ "chmod": {
+  ".claude": 365
+ },
+ "expect": {
+  "lacks": [
+   "repo/.claude/session-agents"
+  ]
+ }
+}

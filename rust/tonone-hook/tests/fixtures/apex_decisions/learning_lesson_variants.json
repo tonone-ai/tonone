@@ -1,0 +1,36 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "lines": {
+    "proj/.tonone/decisions.jsonl": [
+      {
+        "id": "L-1",
+        "kind": "learning",
+        "ts": "2026-01-01T00:00:00Z",
+        "lesson": "  "
+      },
+      {
+        "id": "L-2",
+        "kind": "learning",
+        "ts": "2026-01-02T00:00:00Z"
+      },
+      {
+        "id": "L-3",
+        "kind": "learning",
+        "ts": "2026-01-03T00:00:00Z",
+        "title": "title not lesson"
+      },
+      {
+        "id": "L-4",
+        "kind": "Learning",
+        "lesson": "wrong kind case",
+        "title": "t"
+      }
+    ]
+  },
+  "stdin": {
+    "hook_event_name": "SessionStart",
+    "source": "startup",
+    "cwd": "{{ROOT}}/proj"
+  }
+}

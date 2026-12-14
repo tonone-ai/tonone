@@ -1,0 +1,11 @@
+{
+ "git": true,
+ "remote": true,
+ "files": {
+  "ELEPHANT.md": "first\n",
+  "t.jsonl": "{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n🐘 memory updated"
+ },
+ "expect": {
+  "git_log": "chore: engrave session memory"
+ }
+}

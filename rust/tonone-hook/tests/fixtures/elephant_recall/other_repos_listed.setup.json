@@ -1,0 +1,11 @@
+{
+ "files": {
+  "ELEPHANT.md": "{{TS:0}} : mine\n"
+ },
+ "home_files": {
+  ".claude/elephant/memory.md": "{{TS:-5}} : otherrepo : did thing\n{{TS:-1440}} : second : did more\n{{TS:-60}} : third : x : y\n"
+ },
+ "expect": {
+  "stdout": "other repos"
+ }
+}

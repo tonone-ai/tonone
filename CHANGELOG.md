@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **Rust hook binary (prepared, not active yet).** `rust/tonone-hook` is a single binary that ports 16 hooks (every per-tool-call guard, the session hooks and trackers) with byte-for-byte parity tests against the JS originals (4,400+ fixtures). `hooks/launch.sh` runs the binary when `bin/` holds one matching the plugin version and falls back to node otherwise (missing, wrong version, or cannot execute; never after a crash). `hooks/hooks.json` now routes those hooks through it. No binaries are committed yet, so every hook still runs on node until a release run builds them (`.github/workflows/rust-hooks.yml`, `scripts/install-rust-bins.sh`). Measured: 9ms per hook through the launcher vs 85ms on node; a Bash tool call fires 6 hooks (about 760ms of node start-up). `tonone-skill-gate` and `tonone-update-check` stay on node. `scripts/bench-hooks.sh` times every hook. Differences from JS: `tonone-notify` no longer waits for the sound (about 2.5s per turn end), and `apex-guard` answers `ask` when a command takes over 3.5s to scan instead of timing out silently.
+
 ### Changed
 
 - **Codex agents keep the planner/executor split.** `portable/codex/agents/*.toml` now carry `model_reasoning_effort` derived from each agent's Claude tier (`opus` to `high`, `sonnet` to `medium`); no GPT model ids are pinned. Cursor and Antigravity read one shared agent file with incompatible tier names, so they still inherit the host model.

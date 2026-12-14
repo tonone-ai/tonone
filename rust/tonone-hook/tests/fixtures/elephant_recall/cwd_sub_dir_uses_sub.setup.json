@@ -1,0 +1,13 @@
+{
+  "cwd_sub": "sub",
+  "files": {
+    "sub/ELEPHANT.md": "{{TS:-5}} : in sub\n",
+    "ELEPHANT.md": "{{TS:-5}} : in root\n"
+  },
+  "home_files": {
+    ".claude/elephant/memory.md": "{{TS:-5}} : sub : filtered by basename\n"
+  },
+  "expect": {
+    "stdout": "in sub"
+  }
+}

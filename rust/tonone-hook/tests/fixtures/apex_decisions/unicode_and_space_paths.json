@@ -1,0 +1,21 @@
+{
+  "cwd": "pröj ect/süb dir",
+  "dirs": ["pröj ect/.git", "pröj ect/süb dir"],
+  "lines": {
+    "pröj ect/.tonone/decisions.jsonl": [
+      {
+        "id": "D-1",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "uni ✓",
+        "decision": "日本語 decision 🐘",
+        "why": "because",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      }
+    ]
+  },
+  "stdin": {
+    "cwd": "{{ROOT}}/pröj ect/süb dir"
+  }
+}

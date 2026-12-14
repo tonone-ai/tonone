@@ -1,0 +1,12 @@
+{
+  "files": {
+    ".elephant/memory.md": "{{TS:-5}} : legacy one\n{{TS:-6}} : legacy two\n"
+  },
+  "dirs": ["ELEPHANT.md"],
+  "expect": {
+    "stdout": "no memory yet",
+    "has": {
+      "repo/.elephant/memory.md": "legacy one"
+    }
+  }
+}

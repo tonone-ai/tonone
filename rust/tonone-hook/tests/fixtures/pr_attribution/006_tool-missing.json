@@ -1,0 +1,9 @@
+{
+  "agents": "spine\nwarden\n",
+  "stdin": {
+    "tool_input": {
+      "command": "gh pr create"
+    },
+    "tool_response": "https://github.com/owner/repo/pull/42"
+  }
+}

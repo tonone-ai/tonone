@@ -1,0 +1,12 @@
+{
+  "files": {
+    ".elephant/memory.md": "{{TS:-5}} : legacy one\n{{TS:-6}} : legacy two\n",
+    "ELEPHANT.md": "{{TS:-5}} : local wins\n"
+  },
+  "expect": {
+    "stdout": "1 entries loaded",
+    "has": {
+      "repo/.elephant/memory.md": "legacy one"
+    }
+  }
+}

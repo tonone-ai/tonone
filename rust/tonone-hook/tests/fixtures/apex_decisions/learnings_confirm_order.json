@@ -1,0 +1,58 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "lines": {
+    "proj/.tonone/decisions.jsonl": [
+      {
+        "id": "L-1",
+        "ts": "2026-01-03T00:00:00Z",
+        "kind": "learning",
+        "lesson": "newest unconfirmed",
+        "confirmed": 1,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-2",
+        "ts": "2026-01-01T00:00:00Z",
+        "kind": "learning",
+        "lesson": "old confirmed",
+        "confirmed": 5,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-3",
+        "ts": "2026-01-02T00:00:00Z",
+        "kind": "learning",
+        "lesson": "mid confirmed",
+        "confirmed": 5,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-4",
+        "ts": "2026-01-04T00:00:00Z",
+        "kind": "learning",
+        "lesson": "x2",
+        "confirmed": 2,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-5",
+        "ts": "2026-01-05T00:00:00Z",
+        "kind": "learning",
+        "lesson": "five",
+        "confirmed": 1,
+        "status": "active",
+        "by": "apex"
+      }
+    ]
+  },
+  "stdin": {
+    "hook_event_name": "SessionStart",
+    "source": "startup",
+    "cwd": "{{ROOT}}/proj"
+  }
+}

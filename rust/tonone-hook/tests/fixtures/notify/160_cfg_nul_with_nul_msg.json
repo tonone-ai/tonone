@@ -1,0 +1,9 @@
+{
+  "stdin": {
+    "hook_event_name": "Notification",
+    "message": "a\u0000b"
+  },
+  "files": {
+    ".config/tonone/config.json": "{\"notify\":{\"sound\":false}}"
+  }
+}

@@ -1,0 +1,10 @@
+{
+ "big_files": {
+  ".claude/session-agents": 5000000
+ },
+ "expect": {
+  "has": {
+   "repo/.claude/session-agents": "forge\n"
+  }
+ }
+}

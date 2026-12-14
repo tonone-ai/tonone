@@ -1,0 +1,133 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "lines": {
+    "proj/.tonone/decisions.jsonl": [
+      {
+        "id": "D-1",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "t1",
+        "decision": "d",
+        "why": "w",
+        "reversible": false,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-2",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "t2",
+        "decision": "d",
+        "why": "w",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-3",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "t3",
+        "decision": "d",
+        "why": "w",
+        "reversible": false,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-4",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "t4",
+        "decision": "d",
+        "why": "w",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-5",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "t5",
+        "decision": "d",
+        "why": "w",
+        "reversible": false,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-6",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "t6",
+        "decision": "d",
+        "why": "w",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-7",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "t7",
+        "decision": "d",
+        "why": "w",
+        "reversible": false,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-8",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "t8",
+        "decision": "d",
+        "why": "w",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-9",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "t9",
+        "decision": "d",
+        "why": "w",
+        "reversible": false,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-10",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "t10",
+        "decision": "d",
+        "why": "w",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-11",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "t11",
+        "decision": "d",
+        "why": "w",
+        "reversible": false,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "D-12",
+        "ts": "2026-01-01T00:00:00Z",
+        "title": "t12",
+        "decision": "d",
+        "why": "w",
+        "reversible": true,
+        "status": "active",
+        "by": "apex"
+      }
+    ]
+  },
+  "stdin": {
+    "hook_event_name": "SessionStart",
+    "source": "startup",
+    "cwd": "{{ROOT}}/proj"
+  }
+}

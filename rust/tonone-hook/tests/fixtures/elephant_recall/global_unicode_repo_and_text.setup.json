@@ -1,0 +1,8 @@
+{
+  "home_files": {
+    ".claude/elephant/memory.md": "{{TS:-5}} : 日本 : 😀 text é\n"
+  },
+  "expect": {
+    "stdout": "日本 : 😀 text é"
+  }
+}

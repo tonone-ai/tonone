@@ -1,0 +1,6 @@
+{
+ "files": {
+  "ELEPHANT.md": "{{TS:0}} : t\n{{TS:2880}} : two days ahead\n"
+ },
+ "expect": {}
+}

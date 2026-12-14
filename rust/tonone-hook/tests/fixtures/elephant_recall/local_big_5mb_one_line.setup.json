@@ -1,0 +1,8 @@
+{
+  "big_files": {
+    "ELEPHANT.md": 5000000
+  },
+  "expect": {
+    "stdout": "no memory yet"
+  }
+}

@@ -1,0 +1,1 @@
+{"session_id":"s1","cwd":"/tmp","hook_event_name":"PreToolUse","tool_name":"Edit","tool_input":{"file_path":"/a.js","new_string":"exec(`a ${req.query.x}`)\neval(userInput)\nel.innerHTML = x\ndocument.write(x)\nconst k='AKIAABCDEFGHIJKLMNOP'\ndb.query(\"SELECT * FROM u WHERE a=\" + b)\npath.join(a, req.query.f)\nvm.runInThisContext(c)"}}

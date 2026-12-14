@@ -1,0 +1,4 @@
+{
+  "tool_name": "Bash",
+  "input": { "command": "git commit -m \"docs: update readme\"" }
+}

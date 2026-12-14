@@ -1,0 +1,7 @@
+{
+  "files": {
+    "VERSION": "0.0.0-anchor\n",
+    "f": "1.0.0\r\n",
+    ".elephant-versions.json": "{\"sources\": [{\"file\": \"VERSION\", \"type\": \"regex\", \"pattern\": \"(.+)\"}, {\"file\": \"f\", \"type\": \"regex\", \"pattern\": \"(.+)\\\\r?\\n\"}]}"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "args": [],
+  "files": {
+    "claude/settings.json": "{\n\t\"a\" :  1 ,\r\n \"b\": [ 1 , 2 ]\n}\n"
+  }
+}

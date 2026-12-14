@@ -1,0 +1,10 @@
+{
+ "env": {
+  "TONONE_PR_ATTRIBUTION": "1"
+ },
+ "expect": {
+  "has": {
+   "repo/.claude/session-agents": "spine"
+  }
+ }
+}

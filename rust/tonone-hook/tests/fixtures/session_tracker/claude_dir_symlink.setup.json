@@ -1,0 +1,13 @@
+{
+ "dirs": [
+  "../outside/c"
+ ],
+ "symlinks": {
+  ".claude": "{{OUTSIDE}}/c"
+ },
+ "expect": {
+  "has": {
+   "outside/c/session-agents": "spine"
+  }
+ }
+}

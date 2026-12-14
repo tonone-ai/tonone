@@ -1,0 +1,8 @@
+{
+  "files": {
+    "ELEPHANT.md": "{{TS:-10075}} : inside\n[!!] {{TS:-10085}} : outside important\n{{TS:-10085}} : outside plain\n{{TS:-1}} : today-ish\n{{TS:-1440}} : yesterday-ish\n"
+  },
+  "expect": {
+    "stdout": "5 entries"
+  }
+}

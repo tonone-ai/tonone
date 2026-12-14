@@ -1,0 +1,4 @@
+{
+  "tool_name": "Bash",
+  "tool_input": { "command": "digit commit -m \"feat: dc\"" }
+}

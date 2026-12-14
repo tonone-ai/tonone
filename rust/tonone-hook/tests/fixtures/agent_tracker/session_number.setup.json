@@ -1,0 +1,7 @@
+{
+  "expect": {
+    "has": {
+      "tmp/tonone-agents-123.json": "\"id\":\"a1\""
+    }
+  }
+}

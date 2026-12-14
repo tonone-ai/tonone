@@ -1,0 +1,6 @@
+{
+  "args": ["--never"],
+  "files": {
+    "cfg": "file"
+  }
+}

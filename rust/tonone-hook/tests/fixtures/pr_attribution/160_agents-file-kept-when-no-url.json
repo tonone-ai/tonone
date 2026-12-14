@@ -1,0 +1,13 @@
+{
+  "agents": "spine\n",
+  "stdin": {
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "gh pr create"
+    },
+    "tool_response": "nothing"
+  },
+  "gh": {
+    "url_out": ""
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "default_dirs": false,
+  "env": {
+    "CLAUDE_CONFIG_DIR": "{{ROOT}}/cl aude ü",
+    "TONONE_CONFIG_DIR": "{{ROOT}}/c fg"
+  },
+  "files": {
+    "cl aude ü/settings.json": "{\"k\":\"v\"}"
+  }
+}

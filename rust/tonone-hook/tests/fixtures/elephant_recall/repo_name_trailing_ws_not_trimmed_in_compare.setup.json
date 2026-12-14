@@ -1,0 +1,11 @@
+{
+ "files": {
+  "ELEPHANT.md": "{{TS:-5}} : x\n"
+ },
+ "home_files": {
+  ".claude/elephant/memory.md": "{{TS:-5}} : repo  : nbsp is trimmed so equal\n"
+ },
+ "expect": {
+  "stdout": "0 important"
+ }
+}

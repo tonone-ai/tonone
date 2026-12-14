@@ -1,0 +1,6 @@
+{
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "echo \"git commit -m x\" && git commit -m \"feat: second\""
+  }
+}

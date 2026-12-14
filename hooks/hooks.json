@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tonone-statusline-setup.js\""
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" statusline_setup"
           },
           {
             "type": "command",
@@ -19,17 +19,17 @@
           },
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tonone-star-ask.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" star_ask",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tonone-onboard.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" onboard",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/team/apex/hooks/apex-decisions.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" apex_decisions",
             "timeout": 5
           }
         ]
@@ -41,7 +41,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tonone-agent-tracker.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" agent_tracker",
             "timeout": 5
           }
         ]
@@ -51,7 +51,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tonone-session-tracker.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" session_tracker",
             "timeout": 5
           }
         ]
@@ -61,7 +61,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tonone-pr-attribution.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" pr_attribution",
             "timeout": 10
           }
         ]
@@ -71,7 +71,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/team/form/hooks/form-design-lint.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" form_design_lint",
             "timeout": 5
           }
         ]
@@ -82,7 +82,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tonone-notify.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" notify",
             "timeout": 5
           }
         ]
@@ -93,7 +93,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tonone-notify.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" notify",
             "timeout": 5
           }
         ]
@@ -105,7 +105,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/team/warden/hooks/warden-guard.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" warden_guard",
             "timeout": 5
           }
         ]
@@ -115,7 +115,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/team/apex/hooks/apex-guard.js\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/launch.sh\" apex_guard",
             "timeout": 5
           }
         ]

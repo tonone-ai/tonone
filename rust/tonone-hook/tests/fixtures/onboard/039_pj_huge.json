@@ -1,0 +1,16 @@
+{
+  "env": {
+    "CLAUDE_PLUGIN_ROOT": "{{ROOT}}/plugin"
+  },
+  "files": {
+    "plugin/.claude-plugin/plugin.json": {
+      "repeat_of": "\"k\":1,",
+      "times": 200000,
+      "prefix": "{\"version\":\"h\",",
+      "suffix": "\"z\":1}"
+    },
+    "plugin/agents/a.md": "x",
+    "plugin/agents/b.md": "x",
+    "plugin/skills/s1/SKILL.md": "x"
+  }
+}

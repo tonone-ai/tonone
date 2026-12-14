@@ -1,0 +1,6 @@
+{
+ "files": {
+  "ELEPHANT.md": "{{TS:-5}} text without colon\n{{TS:-6}}   spaced text\n{{TS:-7}}: tight\n{{TS:-8}}  :  loose\n"
+ },
+ "expect": {}
+}

@@ -1,0 +1,8 @@
+{
+  "files": {
+    "ELEPHANT.md": ""
+  },
+  "expect": {
+    "stdout": "no memory yet"
+  }
+}

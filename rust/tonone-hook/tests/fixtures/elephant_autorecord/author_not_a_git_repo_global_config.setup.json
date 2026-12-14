@@ -1,0 +1,4 @@
+{
+  "git": false,
+  "global_gitconfig": "[user]\n\temail = norepo@x.y\n"
+}

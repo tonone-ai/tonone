@@ -1,0 +1,12 @@
+{
+ "repo_dir": "my repo é 日本",
+ "files": {
+  "ELEPHANT.md": "{{TS:-5}} : x\n"
+ },
+ "home_files": {
+  ".claude/elephant/memory.md": "{{TS:-5}} : my repo é 日本 : filtered\n{{TS:-6}} : other : kept\n"
+ },
+ "expect": {
+  "stdout": "other : kept"
+ }
+}

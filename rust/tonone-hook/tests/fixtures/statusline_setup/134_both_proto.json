@@ -1,0 +1,6 @@
+{
+  "args": ["--yes", "--never"],
+  "files": {
+    "claude/settings.json": "{\"__proto__\":{\"statusLine\":{\"command\":\"x\"}},\"a\":1}"
+  }
+}

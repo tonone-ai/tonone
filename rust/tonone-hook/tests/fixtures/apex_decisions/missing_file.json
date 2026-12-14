@@ -1,0 +1,7 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "stdin": {
+    "cwd": "{{ROOT}}/proj"
+  }
+}

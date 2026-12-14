@@ -1,0 +1,6 @@
+{
+  "dirs": ["ELEPHANT.md"],
+  "expect": {
+    "stdout": "no memory yet"
+  }
+}

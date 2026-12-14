@@ -1,0 +1,18 @@
+{
+ "git": true,
+ "remote": true,
+ "files": {
+  "ELEPHANT.md": "old\n",
+  "t.jsonl": "{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n🐘 memory updated"
+ },
+ "sh": [
+  "git add -A && git commit -q -m init && git push -q origin main",
+  "printf '#!/bin/sh\\nexit 1\\n' > .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit"
+ ],
+ "files_after": {
+  "ELEPHANT.md": "old\nnew\n"
+ },
+ "expect": {
+  "git_log": "log=\"init\\n\""
+ }
+}

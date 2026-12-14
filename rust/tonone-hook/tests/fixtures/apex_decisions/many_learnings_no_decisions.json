@@ -1,0 +1,67 @@
+{
+  "cwd": "proj",
+  "dirs": ["proj/.git"],
+  "lines": {
+    "proj/.tonone/decisions.jsonl": [
+      {
+        "id": "L-1",
+        "ts": "2026-02-01T00:00:00Z",
+        "kind": "learning",
+        "lesson": "lesson 1",
+        "confirmed": 1,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-2",
+        "ts": "2026-02-02T00:00:00Z",
+        "kind": "learning",
+        "lesson": "lesson 2",
+        "confirmed": 1,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-3",
+        "ts": "2026-02-03T00:00:00Z",
+        "kind": "learning",
+        "lesson": "lesson 3",
+        "confirmed": 1,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-4",
+        "ts": "2026-02-04T00:00:00Z",
+        "kind": "learning",
+        "lesson": "lesson 4",
+        "confirmed": 1,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-5",
+        "ts": "2026-02-05T00:00:00Z",
+        "kind": "learning",
+        "lesson": "lesson 5",
+        "confirmed": 1,
+        "status": "active",
+        "by": "apex"
+      },
+      {
+        "id": "L-6",
+        "ts": "2026-02-06T00:00:00Z",
+        "kind": "learning",
+        "lesson": "lesson 6",
+        "confirmed": 1,
+        "status": "active",
+        "by": "apex"
+      }
+    ]
+  },
+  "stdin": {
+    "hook_event_name": "SessionStart",
+    "source": "startup",
+    "cwd": "{{ROOT}}/proj"
+  }
+}

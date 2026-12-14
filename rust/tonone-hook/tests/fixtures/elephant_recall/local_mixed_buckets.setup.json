@@ -1,0 +1,8 @@
+{
+ "files": {
+  "ELEPHANT.md": "{{TS:0}} : t1\n{{TS:-4320}} : w3\n{{TS:-8640}} : w6\n[!!] {{TS:-28800}} : old important\n{{TS:-28800}} : old plain\n{{TS:-1440}} : w1\n"
+ },
+ "expect": {
+  "stdout": "old important"
+ }
+}

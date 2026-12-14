@@ -1,0 +1,8 @@
+{
+  "home_files": {
+    ".claude/elephant/memory.md": "[!!] {{TS:-5}} : zz : crit\n"
+  },
+  "expect": {
+    "stdout": "zz : crit"
+  }
+}

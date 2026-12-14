@@ -1,0 +1,11 @@
+{
+  "files": {
+    "t.jsonl": "{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":\"hi\"}}\n"
+  },
+  "chmod": {
+    "t.jsonl": 0
+  },
+  "expect": {
+    "stdout_empty": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "raw_files": {
+    "ELEPHANT.md": "32 30 32 36 2d 30 31 2d 30 31 20 30 30 3a 30 30 20 3a 20 62 61 64 20 ff fe 20 62 79 74 65 73 0a"
+  },
+  "expect": {
+    "stdout": "1 entries loaded"
+  }
+}

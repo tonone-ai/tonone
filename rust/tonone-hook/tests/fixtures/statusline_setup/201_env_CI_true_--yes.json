@@ -1,0 +1,9 @@
+{
+  "args": ["--yes"],
+  "env": {
+    "CI": "true"
+  },
+  "files": {
+    "claude/settings.json": "{}"
+  }
+}

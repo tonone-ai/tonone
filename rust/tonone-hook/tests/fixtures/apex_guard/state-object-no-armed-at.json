@@ -1,0 +1,16 @@
+{
+  "event": {
+    "tool_name": "Bash",
+    "cwd": "{ROOT}",
+    "session_id": "s1",
+    "tool_input": {
+      "command": "git reset --hard"
+    }
+  },
+  "env": {
+    "CLAUDE_PROJECT_DIR": "{ROOT}"
+  },
+  "files": {
+    ".claude/tonone-guard.json": "{\"careful\":true,\"session_id\":\"s1\"}"
+  }
+}

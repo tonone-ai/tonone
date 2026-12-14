@@ -1,0 +1,12 @@
+{
+ "files": {
+  "VERSION": "1.0.0\n",
+  ".elephant-versions.json": "{\"sources\": [{\"file\": \"VERSION\", \"type\": \"regex\", \"pattern\": \"(.+)\"}, {\"file\": \"link.txt\", \"type\": \"regex\", \"pattern\": \"(.+)\"}]}"
+ },
+ "symlinks": {
+  "link.txt": "@OUTSIDE/secret.txt"
+ },
+ "outside_files": {
+  "secret.txt": "9.9.9"
+ }
+}

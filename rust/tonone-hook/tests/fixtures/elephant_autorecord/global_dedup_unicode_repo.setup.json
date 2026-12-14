@@ -1,0 +1,9 @@
+{
+  "git": true,
+  "email": "dev.person@example.com",
+  "name": "Dev Person",
+  "repo_dir": "répo 日本 ü-😀",
+  "home_files": {
+    ".claude/elephant/memory.md": "---\n> Memory managed by [🐘 elephant](https://github.com/tonone-ai/elephant) — cross-session, cross-repo, cross-team memory for Claude Code.\n---\n\n2020-01-01 10:00 : répo 日本 ü-😀 : feat: add thing — @old\n"
+  }
+}

@@ -1,0 +1,14 @@
+{
+ "mkdirs": [
+  "proj/.git"
+ ],
+ "files": {
+  "proj/a.tsx": "export const H = () => <h1 className=\"bg-gradient-to-r from-a to-b bg-clip-text text-transparent\">x</h1>;\n"
+ },
+ "env": {
+  "TONONE_DESIGN_LINT": "on"
+ },
+ "cwd": "proj",
+ "stdin_raw": "{\"tool_name\":\"Write\",\"cwd\":\"{{ROOT}}/proj\",\"tool_input\":{\"file_path\":\"{{ROOT}}/proj\\/a.tsx\"}}",
+ "expect": "loud"
+}
