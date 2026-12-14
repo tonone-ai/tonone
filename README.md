@@ -99,6 +99,8 @@ mkdir -p ~/.codex/agents && cp -n portable/codex/agents/*.toml ~/.codex/agents/ 
 
 **Capy**: Settings -> MCP & plugins -> From GitHub repository -> `https://github.com/tonone-ai/tonone/tree/main/portable/capy`. Installs the 85 core skills, an `apex` router skill (routes to the `apex-*` skills and carries the 15 core agent definitions for dispatch as Capy subagents), plus the `tonone` MCP server (`npx -y tonone-mcp`, which routes to all 140 agents and 576 skills). Capy ignores plugin hooks and subagents, so those are Claude Code only. Updates need Sync in Capy.
 
+Want the whole roster in Capy? Install `https://github.com/tonone-ai/tonone/tree/main/portable/capy-full` instead: every skill in the tree plus a `tonone-router` skill carrying all 140 agent personas for dispatch as Capy subagents, and the same MCP server. It is ~4.8 MB across ~780 files, and every skill description loads at session start (~37,500 tokens), so `portable/capy` stays the lean default.
+
 **Antigravity** (validated and installed with `agy`)
 
 ```bash
