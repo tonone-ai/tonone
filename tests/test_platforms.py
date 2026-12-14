@@ -114,9 +114,14 @@ def test_capy_plugin_layout():
     root = json.loads((REPO / ".claude-plugin" / "plugin.json").read_text())["version"]
     assert m["name"] == "tonone-core" and m["version"] == root
     assert m["extensions"]["ai.capy"]["displayName"]
-    mcp = json.loads((CAPY / "mcp.json").read_text())["mcpServers"]
-    # Capy skips servers carrying credentials; this one must stay secret-free.
-    assert mcp == {"tonone": {"command": "npx", "args": ["-y", "tonone-mcp"]}}
+    mcp = json.loads((CAPY / "mcp.json").read_text())
+    # Capy disables mcp.json when its $schema disagrees with plugin.json, and
+    # drops a stdio server that omits `type`; it skips servers carrying
+    # credentials, so this one must stay secret-free.
+    assert mcp["$schema"] == m["$schema"].replace("plugin.schema", "mcp.schema")
+    assert mcp["mcpServers"] == {
+        "tonone": {"type": "stdio", "command": "npx", "args": ["-y", "tonone-mcp"]}
+    }
     skills = list((CAPY / "skills").glob("*/SKILL.md"))
     assert (
         len(skills) == len(list((CORE / "skills").glob("*/SKILL.md"))) + 1
