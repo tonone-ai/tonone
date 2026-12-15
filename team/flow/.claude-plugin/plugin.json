@@ -1,6 +1,6 @@
 {
   "name": "flow",
-  "version": "1.22.0",
+  "version": "1.23.0",
   "description": "Process Automation & Internal Tooling Ops — workflow automation (Zapier/n8n/scripts), no-code ops tools, automation ROI, runbook-to-automation conversion",
   "author": {
     "name": "tonone-ai",

@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-15
+
+### Changed
+
+- **Hooks now run as a Rust binary.** `bin/` ships `tonone-hook` for darwin-arm64,
+  darwin-x64, linux-x64 and linux-arm64, built by CI from the v1.22.0 source and checked
+  against `bin/SHA256SUMS`. `hooks/launch.sh` uses it when `bin/STAMP` matches the
+  plugin version and falls back to the node hook on any mismatch or if the binary
+  cannot start. A Bash tool call spends about 55 ms in hooks instead of about 760 ms.
+  Hook behaviour is unchanged apart from the two differences listed under 1.22.0
+  (notify detaches; apex-guard fails closed on a command it cannot scan in 3.5 s).
+
 ### Added
 
 - **`scripts/install-capy-skills.py`: the Drive route for Capy on a paired device.** Capy loads plugin skills, and runs a plugin's STDIO server, only in threads on a cloud machine, so installing the tonone plugin in the desktop app looks empty: `$apex` finds nothing and no `tonone` tools appear. Drive skills work everywhere, so this script copies the generated `portable/capy-full/skills` tree into a Drive scope (`--drive`, default the personal one), skips files that already exist unless `--update` is passed, mirrors `docs/output-kit.md`, and supports `--dry-run`. `tests/test_capy_install.py` pins the copy policy: a local edit survives a re-run and `--update` replaces it.
