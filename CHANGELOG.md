@@ -6,6 +6,10 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- **`scripts/install-capy-skills.py`: the Drive route for Capy on a paired device.** Capy loads plugin skills, and runs a plugin's STDIO server, only in threads on a cloud machine, so installing the tonone plugin in the desktop app looks empty: `$apex` finds nothing and no `tonone` tools appear. Drive skills work everywhere, so this script copies the generated `portable/capy-full/skills` tree into a Drive scope (`--drive`, default the personal one), skips files that already exist unless `--update` is passed, mirrors `docs/output-kit.md`, and supports `--dry-run`. `tests/test_capy_install.py` pins the copy policy: a local edit survives a re-run and `--update` replaces it.
+
+### Added
+
 - **`portable/capy-full`: the whole roster as a Capy plugin.** `portable/capy` carries the 15-agent engineering core; this target carries all 606 skills, a `tonone-router` skill holding all 140 agent personas under `references/agents/` for dispatch as Capy subagents, the cited `docs/output-kit.md` and `team/*/reference` files, and the same `tonone` MCP router. ~780 files and 4.8 MB, inside Capy's 2,000-file / 20 MiB GitHub plugin limit. `tests/test_portable_plugin.py` now parses both Capy plugin roots the way Capy does and asserts the full one holds 140 agent personas and the whole skill set.
 
 ### Fixed
