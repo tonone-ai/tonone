@@ -101,6 +101,16 @@ mkdir -p ~/.codex/agents && cp -n portable/codex/agents/*.toml ~/.codex/agents/ 
 
 Want the whole roster in Capy? Install `https://github.com/tonone-ai/tonone/tree/main/portable/capy-full` instead: every skill in the tree plus a `tonone-router` skill carrying all 140 agent personas for dispatch as Capy subagents, and the same MCP server. It is ~4.8 MB across ~780 files, and every skill description loads at session start (~37,500 tokens), so `portable/capy` stays the lean default.
 
+Both plugin installs only reach a thread that runs on a Capy cloud machine. In a thread on your own computer, through the Capy desktop app, Capy loads neither plugin skills nor the plugin's STDIO server, so the install looks empty and `$apex` finds nothing. Use Drive skills there instead — they work in every thread and project:
+
+```bash
+python scripts/install-capy-skills.py --dry-run    # report, write nothing
+python scripts/install-capy-skills.py              # personal Drive scope
+python scripts/install-capy-skills.py --drive ~/.capy/drive/project-tn --update
+```
+
+The script copies the same generated skills, skips files that already exist unless `--update` is passed, and mirrors `docs/output-kit.md`. Open a new thread afterwards.
+
 **Antigravity** (validated and installed with `agy`)
 
 ```bash
