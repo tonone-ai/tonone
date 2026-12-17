@@ -114,6 +114,7 @@ The script copies the same generated skills, skips files that already exist unle
 **Antigravity** (validated and installed with `agy`)
 
 ```bash
+git clone --depth 1 https://github.com/tonone-ai/tonone && cd tonone   # paths below are relative to the repo root
 agy plugin install ./portable/tonone-core
 mkdir -p .agents/agents && cp -n portable/agents/*.md .agents/agents/            # all 140 agents
 ```
