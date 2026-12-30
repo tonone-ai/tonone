@@ -17,7 +17,7 @@ Want it lean? `tonone-core` is the 15-agent engineering team with 85 skills, abo
 claude plugin install tonone-core@tonone-ai
 ```
 
-### Tonone for Mac & iPhone Remote
+## Tonone for Mac & iPhone Remote
 
 Want the full 140-specialist team in a native Mac app with isolated Seatbelt sandboxes, autonomous Goals, multi-provider failover (Claude, Codex, Antigravity), live usage/limit tracking, Ed25519-signed Proof Cards, and zero-knowledge E2EE iPhone remote control?
 
