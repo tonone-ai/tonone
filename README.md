@@ -17,6 +17,16 @@ Want it lean? `tonone-core` is the 15-agent engineering team with 85 skills, abo
 claude plugin install tonone-core@tonone-ai
 ```
 
+### Tonone for Mac & iPhone Remote
+
+Want the full 140-specialist team in a native Mac app with isolated Seatbelt sandboxes, autonomous Goals, multi-provider failover (Claude, Codex, Antigravity), live usage/limit tracking, Ed25519-signed Proof Cards, and zero-knowledge E2EE iPhone remote control?
+
+```bash
+brew install --cask tonone-ai/tap/tonone
+```
+
+Or download directly at **[tonone.ai/download](https://tonone.ai/download)** (starts free, bring your own AI accounts, zero token markup).
+
 <p align="center"><img src="assets/demo-apex-plan.svg" alt="Apex, the engineering lead, answering /apex-plan for user authentication with S, M, L and XL options, each listing the specialists involved, the token budget and the cost" width="640"></p>
 
 <p align="center"><sub>Real <code>/apex-plan</code> output. Engineering, product, revenue, marketing, finance, people, operations, support, legal, design, data science, security operations, developer experience, infrastructure and AI operations each have their own team.</sub></p>
